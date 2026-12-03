@@ -8,8 +8,8 @@ $page = [
 ];
 require BASE_PATH . '/includes/header.php';
 $books = data('books');
-$left = [$books[12], $books[4], $books[10], $books[6], $books[14]];
-$right = [$books[1], $books[3], $books[11], $books[15], $books[8]];
+$left = array_slice($books, 0, 5);
+$right = array_slice($books, 5, 5);
 ?>
 
 <section class="hero2">

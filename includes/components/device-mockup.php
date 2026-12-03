@@ -10,7 +10,7 @@ $book2 = $book2 ?? $books[3];
         <div class="dmock__screen">
             <div class="dmock__nav"><span></span><i></i><i></i><i></i><b></b></div>
             <p class="dmock__title">New Releases</p>
-            <div class="dmock__covers"><?php foreach ([0, 5, 9, 13] as $i): ?><img src="<?= e(book_image($books[$i])) ?>" alt=""><?php endforeach; ?></div>
+            <div class="dmock__covers"><?php foreach (array_slice($books, 0, 4) as $cover): ?><img src="<?= e(book_image($cover)) ?>" alt=""><?php endforeach; ?></div>
         </div>
         <div class="dmock__base"></div>
     </div>

@@ -18,7 +18,7 @@ $items = $items ?? [
         <div class="why__grid">
             <div class="studio" aria-hidden="true">
                 <div class="studio__shelf">
-                    <?php foreach ([3, 9, 12, 5, 0, 13, 7] as $i): ?><span style="--c:<?= e($books[$i]['palette'][0]) ?>"></span><?php endforeach; ?>
+                    <?php foreach (array_slice($books, 0, 7) as $book): ?><span style="--c:<?= e($book['palette'][0]) ?>"></span><?php endforeach; ?>
                 </div>
                 <img class="studio__book studio__book--back" src="<?= e(book_image($books[2])) ?>" alt="" width="400" height="600" loading="lazy">
                 <img class="studio__book studio__book--front" src="<?= e(book_image($books[0])) ?>" alt="" width="400" height="600" loading="lazy">

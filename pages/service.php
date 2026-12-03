@@ -105,7 +105,7 @@ $posts = array_slice(array_merge($posts, array_filter(blog_posts(), fn($p) => !i
 
 <section class="sec global">
     <div class="container">
-        <div class="global__fan" aria-hidden="true"><?php foreach ([1, 6, 0, 10, 14] as $k): ?><img src="<?= e(book_image($books[$k])) ?>" alt=""><?php endforeach; ?></div>
+        <div class="global__fan" aria-hidden="true"><?php foreach (array_slice($books, 0, 5) as $cover): ?><img src="<?= e(book_image($cover)) ?>" alt=""><?php endforeach; ?></div>
         <div class="sec-head">
             <h2 class="h-md">Your Book Deserves a Global Audience</h2>
             <p class="muted">We connect your book with a worldwide network of retail, library and audio platforms, in every major format — so readers can discover it wherever they shop.</p>
