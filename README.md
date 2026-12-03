@@ -8,6 +8,7 @@ A full-service book publishing website built in plain **PHP 8**. It has SEO-frie
 
 - **23 pages.** There's a home page, a services overview, 10 service landing pages (each with unique SEO), Packages, Portfolio (with genre filters), About, Contact, FAQ, Get Started, Thank You, Privacy, Terms, Refund and a 404 page.
 - **SEO.** Each page has its own title, description, keywords, canonical URL, Open Graph and Twitter tags. Structured data (JSON-LD) covers Organization, WebSite, WebPage, Service, FAQPage and BreadcrumbList. The site also has a dynamic `/sitemap.xml`, a `robots.txt`, 301 redirects for alias URLs and one canonical URL per page (no trailing slashes).
+- **Blog.** There's a `/blog` listing with a featured post, category filters and pagination, plus category pages at `/blog/category/{slug}`, article pages at `/blog/{slug}` and an RSS feed at `/blog/feed.xml`. Each article gets a table of contents, an FAQ section, a reading-progress bar, share links, an author box, a sticky quote-form sidebar and related posts. Articles include BlogPosting and FAQPage schema, `article:*` Open Graph tags and sitemap entries with images. The site launches with 8 SEO articles.
 - **Quote requests instead of a cart.** Nothing is sold online. Every package and service button opens a quote form, and the chosen package is saved with the request. There is a dedicated `/get-a-quote` page (which also accepts `?package=Elite` or `?service=book-editing-services`). Old cart-style URLs such as `/cart`, `/checkout` and `/get-started` redirect to it.
 - **Forms everywhere.** Quote forms appear in the hero, on every service page, in a pop-up, on the contact and quote pages, and as a footer newsletter signup. Every form posts to one `/submit` endpoint, using AJAX with a normal-POST fallback.
 - **Security.** Forms use a CSRF token, a honeypot field, a minimum time-to-submit check and a per-session rate limit. All input is validated on the server.
@@ -77,3 +78,13 @@ php -S localhost:8000 router.php
 ## Editing content
 
 Each service page is one entry in `data/services.php`, keyed by its URL slug. An entry holds the meta title, description, keywords, H1, hero text, bullets, intro, features and FAQs. To add a service, add an entry: the page, menu, sitemap, form options and schema update automatically.
+
+## Writing a blog post
+
+1. Create `data/blog/{url-slug}.php`. The file name becomes the URL (`/blog/{url-slug}`). Copy an existing article to start.
+2. Fill in `title`, `meta_title`, `description`, `keywords`, `category` (one of `christian-publishing`, `self-publishing`, `writing`, `design`, `marketing`), `service` (an optional service slug, used for the call to action and the sidebar form), `date` (`YYYY-MM-DD`), `excerpt`, `content` (HTML; use `<h2>`/`<h3>` for headings, and the table of contents is built from the `<h2>` tags) and `faqs`.
+3. Optional fields: `updated` (a last-modified date), `image` (a custom header image path) and `draft => true` (hides the post).
+4. Posts with a future `date` stay hidden until that day, so you can schedule them.
+5. Generate the branded 1200×630 header image with `python3 tools/generate-blog-images.py` (this needs Pillow; add `--force` to regenerate existing images). You can also drop your own JPG into `assets/img/blog/{url-slug}.jpg`.
+
+The listing, category pages, RSS feed, sitemap and related posts update automatically.

@@ -40,6 +40,7 @@ function render_seo(array $page): void
 <?php if (config('analytics.gsv')): ?>
     <meta name="google-site-verification" content="<?= e(config('analytics.gsv')) ?>">
 <?php endif; ?>
+<?php if (!empty($p['head_extra'])) echo '    ' . $p['head_extra'] . "\n"; ?>
     <!-- Open Graph -->
     <meta property="og:locale" content="en_US">
     <meta property="og:type" content="<?= e($p['type']) ?>">

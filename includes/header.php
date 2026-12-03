@@ -71,6 +71,7 @@ $bodyClass = $page['body_class'] ?? '';
                 <li><a href="/packages" class="nav__link<?= is_active('packages') ?>">Packages</a></li>
                 <li><a href="/portfolio" class="nav__link<?= is_active('portfolio') ?>">Portfolio</a></li>
                 <li><a href="/about-us" class="nav__link<?= is_active('about-us') ?>">About Us</a></li>
+                <li><a href="/blog" class="nav__link<?= is_active('blog') ?>">Blog</a></li>
                 <li><a href="/contact-us" class="nav__link<?= is_active('contact-us') ?>">Contact</a></li>
             </ul>
             <div class="nav__mobile-cta">

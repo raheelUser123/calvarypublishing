@@ -26,7 +26,7 @@ $routes = [
 $redirects = [
     'get-started' => 'get-a-quote', 'quote' => 'get-a-quote', 'request-a-quote' => 'get-a-quote', 'cart' => 'get-a-quote', 'checkout' => 'get-a-quote',
     'home' => '', 'index' => '', 'index.php' => '', 'about' => 'about-us', 'contact' => 'contact-us',
-    'pricing' => 'packages', 'our-work' => 'portfolio', 'faqs' => 'faq',
+    'pricing' => 'packages', 'articles' => 'blog', 'news' => 'blog', 'our-work' => 'portfolio', 'faqs' => 'faq',
     'ghostwriting' => 'ghostwriting-services', 'editing' => 'book-editing-services',
     'book-editing' => 'book-editing-services', 'cover-design' => 'book-cover-design',
     'formatting' => 'book-formatting', 'publishing' => 'book-publishing-services',
@@ -48,6 +48,21 @@ switch (true) {
         break;
     case $path === 'admin' || strpos($path, 'admin/') === 0:
         require BASE_PATH . '/includes/admin.php';
+        break;
+    case $path === 'blog':
+        $category = null;
+        require BASE_PATH . '/pages/blog.php';
+        break;
+    case $path === 'blog/feed.xml' || $path === 'feed':
+        require BASE_PATH . '/pages/blog-feed.php';
+        break;
+    case preg_match('#^blog/category/([a-z0-9-]+)$#', $path, $m) && isset(blog_categories()[$m[1]]):
+        $category = $m[1];
+        require BASE_PATH . '/pages/blog.php';
+        break;
+    case preg_match('#^blog/([a-z0-9-]+)$#', $path, $m) && blog_post($m[1]):
+        $post = blog_post($m[1]);
+        require BASE_PATH . '/pages/blog-post.php';
         break;
     case isset($routes[$path]):
         require BASE_PATH . '/pages/' . $routes[$path] . '.php';

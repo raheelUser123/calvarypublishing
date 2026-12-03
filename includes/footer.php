@@ -43,6 +43,7 @@
                 <li><a href="/about-us">About Us</a></li>
                 <li><a href="/packages">Packages &amp; Pricing</a></li>
                 <li><a href="/portfolio">Portfolio</a></li>
+                <li><a href="/blog">Blog</a></li>
                 <li><a href="/faq">FAQs</a></li>
                 <li><a href="/contact-us">Contact Us</a></li>
                 <li><a href="/christian-book-publishing">Christian Publishing</a></li>

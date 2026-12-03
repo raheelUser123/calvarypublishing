@@ -206,4 +206,21 @@
         revealEls.forEach(el => io.observe(el));
         counters.forEach(el => { el.textContent = '0'; io.observe(el); });
     }
+
+    /* Blog reading progress */
+    const progress = document.getElementById('readProgress');
+    const articleEl = document.querySelector('.article');
+    if (progress && articleEl) {
+        let ticking = false;
+        const update = () => {
+            const r = articleEl.getBoundingClientRect();
+            const total = r.height - window.innerHeight;
+            const pct = total > 0 ? Math.min(100, Math.max(0, (-r.top / total) * 100)) : 100;
+            progress.style.width = pct + '%';
+            ticking = false;
+        };
+        window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+        window.addEventListener('resize', update);
+        update();
+    }
 })();
