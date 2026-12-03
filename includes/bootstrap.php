@@ -4,6 +4,17 @@
  */
 define('BASE_PATH', dirname(__DIR__));
 
+/*
+ * URL prefix when the site runs in a sub-folder, e.g. http://localhost/calvarypublishing/
+ * ("/calvarypublishing"). Empty at a domain root.
+ */
+if (!defined('BASE_URI')) {
+    $__script = str_replace('\\', '/', $_SERVER['SCRIPT_NAME'] ?? '');
+    $__base   = substr($__script, -10) === '/index.php' ? substr($__script, 0, -10) : '';
+    define('BASE_URI', rtrim($__base, '/'));
+    unset($__script, $__base);
+}
+
 require BASE_PATH . '/config/config.php';
 
 if (file_exists(BASE_PATH . '/vendor/autoload.php')) {
@@ -38,3 +49,8 @@ require BASE_PATH . '/lib/Mailer.php';
 require BASE_PATH . '/lib/LeadService.php';
 
 capture_utm();
+
+// In a sub-folder, prefix every root-relative URL in HTML output with BASE_URI.
+if (BASE_URI !== '' && PHP_SAPI !== 'cli') {
+    ob_start('prefix_base_uri');
+}

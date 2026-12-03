@@ -17,19 +17,42 @@ function url(string $path = ''): string
 /** Relative link (keeps links working on localhost and staging). */
 function link_to(string $path = ''): string
 {
-    return '/' . ltrim($path, '/');
+    return BASE_URI . '/' . ltrim($path, '/');
+}
+
+/** Output-buffer callback: add BASE_URI to root-relative URLs in HTML (sub-folder installs). */
+function prefix_base_uri(string $html): string
+{
+    $isHtml = true;
+    foreach (headers_list() as $h) {
+        if (stripos($h, 'content-type:') === 0 && stripos($h, 'text/html') === false) {
+            $isHtml = false;
+        }
+    }
+    if (!$isHtml || BASE_URI === '') {
+        return $html;
+    }
+    $b = preg_quote(BASE_URI, '#');
+    // Attributes: href="/x", src='/x', action="/x", data-*="/x" — skip "//cdn" and already-prefixed URLs.
+    $html = preg_replace('#(\s(?:href|src|action|poster|data-[a-z-]+)=(["\']))/(?!/)(?!' . ltrim($b, '/') . '(?:/|\2))#i', '$1' . BASE_URI . '/', $html);
+    // Inline CSS: url(/x) / url('/x')
+    $html = preg_replace('#url\((["\']?)/(?!/)(?!' . ltrim($b, '/') . '/)#i', 'url($1' . BASE_URI . '/', $html);
+    return $html;
 }
 
 function asset(string $path): string
 {
     $file = BASE_PATH . '/assets/' . ltrim($path, '/');
     $v = file_exists($file) ? substr(md5((string) filemtime($file)), 0, 8) : '1';
-    return '/assets/' . ltrim($path, '/') . '?v=' . $v;
+    return '/assets/' . ltrim($path, '/') . '?v=' . $v; // prefixed by prefix_base_uri() in sub-folders
 }
 
 function current_path(): string
 {
-    $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
+    $path = rawurldecode(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/');
+    if (BASE_URI !== '' && stripos($path, BASE_URI) === 0) {
+        $path = substr($path, strlen(BASE_URI)) ?: '/';
+    }
     return '/' . trim($path, '/');
 }
 
@@ -60,6 +83,9 @@ function verify_csrf(?string $token): bool
 
 function redirect(string $to, int $code = 302): void
 {
+    if (BASE_URI !== '' && isset($to[0]) && $to[0] === '/' && ($to[1] ?? '') !== '/') {
+        $to = BASE_URI . $to;
+    }
     header('Location: ' . $to, true, $code);
     exit;
 }

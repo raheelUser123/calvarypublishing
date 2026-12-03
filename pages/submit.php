@@ -26,7 +26,7 @@ if (!verify_csrf($_POST['csrf_token'] ?? null)) {
 
 // Silently accept spam so bots get no signal.
 if (LeadService::isSpam($_POST)) {
-    is_ajax() ? json_response(['ok' => true, 'redirect' => '/thank-you']) : redirect('/thank-you');
+    is_ajax() ? json_response(['ok' => true, 'redirect' => link_to('thank-you')]) : redirect('/thank-you');
 }
 
 [$data, $errors] = LeadService::validate($_POST);
@@ -48,4 +48,4 @@ if ($data['form_type'] === 'newsletter') {
     redirect($back . '#newsletter');
 }
 
-is_ajax() ? json_response(['ok' => true, 'redirect' => '/thank-you']) : redirect('/thank-you');
+is_ajax() ? json_response(['ok' => true, 'redirect' => link_to('thank-you')]) : redirect('/thank-you');

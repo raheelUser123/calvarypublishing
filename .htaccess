@@ -17,9 +17,13 @@ DirectoryIndex index.php
     RewriteRule (^|/)\.(?!well-known) - [F]
     RewriteRule ^(composer\.(json|lock)|README\.md|\.env.*)$ - [F,L,NC]
 
+    # Work out the folder the site lives in ("/" at a domain root, "/calvarypublishing/" in XAMPP)
+    RewriteCond %{REQUEST_URI}::$1 ^(.*?/)(.*)::\2$
+    RewriteRule ^(.*)$ - [E=BASE:%1]
+
     # Remove trailing slash (SEO: one canonical URL)
     RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteRule ^(.+)/$ /$1 [L,R=301]
+    RewriteRule ^(.+)/$ %{ENV:BASE}$1 [L,R=301]
 
     # Remove .php extension from URLs
     RewriteCond %{THE_REQUEST} \s/+(.+?)\.php[\s?] [NC]
@@ -55,4 +59,4 @@ DirectoryIndex index.php
     ExpiresByType application/javascript "access plus 1 year"
 </IfModule>
 
-ErrorDocument 404 /index.php
+# 404s are handled by index.php (front controller).

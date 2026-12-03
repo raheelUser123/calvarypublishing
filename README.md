@@ -67,6 +67,10 @@ tools/                 generate-covers.php (rebuilds placeholder SVG covers)
 php -S localhost:8000 router.php
 ```
 
+## Running locally in XAMPP / WAMP (sub-folder)
+
+Put the project in `htdocs/calvarypublishing` and open `http://localhost/calvarypublishing/`. The site detects the sub-folder by itself and prefixes every link, image, form and redirect, so nothing needs editing. Apache needs `mod_rewrite` on and `AllowOverride All` for `htdocs` (both are the XAMPP defaults). At a domain root, on live hosting, no prefix is added.
+
 ## Before launch: replace the placeholder content
 
 - `data/testimonials.php` holds **placeholder** reviews. Replace them with real client reviews used with permission. Publishing invented reviews is misleading and breaks FTC rules.
