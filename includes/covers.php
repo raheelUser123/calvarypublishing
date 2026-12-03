@@ -1,13 +1,41 @@
 <?php
 /**
- * Book cover helpers. Covers are generated once as static SVG files by
- * `php tools/generate-covers.php`, and can be replaced by real JPG/PNG files
- * by setting 'image' on the book in data/books.php.
+ * Book cover helpers.
+ *
+ * To use a real cover, drop the image into assets/img/books/ named after the
+ * book's slug: e.g. morning-mercies.jpg (jpg, jpeg, png or webp). It replaces
+ * the generated SVG everywhere automatically. You can also set
+ * 'image' => '/assets/img/books/any-name.jpg' on the book in data/books.php.
+ *
+ * Generated sample covers are built by `php tools/generate-covers.php`.
  */
 
 function book_image(array $book): string
 {
-    return $book['image'] ?? '/assets/img/books/' . $book['slug'] . '.svg';
+    if (!empty($book['image'])) {
+        return $book['image'];
+    }
+    foreach (['jpg', 'jpeg', 'png', 'webp'] as $ext) {
+        if (is_file(BASE_PATH . '/assets/img/books/' . $book['slug'] . '.' . $ext)) {
+            return '/assets/img/books/' . $book['slug'] . '.' . $ext;
+        }
+    }
+    return '/assets/img/books/' . $book['slug'] . '.svg';
+}
+
+/** "Buy Now" (when the book has a buy_url) or "Request a Copy" button. */
+function book_buy_button(array $book, string $class = 'btn btn--outline-red btn--block'): string
+{
+    if (!empty($book['buy_url'])) {
+        return '<a href="' . e($book['buy_url']) . '" class="' . e($class) . '" target="_blank" rel="noopener">' . icon('book', 'icon icon--xs') . ' Buy Now</a>';
+    }
+    return '<button type="button" class="' . e($class) . '" data-open-modal>' . icon('book', 'icon icon--xs') . ' Request a Copy</button>';
+}
+
+/** True while a book still uses its generated sample cover. */
+function book_has_sample_cover(array $book): bool
+{
+    return substr(book_image($book), -4) === '.svg';
 }
 
 function book_cover_svg(array $b): string

@@ -74,7 +74,7 @@ Put the project in `htdocs/calvarypublishing` and open `http://localhost/calvary
 ## Before launch: replace the placeholder content
 
 - `data/testimonials.php` holds **placeholder** reviews. Replace them with real client reviews used with permission. Publishing invented reviews is misleading and breaks FTC rules.
-- `data/books.php` holds **sample** titles with generated covers. Replace them with real client books, and set `'image' => '/assets/img/books/your-cover.jpg'` for each.
+- `data/books.php` holds **sample** books with generated covers. See "Replacing the sample books" below, and run `php tools/check-books.php` to list what is left.
 - `data/packages.php` and `data/stats.php`: set your real prices, inclusions and numbers.
 - `data/trust.php` holds **placeholder** trust numbers ("100+ authors"), review sites and the author video list. Set real figures, and add each video's YouTube/Vimeo embed URL or MP4 path in `'video'`. Show a review-site name only where you actually have reviews.
 - `.env`: set your real phone, email and address.
@@ -91,6 +91,18 @@ Put the project in `htdocs/calvarypublishing` and open `http://localhost/calvary
 - Font: Poppins (Google Fonts), loaded in `includes/header.php`. Big headings use the Light (300) weight; change that in the "Typography" block near the end of `theme.css`.
 - Book pages: every book in `data/books.php` gets its own page at `/bookstore/{slug}`, using its `'blurb'` text.
 - `/sms-terms` is a template, like the other legal pages. Have it reviewed and matched to your SMS provider before you send texts.
+
+## Replacing the sample books
+
+Every book appears in the Portfolio, the Bookstore, its own page (`/bookstore/{slug}`) and the scrolling book rows. Change it once and it updates everywhere.
+
+1. **Cover:** save the real cover in `assets/img/books/` named after the book's slug, e.g. `morning-mercies.jpg` (`.png` and `.webp` also work). It replaces the sample cover automatically. Use a portrait image, ideally 800×1200 px.
+2. **Details:** edit the book's line in `data/books.php`: `title`, `author`, `genre`, `blurb` (description). If you change the `slug`, rename the image to match.
+3. **Buy link (optional):** add `'buy_url' => 'https://www.amazon.com/...'` and the button becomes "Buy Now" instead of "Request a Copy".
+4. **Add or remove books:** copy a line to add one, delete a line to remove one.
+5. **Check:** `php tools/check-books.php` lists every book still using a sample cover or missing details. When it prints "All books are ready." you are done.
+
+Only use covers and details of books you published or have permission to show.
 
 ## Editing content
 

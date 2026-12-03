@@ -1,12 +1,21 @@
 <?php
 /**
- * Portfolio books.
+ * Books: used by the Portfolio, the Bookstore, each book page (/bookstore/{slug})
+ * and the scrolling book rows on the home and service pages.
  *
- * NOTE: These are SAMPLE / PLACEHOLDER titles with original generated covers
- * (assets/img/books/*.svg). Replace them with real client books (and real
- * cover images) before launch: set 'image' => '/assets/img/books/your-file.jpg'.
+ * NOTE: These are SAMPLE / PLACEHOLDER books. Replace them before launch.
+ * Run `php tools/check-books.php` to list anything still left to replace.
  *
- * 'blurb' is the short description shown on the book's page (/bookstore/{slug}).
+ * HOW TO REPLACE A BOOK (one line each):
+ *   1. Edit its line below: slug, title, author, genre, blurb.
+ *      The slug is the page address: /bookstore/{slug} (lowercase, hyphens).
+ *   2. Put the real cover in assets/img/books/ named {slug}.jpg
+ *      (or .png / .webp). Portrait, about 800x1200 px. It is picked up automatically.
+ *   3. Optional: 'buy_url' => 'https://www.amazon.com/...' shows a
+ *      "Buy Now" button instead of "Request a Copy".
+ *   'motif' and 'palette' only style the generated sample cover; real covers ignore them.
+ *
+ * To add a book, copy a line. To remove one, delete its line.
  *
  * Genres: christian, fiction, memoir, children, self-help, poetry, business
  */

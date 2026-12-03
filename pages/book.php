@@ -12,7 +12,7 @@ $page = [
         '@type' => 'Book', 'name' => $book['title'], 'author' => ['@type' => 'Person', 'name' => $book['author']],
         'genre' => $genreLabel, 'description' => $blurb, 'image' => url(ltrim(book_image($book), '/')),
         'publisher' => ['@type' => 'Organization', 'name' => config('name')],
-    ]],
+    ] + (!empty($book['buy_url']) ? ['url' => $book['buy_url']] : [])],
 ];
 require BASE_PATH . '/includes/header.php';
 $all = data('books');
@@ -37,7 +37,7 @@ usort($related, fn($a, $b) => ($b['genre'] === $book['genre']) <=> ($a['genre'] 
                     <li><?= icon('globe') ?> Major retailers</li>
                 </ul>
                 <div class="btn-row">
-                    <button type="button" class="btn btn--red btn--lg" data-open-modal><?= icon('book', 'icon icon--xs') ?> Request a Copy</button>
+                    <?= book_buy_button($book, 'btn btn--red btn--lg') ?>
                     <a href="/contact-us" class="btn btn--outline-red btn--lg">Ask About This Book</a>
                 </div>
                 <dl class="book-hero__meta">

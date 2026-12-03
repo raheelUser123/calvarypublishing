@@ -23,7 +23,7 @@
                     <a href="/bookstore/<?= e($b['slug']) ?>" class="store-card__cover"><img src="<?= e(book_image($b)) ?>" alt="<?= e($b['title']) ?> by <?= e($b['author']) ?>" width="400" height="600" loading="lazy"></a>
                     <h3><a href="/bookstore/<?= e($b['slug']) ?>"><?= e($b['title']) ?></a></h3>
                     <p><?= e($b['author']) ?></p>
-                    <button type="button" class="btn btn--outline-red btn--block" data-open-modal><?= icon('book', 'icon icon--xs') ?> Request a Copy</button>
+                    <?= book_buy_button($b) ?>
                 </article>
             <?php endforeach; ?>
         </div>

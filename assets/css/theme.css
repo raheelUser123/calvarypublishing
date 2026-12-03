@@ -753,3 +753,5 @@ h3, h4, .footer__title, .post-card__title, .prose h2, .article-faq h2, .article-
 .footer__contact p { margin: 0 0 14px; line-height: 1.55; font-size: 14.5px; }
 .footer__card { border-top-color: #f2b8c0; }
 .book-hero__info .pillbar { display: inline-flex; width: auto; }
+/* Real covers of any size keep the book shape (2:3) everywhere */
+img[src*="/img/books/"] { aspect-ratio: 2 / 3; object-fit: cover; }
