@@ -37,13 +37,16 @@ $page['schema'] = [['@type' => 'Blog', '@id' => url('blog') . '#blog', 'name' =>
 $page['head_extra'] = '<link rel="alternate" type="application/rss+xml" title="' . e(config('name')) . ' Blog" href="/blog/feed.xml">';
 
 require BASE_PATH . '/includes/header.php';
-component('page-hero', [
-    'title'   => $category ? e($catName) . ' <span>Articles</span>' : 'The Author\'s <span>Blog</span>',
-    'eyebrow' => 'Resources for authors',
-    'text'    => $category ? 'Practical advice on ' . strtolower($catName) . ' from our writers, editors and publishing experts.' : 'Practical, faith-friendly guides to writing, publishing and marketing your book — from our team of publishing professionals.',
-    'crumbs'  => $category ? ['Blog' => '/blog', $catName => $base] : ['Blog' => '/blog'],
-]);
-$featured = (!$category && $pageNo === 1) ? array_shift($list) : null;
+?>
+<section class="page-hero">
+    <div class="container narrow">
+        <p class="kicker"><?= $category ? 'Blogs · ' . e($catName) : 'Blogs' ?></p>
+        <h1><?= $category ? e($catName) : 'Publishing Made Simple' ?></h1>
+        <p class="page-hero__text"><?= $category ? 'Practical advice on ' . e(strtolower($catName)) . ' from our writers, editors and publishing experts.' : 'With the right knowledge, publishing your book is easier than you think. Browse our guides for the insights you need.' ?></p>
+    </div>
+</section>
+<?php
+$featured = null;
 ?>
 <section class="section blog">
     <div class="container">

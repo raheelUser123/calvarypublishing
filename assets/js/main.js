@@ -192,7 +192,7 @@
         };
         requestAnimationFrame(step);
     };
-    const revealEls = $$('.section-head, .service-card, .process__step, .feature, .package, .book, .why__item, .intro__content, .accordion__item');
+    const revealEls = $$('.section-head, .sec-head, .service-card, .process__step, .feature, .package, .book, .why__item, .intro__content, .accordion__item, .ocard, .bcard, .scard');
     if ('IntersectionObserver' in window) {
         revealEls.forEach(el => el.classList.add('reveal'));
         const io = new IntersectionObserver(entries => {
@@ -206,6 +206,45 @@
         revealEls.forEach(el => io.observe(el));
         counters.forEach(el => { el.textContent = '0'; io.observe(el); });
     }
+
+
+    /* Horizontal scrollers (author videos, bookstore) */
+    $$('[data-scroller]').forEach(sc => {
+        const track = $('.scroller__track', sc);
+        $$('.scroller__btn', sc).forEach(btn => btn.addEventListener('click', () => {
+            const card = track.firstElementChild;
+            const step = card ? card.getBoundingClientRect().width + 30 : 300;
+            track.scrollBy({ left: step * Number(btn.dataset.dir), behavior: 'smooth' });
+        }));
+    });
+
+    /* Video testimonials */
+    document.addEventListener('click', e => {
+        const btn = e.target.closest('[data-video]');
+        if (!btn) return;
+        const src = btn.dataset.video;
+        const wrap = document.createElement('div');
+        wrap.className = 'video-modal';
+        const media = /\.(mp4|webm)(\?|$)/i.test(src)
+            ? '<video src="' + encodeURI(src) + '" controls autoplay playsinline></video>'
+            : '<iframe src="' + encodeURI(src) + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Author video"></iframe>';
+        wrap.innerHTML = '<div class="video-modal__inner"><button type="button" class="video-modal__close" aria-label="Close video">&times;</button>' + media + '</div>';
+        const close = () => { wrap.remove(); document.body.classList.remove('modal-open'); };
+        wrap.addEventListener('click', ev => { if (ev.target === wrap || ev.target.closest('.video-modal__close')) close(); });
+        document.addEventListener('keydown', function esc(ev) { if (ev.key === 'Escape') { close(); document.removeEventListener('keydown', esc); } });
+        document.body.appendChild(wrap);
+        document.body.classList.add('modal-open');
+    });
+
+
+    /* Tabs */
+    $$('[data-tabs]').forEach(box => {
+        const btns = $$('.tabs__btn', box), panels = $$('.tabs__panel', box);
+        btns.forEach(btn => btn.addEventListener('click', () => {
+            btns.forEach(b => { b.classList.toggle('is-active', b === btn); b.setAttribute('aria-selected', String(b === btn)); });
+            panels.forEach((p, i) => { p.hidden = String(i) !== btn.dataset.tab; });
+        }));
+    });
 
     /* Blog reading progress */
     const progress = document.getElementById('readProgress');

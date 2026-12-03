@@ -26,6 +26,27 @@ class LeadService
             'source_page' => $clean('source_page', 300),
         ];
 
+        // Optional project details from the detailed contact form; stored with the message.
+        $extras = [
+            'Preferred contact' => $clean('contact_method', 40),
+            'Book title'        => $clean('book_title', 200),
+            'Genre'             => $clean('genre', 80),
+            'Word count'        => $clean('word_count', 60),
+            'Target publish date' => $clean('target_date', 20),
+            'Manuscript link'   => filter_var($clean('manuscript_link', 500), FILTER_VALIDATE_URL) ?: '',
+            'Heard about us'    => $clean('heard_about', 80),
+            'First-time author' => $clean('first_time', 20),
+        ];
+        $extras = array_filter($extras, fn($v) => $v !== '');
+        if ($extras) {
+            $lines = [];
+            foreach ($extras as $k => $v) $lines[] = $k . ': ' . $v;
+            $data['message'] = trim($data['message'] . "\n\n--- Project details ---\n" . implode("\n", $lines));
+        }
+
+        if (!empty($in['require_agree']) && empty($in['agree'])) {
+            $errors['agree'] = 'Please agree to the Terms & Conditions and Privacy Policy.';
+        }
         if ($data['form_type'] !== 'newsletter' && mb_strlen($data['name']) < 2) {
             $errors['name'] = 'Please enter your name.';
         }

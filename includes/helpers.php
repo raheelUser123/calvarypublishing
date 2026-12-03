@@ -141,3 +141,43 @@ function service_options(): array
     }
     return $out;
 }
+
+/** Services split into the two mega-menu / footer groups. */
+function service_groups(): array
+{
+    $all = data('services');
+    $groups = [
+        'publish' => ['kicker' => 'Start here', 'title' => 'Publish Your Book', 'slugs' => ['ghostwriting-services', 'book-editing-services', 'book-cover-design', 'book-formatting', 'christian-book-publishing', 'childrens-book-illustration']],
+        'grow'    => ['kicker' => 'Next steps', 'title' => 'Launch & Grow', 'slugs' => ['book-publishing-services', 'book-marketing-services', 'audiobook-production', 'author-website-design']],
+    ];
+    $used = [];
+    foreach ($groups as &$g) {
+        $g['items'] = [];
+        foreach ($g['slugs'] as $s) {
+            if (isset($all[$s])) { $g['items'][$s] = $all[$s]; $used[] = $s; }
+        }
+    }
+    unset($g);
+    foreach ($all as $s => $svc) { // any service not listed above goes in the first group
+        if (!in_array($s, $used, true)) $groups['publish']['items'][$s] = $svc;
+    }
+    return $groups;
+}
+
+/** Short tagline for a service in the menu. */
+function service_tagline(array $s): string
+{
+    static $map = [
+        'Ghostwriting' => 'Your voice, professionally written',
+        'Book Editing' => 'Developmental, line & copyediting',
+        'Book Cover Design' => 'Custom, genre-perfect covers',
+        'Book Formatting & Layout' => 'Print & ebook interior layout',
+        'Christian Book Publishing' => 'Faith-centered publishing',
+        "Children's Book Illustration" => 'Illustrations for young readers',
+        'Book Publishing' => 'Amazon, IngramSpark & 40K+ outlets',
+        'Book Marketing' => 'Launch plans, ads & author branding',
+        'Audiobook Production' => 'Studio narration & distribution',
+        'Author Website Design' => 'A professional home for your books',
+    ];
+    return $s['tagline'] ?? $map[$s['name']] ?? mb_strimwidth($s['short'], 0, 48, '…');
+}

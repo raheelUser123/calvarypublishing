@@ -72,8 +72,17 @@ php -S localhost:8000 router.php
 - `data/testimonials.php` holds **placeholder** reviews. Replace them with real client reviews used with permission. Publishing invented reviews is misleading and breaks FTC rules.
 - `data/books.php` holds **sample** titles with generated covers. Replace them with real client books, and set `'image' => '/assets/img/books/your-cover.jpg'` for each.
 - `data/packages.php` and `data/stats.php`: set your real prices, inclusions and numbers.
+- `data/trust.php` holds **placeholder** trust numbers ("100+ authors"), review sites and the author video list. Set real figures, and add each video's YouTube/Vimeo embed URL or MP4 path in `'video'`. Show a review-site name only where you actually have reviews.
 - `.env`: set your real phone, email and address.
 - `pages/privacy-policy.php`, `terms.php` and `refund-policy.php` are templates. Have a lawyer review them.
+
+## Layout and components
+
+- Styles: `assets/css/style.css` is the base and `assets/css/theme.css` holds the current design (floating pill header, mega menu, marquees, carded footer). Edit colours in the `:root` tokens at the top of `theme.css`.
+- Home section order lives in `pages/home.php`. Each section is a component in `includes/components/`: `trust-row`, `platforms` (retailer band), `why`, `author-videos`, `bookstore`, `services-split`, `client-books`, `reviews`, `resources` (latest blog posts) and `faq`. Reorder or remove them with one line each.
+- The services mega menu and footer columns come from `service_groups()` in `includes/helpers.php`.
+- `/bookstore` lists `data/books.php`. "Request a Copy" opens the quote form; there is no cart or payment.
+- `/contact-us` uses the detailed `contact-form` component. Instead of a file upload, authors paste a manuscript link (Google Drive or Dropbox). The extra fields are added to the lead's message under "Project details".
 
 ## Editing content
 

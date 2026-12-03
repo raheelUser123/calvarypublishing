@@ -6,26 +6,29 @@ $page = [
     'breadcrumbs' => ['Contact Us' => '/contact-us'],
 ];
 require BASE_PATH . '/includes/header.php';
-component('page-hero', ['title' => 'Contact <span>Us</span>', 'eyebrow' => 'We would love to hear from you', 'text' => 'Schedule your free consultation and get a custom publishing plan for your book.', 'crumbs' => ['Contact Us' => '/contact-us']]);
 ?>
-<section class="section contact-strip" id="form">
-    <div class="container contact-strip__inner">
-        <div class="contact-strip__info">
-            <p class="eyebrow">Get in touch</p>
-            <h2 class="section-title section-title--left">Let's Talk About <span>Your Book</span></h2>
-            <p>Whether you have a finished manuscript or just an idea, our publishing consultants will help you understand your options — with no pressure and no obligation.</p>
-            <ul class="contact-list">
-                <li><span><?= icon('phone') ?></span><div><small>Call us</small><a href="<?= e(tel_link()) ?>"><?= e(config('phone')) ?></a></div></li>
-                <li><span><?= icon('mail') ?></span><div><small>Email us</small><a href="mailto:<?= e(config('email')) ?>"><?= e(config('email')) ?></a></div></li>
-                <li><span><?= icon('pin') ?></span><div><small>Visit us</small><p><?= e(config('address')) ?></p></div></li>
-                <li><span><?= icon('clock') ?></span><div><small>Office hours</small><p><?= e(config('hours')) ?></p></div></li>
-            </ul>
+<section class="contact2">
+    <div class="container">
+        <div class="sec-head">
+            <p class="kicker kicker--caps">Get in touch</p>
+            <h1>Let's Bring Your Book to Life</h1>
+            <p>Have a question or ready to start your publishing journey? Fill out the form below and our team will get back to you within one business day.</p>
         </div>
-        <div class="contact-strip__form">
-            <?php component('lead-form', ['form_type' => 'contact', 'id_prefix' => 'contact', 'title' => 'Send Us a <span>Message</span>', 'button' => 'Send Message']); ?>
+        <div class="contact2__grid">
+            <aside class="contact2__info">
+                <h2>Contact Information</h2>
+                <p>Reach out to us directly or fill in the form — our publishing experts are ready to help.</p>
+                <ul>
+                    <li><span><?= icon('phone') ?></span><div><small>Call us</small><a href="<?= e(tel_link()) ?>"><?= e(config('phone')) ?></a></div></li>
+                    <?php if (config('whatsapp')): ?><li><span><?= icon('whatsapp') ?></span><div><small>WhatsApp</small><a href="https://wa.me/<?= e(preg_replace('/\D/', '', config('whatsapp'))) ?>" target="_blank" rel="noopener"><?= e(config('whatsapp')) ?></a></div></li><?php endif; ?>
+                    <li><span><?= icon('mail') ?></span><div><small>Email us</small><a href="mailto:<?= e(config('email')) ?>"><?= e(config('email')) ?></a></div></li>
+                    <li><span><?= icon('pin') ?></span><div><small>Office</small><p><?= e(config('address')) ?></p></div></li>
+                    <li><span><?= icon('clock') ?></span><div><small>Hours</small><p><?= e(config('hours')) ?></p></div></li>
+                </ul>
+            </aside>
+            <div class="contact2__form"><?php component('contact-form'); ?></div>
         </div>
     </div>
 </section>
 <?php
-component('faq');
 require BASE_PATH . '/includes/footer.php';

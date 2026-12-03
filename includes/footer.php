@@ -1,89 +1,62 @@
 </main>
 
-<?php $services = data('services'); ?>
+<?php $groups = service_groups(); ?>
 <footer class="footer">
-    <div class="footer__cta">
-        <div class="container footer__cta-inner">
+    <div class="footer__card">
+        <div class="footer__grid">
+            <div class="footer__brand">
+                <a href="/" aria-label="<?= e(config('name')) ?> home"><img src="/assets/img/logo.png" alt="<?= e(config('name')) ?>" width="560" height="214" loading="lazy"></a>
+            </div>
             <div>
-                <p class="eyebrow eyebrow--light">Your story matters</p>
-                <h2 class="footer__cta-title">Ready to become a published author?</h2>
+                <h3 class="footer__title">Publish Your Book</h3>
+                <ul class="footer__links">
+                    <?php foreach ($groups['publish']['items'] as $navSlug => $s): ?><li><a href="/<?= e($navSlug) ?>"><?= e($s['name']) ?></a></li><?php endforeach; ?>
+                </ul>
             </div>
-            <div class="footer__cta-actions">
-                <button type="button" class="btn btn--red btn--lg" data-open-modal>Start Your Book Today</button>
-                <a href="<?= e(tel_link()) ?>" class="btn btn--ghost btn--lg"><?= icon('phone', 'icon icon--xs') ?> <?= e(config('phone')) ?></a>
+            <div>
+                <h3 class="footer__title">Launch &amp; Grow</h3>
+                <ul class="footer__links">
+                    <li><a href="/services">Our Services</a></li>
+                    <?php foreach ($groups['grow']['items'] as $navSlug => $s): ?><li><a href="/<?= e($navSlug) ?>"><?= e($s['name']) ?></a></li><?php endforeach; ?>
+                    <li><a href="/packages">Packages</a></li>
+                    <li><a href="/portfolio">Portfolio</a></li>
+                    <li><a href="/bookstore">Bookstore</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="footer__title">Company</h3>
+                <ul class="footer__links">
+                    <li><a href="/about-us">About us</a></li>
+                    <li><a href="/blog">Blogs</a></li>
+                    <li><a href="/faq">FAQs</a></li>
+                    <li><a href="/contact-us">Contact Us</a></li>
+                    <li><a href="/get-a-quote">Get a Quote</a></li>
+                    <li><a href="/privacy-policy">Privacy Policy</a></li>
+                    <li><a href="/refund-policy">Refund Policy</a></li>
+                    <li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li>
+                </ul>
+            </div>
+            <div class="footer__contact">
+                <h3 class="footer__title">Get in Touch</h3>
+                <p><a href="mailto:<?= e(config('email')) ?>"><?= e(config('email')) ?></a></p>
+                <p><strong>Main:</strong> <a href="<?= e(tel_link()) ?>"><?= e(config('phone')) ?></a></p>
+                <?php if (config('whatsapp')): ?><p><strong>WhatsApp:</strong> <a href="https://wa.me/<?= e(preg_replace('/\D/', '', config('whatsapp'))) ?>" target="_blank" rel="noopener"><?= e(config('whatsapp')) ?></a></p><?php endif; ?>
+                <p class="footer__muted"><strong>Office:</strong> <?= e(config('address')) ?></p>
+                <p class="footer__muted"><strong>Hours:</strong> <?= e(config('hours')) ?></p>
+            </div>
+            <div>
+                <h3 class="footer__title">Social Links</h3>
+                <ul class="social">
+                    <?php foreach ((config('social') ?: ['facebook' => '#', 'linkedin' => '#', 'instagram' => '#', 'youtube' => '#']) as $net => $link): ?>
+                        <li><a href="<?= e($link) ?>" target="_blank" rel="noopener" aria-label="<?= e(ucfirst($net)) ?>"><?= icon($net) ?></a></li>
+                    <?php endforeach; ?>
+                </ul>
             </div>
         </div>
-    </div>
-
-    <div class="container footer__grid">
-        <div class="footer__brand">
-            <a href="/" aria-label="<?= e(config('name')) ?> home"><img src="/assets/img/logo-full-white.png" alt="<?= e(config('name')) ?>" width="520" height="235" loading="lazy"></a>
-            <p>A full-service Christian and independent publishing house helping authors write, publish and share books that inspire faith, hope and purpose.</p>
-            <?php if (config('social')): ?>
-            <ul class="social">
-                <?php foreach (config('social') as $net => $link): ?>
-                    <li><a href="<?= e($link) ?>" target="_blank" rel="noopener" aria-label="<?= e(ucfirst($net)) ?>"><?= icon($net) ?></a></li>
-                <?php endforeach; ?>
-            </ul>
-            <?php endif; ?>
-        </div>
-
-        <div>
-            <h3 class="footer__title">Services</h3>
-            <ul class="footer__links">
-                <?php foreach (array_slice($services, 0, 7, true) as $navSlug => $s): ?>
-                    <li><a href="/<?= e($navSlug) ?>"><?= e($s["name"]) ?></a></li>
-                <?php endforeach; ?>
-            </ul>
-        </div>
-
-        <div>
-            <h3 class="footer__title">Company</h3>
-            <ul class="footer__links">
-                <li><a href="/about-us">About Us</a></li>
-                <li><a href="/packages">Packages &amp; Pricing</a></li>
-                <li><a href="/portfolio">Portfolio</a></li>
-                <li><a href="/blog">Blog</a></li>
-                <li><a href="/faq">FAQs</a></li>
-                <li><a href="/contact-us">Contact Us</a></li>
-                <li><a href="/christian-book-publishing">Christian Publishing</a></li>
-                <li><a href="/childrens-book-illustration">Children's Books</a></li>
-            </ul>
-        </div>
-
-        <div>
-            <h3 class="footer__title">Get in Touch</h3>
-            <ul class="footer__contact">
-                <li><?= icon('phone') ?><a href="<?= e(tel_link()) ?>"><?= e(config('phone')) ?></a></li>
-                <li><?= icon('mail') ?><a href="mailto:<?= e(config('email')) ?>"><?= e(config('email')) ?></a></li>
-                <li><?= icon('pin') ?><span><?= e(config('address')) ?></span></li>
-                <li><?= icon('clock') ?><span><?= e(config('hours')) ?></span></li>
-            </ul>
-            <form class="newsletter js-form" id="newsletter" action="/submit" method="post" novalidate>
-                <?= csrf_field() ?>
-                <input type="hidden" name="form_type" value="newsletter">
-                <input type="hidden" name="source_page" value="<?= e(current_path()) ?>">
-                <input type="hidden" name="ts" value="<?= time() ?>">
-                <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-                <label for="nl-email" class="footer__title footer__title--sm">Author tips in your inbox</label>
-                <div class="newsletter__row">
-                    <input id="nl-email" type="email" name="email" placeholder="Your email address" required>
-                    <button type="submit" class="btn btn--red" aria-label="Subscribe"><?= icon('send') ?></button>
-                </div>
-                <p class="form-msg" role="status"><?= e(flash('newsletter_ok') ?? '') ?></p>
-            </form>
-        </div>
-    </div>
-
-    <div class="footer__bottom">
-        <div class="container footer__bottom-inner">
-            <p>&copy; <?= date('Y') ?> <?= e(config('name')) ?>. All rights reserved. <span class="footer__tagline"><?= e(config('tagline')) ?></span></p>
-            <ul>
-                <li><a href="/privacy-policy">Privacy Policy</a></li>
-                <li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li>
-                <li><a href="/refund-policy">Refund Policy</a></li>
-                <li><a href="/sitemap.xml">Sitemap</a></li>
-            </ul>
+        <div class="footer__bottom">
+            <div class="footer__badge"><span class="footer__badge-icon footer__badge-icon--green"><?= icon('check') ?></span><p><strong>Free consultation</strong><small>No-obligation quote for every project</small></p></div>
+            <div class="footer__badge"><span class="footer__badge-icon"><?= icon('shield') ?></span><p><strong>Your rights, protected</strong><small>Keep 100% of your rights &amp; royalties</small></p></div>
+            <p class="footer__legal">&copy; <?= date('Y') ?> <?= e(config('name')) ?>. All rights reserved. <span><?= e(config('tagline')) ?></span></p>
         </div>
     </div>
 </footer>

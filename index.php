@@ -12,6 +12,7 @@ $routes = [
     'services'             => 'services',
     'packages'             => 'packages',
     'portfolio'            => 'portfolio',
+    'bookstore'            => 'bookstore',
     'about-us'             => 'about',
     'contact-us'           => 'contact',
     'faq'                  => 'faq',

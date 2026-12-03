@@ -1,12 +1,8 @@
-<section class="platforms" aria-label="Distribution platforms">
-    <div class="container platforms__inner">
-        <p class="platforms__label">Publish &amp; distribute on</p>
-        <div class="platforms__track">
-            <div class="platforms__list">
-                <?php for ($i = 0; $i < 2; $i++): foreach (data('platforms') as $pf): ?>
-                    <span class="platforms__item"<?= $i ? ' aria-hidden="true"' : '' ?>><?= e($pf) ?></span>
-                <?php endforeach; endfor; ?>
-            </div>
-        </div>
+<?php $list = data('platforms'); ?>
+<div class="retailers" aria-label="Where your book can be sold">
+    <div class="retailers__track">
+        <?php for ($i = 0; $i < 2; $i++): foreach ($list as $k => $name): ?>
+            <span class="retailers__item retailers__item--<?= $k % 4 ?>"<?= $i ? ' aria-hidden="true"' : '' ?>><?= e($name) ?></span>
+        <?php endforeach; endfor; ?>
     </div>
-</section>
+</div>

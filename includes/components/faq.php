@@ -1,18 +1,18 @@
-<?php $faqs = $faqs ?? array_slice(data('faqs'), 0, 6); $heading = $heading ?? 'Frequently Asked <span>Questions</span>'; ?>
-<section class="section faq">
-    <div class="container faq__inner">
-        <div class="faq__intro">
-            <p class="eyebrow">FAQs</p>
-            <h2 class="section-title section-title--left"><?= $heading ?></h2>
-            <p>Have a question that is not answered here? Our publishing consultants are happy to help.</p>
-            <a href="<?= e(tel_link()) ?>" class="btn btn--navy"><?= icon('phone', 'icon icon--xs') ?> <?= e(config('phone')) ?></a>
-            <button type="button" class="btn btn--outline-red" data-open-modal>Ask a Question</button>
+<?php
+$faqs = $faqs ?? array_slice(data('faqs'), 0, 7);
+$heading = $heading ?? 'Frequently Asked Questions';
+?>
+<section class="sec faq2">
+    <div class="container">
+        <div class="sec-head">
+            <h2><?= $heading ?></h2>
+            <p class="muted"><?= e($sub ?? 'Everything you need to know about publishing with ' . config('name') . '.') ?></p>
         </div>
-        <div class="accordion">
+        <div class="faq2__list">
             <?php foreach ($faqs as $i => $f): ?>
-                <details class="accordion__item"<?= $i === 0 ? ' open' : '' ?>>
-                    <summary><?= e($f['q']) ?><span class="accordion__icon"><?= icon('plus') ?></span></summary>
-                    <div class="accordion__body"><p><?= $f['a'] ?></p></div>
+                <details class="faq2__item"<?= $i === 0 ? ' open' : '' ?>>
+                    <summary><?= e($f['q']) ?><span class="faq2__icon" aria-hidden="true"></span></summary>
+                    <div class="faq2__body"><p><?= $f['a'] ?></p></div>
                 </details>
             <?php endforeach; ?>
         </div>

@@ -6,53 +6,61 @@ $page = [
     'breadcrumbs' => ['About Us' => '/about-us'],
 ];
 require BASE_PATH . '/includes/header.php';
-component('page-hero', ['title' => 'About <span>Calvary Publishers</span>', 'eyebrow' => 'Faith. Hope. Inspiration.', 'text' => 'One story at a time, we help authors share messages that change lives.', 'crumbs' => ['About Us' => '/about-us']]);
 $books = data('books');
+$stats = data('stats');
 ?>
-<section class="section intro">
-    <div class="container intro__inner">
-        <div class="intro__content">
-            <p class="eyebrow">Our story</p>
-            <h2 class="section-title section-title--left">Publishing With <span>Purpose</span></h2>
-            <p>Calvary Publishers was founded on a simple conviction: stories of faith, hope and redemption deserve to be told with excellence. Too many authors with powerful messages were left with two poor choices — wait years for a traditional publisher, or struggle alone through self-publishing.</p>
-            <p>We built a third way. Our team of writers, editors, designers and marketers gives every author the quality of a major publishing house, while you keep full creative control, full ownership and 100% of your royalties.</p>
-            <p>Our name points to the heart of our mission. Just as Calvary represents hope offered to all, we believe every person has a story worth sharing — and we are honored to help tell it.</p>
+<section class="page-hero page-hero--about">
+    <div class="container narrow">
+        <p class="kicker kicker--caps"><?= e(config('name')) ?></p>
+        <h1>Publishing Made For You</h1>
+        <p class="page-hero__text">Bringing your book to life shouldn't mean fighting confusing contracts or giving up your rights. At <?= e(config('name')) ?>, we provide transparent, author-first publishing services that turn your manuscript into a professionally edited, beautifully designed and widely distributed book — while you keep 100% of your ownership and royalties.</p>
+    </div>
+    <div class="container">
+        <div class="cover-wall" aria-hidden="true">
+            <?php foreach (array_merge($books, array_slice($books, 0, 4)) as $i => $b): ?><img src="<?= e(book_image($b)) ?>" alt="" width="400" height="600" style="--r:<?= ($i % 5) * 2 - 4 ?>deg"><?php endforeach; ?>
+            <div class="cover-wall__label"><span class="cover-wall__icon"><?= icon('dove') ?></span><p><strong>Faith. Hope. Inspiration.</strong>One story at a time.</p></div>
         </div>
-        <div class="intro__visual" aria-hidden="true">
-            <div class="mockup">
-                <img class="mockup__book mockup__book--back" src="<?= e(book_image($books[1])) ?>" alt="" width="400" height="600" loading="lazy">
-                <img class="mockup__book mockup__book--front" src="<?= e(book_image($books[9])) ?>" alt="" width="400" height="600" loading="lazy">
-                <div class="mockup__card mockup__card--1"><?= icon('heart') ?><span><strong>Faith-Centered</strong>Grace &amp; truth in every page</span></div>
-                <div class="mockup__card mockup__card--2"><?= icon('award') ?><span><strong>Excellence</strong>Industry-standard quality</span></div>
-            </div>
-        </div>
+        <p class="note-box">Our name points to the heart of our mission. Just as Calvary represents hope offered to all, we believe every person has a story worth sharing — and we are honored to help tell it with excellence.</p>
     </div>
 </section>
 
-<section class="section values">
+<section class="sec how-work">
     <div class="container">
-        <div class="section-head">
-            <p class="eyebrow">What guides us</p>
-            <h2 class="section-title">Our Mission &amp; <span>Values</span></h2>
-        </div>
-        <div class="features__grid">
+        <div class="sec-head"><h2 class="h-md">How Publishing Should Work</h2></div>
+        <div class="tcards">
             <?php foreach ([
-                ['target', 'Our Mission', 'To help authors publish books that inspire faith, hope and purpose — with excellence, integrity and care.'],
-                ['globe', 'Our Vision', 'A world where every life-changing story finds the readers who need it.'],
-                ['shield', 'Integrity', 'Honest advice, transparent pricing and no surprises — ever.'],
-                ['heart', 'Servant Leadership', 'We serve authors first, treating every manuscript like our own.'],
-                ['award', 'Excellence', 'Work that honors your message and stands beside any major publisher.'],
-                ['users', 'Partnership', 'You are never alone — your dedicated team walks with you start to finish.'],
+                ['shield', 'Complete Ownership & Freedom', 'Keep 100% of your copyright, royalties and creative control. We provide the expertise and the execution while you stay in full command of your work.'],
+                ['edit', 'End-to-End Professional Editing', 'From developmental editing to final proofreading, cover design and interior layout, our team makes sure your book meets professional industry standards.'],
+                ['globe', 'Worldwide Book Distribution', 'Reach readers everywhere. We publish your book in print, ebook and audio and list it with major retailers and library channels.'],
             ] as [$ic, $t, $d]): ?>
-                <div class="feature"><span class="feature__icon"><?= icon($ic) ?></span><h3><?= e($t) ?></h3><p><?= e($d) ?></p></div>
+                <div class="tcard"><span class="ocard__icon"><?= icon($ic) ?></span><h3><?= e($t) ?></h3><p><?= e($d) ?></p></div>
             <?php endforeach; ?>
         </div>
     </div>
 </section>
+
+<section class="numbers">
+    <div class="container">
+        <p class="numbers__title"><?= e(config('name')) ?> by the Numbers</p>
+        <div class="numbers__grid">
+            <?php foreach ($stats as $st): ?>
+                <div class="numbers__item"><strong><span data-count="<?= (int) $st['n'] ?>"><?= (int) $st['n'] ?></span><em><?= e($st['s']) ?></em></strong><span><?= e($st['l']) ?></span></div>
+            <?php endforeach; ?>
+        </div>
+    </div>
+</section>
+
+<section class="mission">
+    <div class="container narrow">
+        <h2>Made By Readers, For Writers</h2>
+        <p><?= e(config('name')) ?> was founded on a simple mission: to make professional publishing accessible, transparent and hassle-free for authors with stories of faith, hope and purpose. We remove the confusing gatekeeping and technical hurdles so you can focus on what matters most — writing and inspiring your readers.</p>
+    </div>
+</section>
+
 <?php
-component('stats');
-component('why-us');
-component('process');
-component('testimonials');
-component('cta-banner');
+component('bookstore');
+component('client-books');
+component('reviews');
+component('resources');
+component('faq');
 require BASE_PATH . '/includes/footer.php';

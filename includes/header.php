@@ -8,7 +8,7 @@ $bodyClass = $page['body_class'] ?? '';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#071c36">
+    <meta name="theme-color" content="#ffffff">
     <meta name="format-detection" content="telephone=no">
 <?php render_seo($page); ?>
     <link rel="icon" href="/favicon.ico" sizes="any">
@@ -17,9 +17,10 @@ $bodyClass = $page['body_class'] ?? '';
     <link rel="manifest" href="/site.webmanifest">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Montserrat:wght@400;500;600;700;800&family=Lora:ital@0;1&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&display=swap">
     <link rel="preload" as="image" href="/assets/img/logo.png">
     <link rel="stylesheet" href="<?= asset('css/style.css') ?>">
+    <link rel="stylesheet" href="<?= asset('css/theme.css') ?>">
 <?php if (config('analytics.gtm')): ?>
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','<?= e(config('analytics.gtm')) ?>');</script>
 <?php endif; ?>
@@ -31,61 +32,56 @@ $bodyClass = $page['body_class'] ?? '';
 <body class="<?= e($bodyClass) ?>">
 <a class="skip-link" href="#main">Skip to content</a>
 
-<div class="topbar">
-    <div class="container topbar__inner">
-        <p class="topbar__promo"><?= icon('star', 'icon icon--xs') ?> Limited time: <strong>Free manuscript review</strong> &amp; consultation for new authors</p>
-        <ul class="topbar__contact">
-            <li><a href="mailto:<?= e(config('email')) ?>"><?= icon('mail', 'icon icon--xs') ?> <?= e(config('email')) ?></a></li>
-            <li><a href="<?= e(tel_link()) ?>"><?= icon('phone', 'icon icon--xs') ?> <?= e(config('phone')) ?></a></li>
-        </ul>
-    </div>
-</div>
-
 <header class="header" id="header">
-    <div class="container header__inner">
+    <div class="header__bar">
         <a href="/" class="header__logo" aria-label="<?= e(config('name')) ?> home">
             <img src="/assets/img/logo.png" alt="<?= e(config('name')) ?> logo" width="560" height="214">
         </a>
 
         <nav class="nav" id="nav" aria-label="Main navigation">
             <ul class="nav__list">
-                <li><a href="/" class="nav__link<?= current_path() === '/' ? ' is-active' : '' ?>">Home</a></li>
+                <li><a href="/about-us" class="nav__link<?= is_active('about-us') ?>">About</a></li>
+                <li><a href="/blog" class="nav__link<?= is_active('blog') ?>">Blogs</a></li>
                 <li class="nav__item--dropdown">
-                    <a href="/services" class="nav__link<?= is_active('services') ?>" aria-haspopup="true">Services <?= icon('chevron', 'icon icon--xs') ?></a>
+                    <a href="/services" class="nav__link<?= is_active('services') ?>" aria-haspopup="true">Services <span class="caret" aria-hidden="true"></span></a>
                     <div class="mega">
-                        <div class="mega__grid">
-                            <?php foreach ($services as $navSlug => $s): ?>
-                                <a href="/<?= e($navSlug) ?>" class="mega__item<?= is_active($navSlug) ?>">
-                                    <span class="mega__icon"><?= icon($s['icon']) ?></span>
-                                    <span><strong><?= e($s['name']) ?></strong><small><?= e(mb_strimwidth($s['short'], 0, 62, '…')) ?></small></span>
-                                </a>
-                            <?php endforeach; ?>
+                        <?php foreach (service_groups() as $g): ?>
+                        <div class="mega__col">
+                            <p class="mega__kicker"><?= e($g['kicker']) ?></p>
+                            <p class="mega__heading"><?= e($g['title']) ?></p>
+                            <ul class="mega__list">
+                                <?php foreach ($g['items'] as $navSlug => $s): ?>
+                                    <li><a href="/<?= e($navSlug) ?>" class="mega__item<?= is_active($navSlug) ?>">
+                                        <span class="mega__icon"><?= icon($s['icon']) ?></span>
+                                        <span><strong><?= e($s['name']) ?></strong><small><?= e(service_tagline($s)) ?></small></span>
+                                    </a></li>
+                                <?php endforeach; ?>
+                            </ul>
                         </div>
-                        <div class="mega__cta">
-                            <p class="mega__title">Not sure where to start?</p>
-                            <p>Speak with a publishing consultant — free, no obligation.</p>
-                            <a href="<?= e(tel_link()) ?>" class="btn btn--red btn--sm"><?= icon('phone', 'icon icon--xs') ?> <?= e(config('phone')) ?></a>
+                        <?php endforeach; ?>
+                        <div class="mega__promo">
+                            <span class="mega__promo-icon"><?= icon('headphones') ?></span>
+                            <p class="mega__promo-title">Not sure where to start?</p>
+                            <p>Talk to a publishing expert and get a free, personalized plan for your book.</p>
+                            <a href="<?= e(tel_link()) ?>" class="btn btn--white btn--block">Book a Free Call <?= icon('arrow', 'icon icon--xs') ?></a>
+                            <a href="/bookstore" class="mega__promo-link"><?= icon('book') ?> Visit the Bookstore</a>
+                            <a href="/services" class="mega__promo-link"><?= icon('layout') ?> View all services</a>
                         </div>
                     </div>
                 </li>
-                <li><a href="/packages" class="nav__link<?= is_active('packages') ?>">Packages</a></li>
+                <li><a href="/bookstore" class="nav__link<?= is_active('bookstore') ?>">Bookstore <span class="badge-new">New</span></a></li>
                 <li><a href="/portfolio" class="nav__link<?= is_active('portfolio') ?>">Portfolio</a></li>
-                <li><a href="/about-us" class="nav__link<?= is_active('about-us') ?>">About Us</a></li>
-                <li><a href="/blog" class="nav__link<?= is_active('blog') ?>">Blog</a></li>
-                <li><a href="/contact-us" class="nav__link<?= is_active('contact-us') ?>">Contact</a></li>
+                <li><a href="/contact-us" class="nav__link<?= is_active('contact-us') ?>">Contact Us</a></li>
             </ul>
             <div class="nav__mobile-cta">
-                <a href="<?= e(tel_link()) ?>" class="btn btn--outline"><?= icon('phone', 'icon icon--xs') ?> <?= e(config('phone')) ?></a>
-                <button type="button" class="btn btn--red" data-open-modal>Get a Free Quote</button>
+                <a href="<?= e(tel_link()) ?>" class="btn btn--red"><?= icon('phone', 'icon icon--xs') ?> <?= e(config('phone')) ?></a>
+                <button type="button" class="btn btn--outline-red" data-open-modal>Get Started</button>
             </div>
         </nav>
 
         <div class="header__actions">
-            <a href="<?= e(tel_link()) ?>" class="header__phone">
-                <span class="header__phone-icon"><?= icon('phone') ?></span>
-                <span><small>Call Us Toll-Free</small><strong><?= e(config('phone')) ?></strong></span>
-            </a>
-            <a href="/get-a-quote" class="btn btn--red" data-open-modal>Get a Quote</a>
+            <a href="<?= e(tel_link()) ?>" class="btn btn--red btn--pill header__phone"><?= e(config('phone')) ?></a>
+            <a href="/get-a-quote" class="btn btn--outline-red btn--pill header__start" data-open-modal>Get Started</a>
             <button type="button" class="nav-toggle" id="navToggle" aria-label="Open menu" aria-controls="nav" aria-expanded="false">
                 <span></span><span></span><span></span>
             </button>
