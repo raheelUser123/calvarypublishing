@@ -27,3 +27,7 @@ body.is-login{display:grid;place-items:center;min-height:100vh;background:#071c3
 .login{background:#fff;padding:40px;border-radius:16px;width:min(400px,92vw);text-align:center;border-top:5px solid #e30b1f}
 .login img{margin:0 auto 18px;max-width:220px;height:auto}.login h1{margin-bottom:20px}.login label{display:block;text-align:left;font-weight:600;margin-bottom:14px}.login input{margin-top:6px}.login .abtn{width:100%;padding:12px}
 @media(max-width:800px){.lead-detail{grid-template-columns:1fr}.abar{flex-direction:column;gap:10px}}
+.stat-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}.stat-card{background:#fff;border-radius:10px;padding:16px 18px;text-decoration:none;border-left:4px solid #071c36;box-shadow:0 2px 8px rgba(7,28,54,.06)}
+.stat-card strong{display:block;font-size:26px;color:#071c36}.stat-card span{color:#6b7280;font-size:13px;font-weight:600}.stat-card--new{border-color:#e30b1f}.stat-card--won{border-color:#16a34a}
+.quick{margin-top:20px;display:flex;gap:10px}.panel h2 small{font-size:12px;vertical-align:middle}
+@media(max-width:800px){.stat-cards{grid-template-columns:1fr 1fr}}

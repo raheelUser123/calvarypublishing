@@ -72,10 +72,6 @@ $GLOBALS['CONFIG'] = [
         'notify'    => env('LEADS_NOTIFY_EMAIL', env('SITE_EMAIL', '')),
         'autoreply' => (bool) env('SEND_AUTOREPLY', true),
     ],
-    'supabase' => [
-        'url' => rtrim((string) env('SUPABASE_URL', ''), '/'),
-        'key' => env('SUPABASE_SERVICE_ROLE_KEY', ''),
-    ],
     'admin' => [
         'username' => env('ADMIN_USERNAME', 'admin'),
         'hash'     => env('ADMIN_PASSWORD_HASH', ''),

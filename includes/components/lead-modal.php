@@ -14,6 +14,7 @@
             <a href="<?= e(tel_link()) ?>" class="modal__phone"><?= icon('phone') ?> <?= e(config('phone')) ?></a>
         </div>
         <div class="modal__body">
+            <p class="modal__pkg" data-modal-pkg hidden></p>
             <?php component('lead-form', ['form_type' => 'popup', 'id_prefix' => 'modal', 'compact' => true, 'title' => 'Get a <span>Free Quote</span>', 'subtitle' => 'Fill out the form and a publishing consultant will reach out shortly.', 'button' => 'Request My Free Quote']); ?>
         </div>
     </div>

@@ -84,7 +84,7 @@ $bodyClass = $page['body_class'] ?? '';
                 <span class="header__phone-icon"><?= icon('phone') ?></span>
                 <span><small>Call Us Toll-Free</small><strong><?= e(config('phone')) ?></strong></span>
             </a>
-            <button type="button" class="btn btn--red" data-open-modal>Get Started</button>
+            <a href="/get-a-quote" class="btn btn--red" data-open-modal>Get a Quote</a>
             <button type="button" class="nav-toggle" id="navToggle" aria-label="Open menu" aria-controls="nav" aria-expanded="false">
                 <span></span><span></span><span></span>
             </button>

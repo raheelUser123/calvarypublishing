@@ -15,7 +15,7 @@ $routes = [
     'about-us'             => 'about',
     'contact-us'           => 'contact',
     'faq'                  => 'faq',
-    'get-started'          => 'get-started',
+    'get-a-quote'          => 'get-a-quote',
     'privacy-policy'       => 'privacy-policy',
     'terms-and-conditions' => 'terms',
     'refund-policy'        => 'refund-policy',
@@ -24,6 +24,7 @@ $routes = [
 
 // Legacy / alias redirects (301) — keep old URLs ranking.
 $redirects = [
+    'get-started' => 'get-a-quote', 'quote' => 'get-a-quote', 'request-a-quote' => 'get-a-quote', 'cart' => 'get-a-quote', 'checkout' => 'get-a-quote',
     'home' => '', 'index' => '', 'index.php' => '', 'about' => 'about-us', 'contact' => 'contact-us',
     'pricing' => 'packages', 'our-work' => 'portfolio', 'faqs' => 'faq',
     'ghostwriting' => 'ghostwriting-services', 'editing' => 'book-editing-services',

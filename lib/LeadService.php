@@ -1,7 +1,7 @@
 <?php
 /**
  * Handles lead / contact / newsletter submissions:
- * validate → store in Supabase (with local JSON fallback) → notify by SMTP.
+ * validate → save to the local SQLite database (JSON-file fallback) → notify by SMTP.
  */
 class LeadService
 {
@@ -18,6 +18,7 @@ class LeadService
             'email'       => strtolower($clean('email', 190)),
             'phone'       => $clean('phone', 40),
             'service'     => $clean('service', 120),
+            'package'     => $clean('package', 80),
             'budget'      => $clean('budget', 60),
             'manuscript_status' => $clean('manuscript_status', 60),
             'message'     => $clean('message', 5000),
@@ -62,32 +63,30 @@ class LeadService
 
     public static function store(array $data): array
     {
-        $row = $data + [
-            'ip_address'   => client_ip(),
-            'user_agent'   => mb_substr($_SERVER['HTTP_USER_AGENT'] ?? '', 0, 300),
-            'landing_page' => $_SESSION['landing_page'] ?? null,
-            'referrer'     => $_SESSION['referrer'] ?? null,
-            'utm'          => $_SESSION['utm'] ?? new stdClass(),
-            'status'       => 'new',
-        ];
+        $isNewsletter = $data['form_type'] === 'newsletter';
+        $row = $isNewsletter
+            ? ['email' => $data['email'], 'source_page' => $data['source_page'], 'ip_address' => client_ip()]
+            : $data + [
+                'ip_address'   => client_ip(),
+                'user_agent'   => mb_substr($_SERVER['HTTP_USER_AGENT'] ?? '', 0, 300),
+                'landing_page' => $_SESSION['landing_page'] ?? null,
+                'referrer'     => $_SESSION['referrer'] ?? null,
+                'utm'          => !empty($_SESSION['utm']) ? json_encode($_SESSION['utm']) : null,
+                'status'       => 'new',
+            ];
 
-        $sb = new Supabase();
-        $table = $data['form_type'] === 'newsletter' ? 'newsletter_subscribers' : 'leads';
-        if ($table === 'newsletter_subscribers') {
-            $row = ['email' => $data['email'], 'source_page' => $data['source_page'], 'ip_address' => client_ip()];
-        }
-        if ($sb->isConfigured()) {
-            try {
-                return $sb->insert($table, $row);
-            } catch (Throwable $e) {
-                error_log($e->getMessage());
-                // duplicate newsletter email is fine
-                if ($table === 'newsletter_subscribers' && strpos($e->getMessage(), '23505') !== false) {
-                    return $row;
-                }
+        try {
+            $row['id'] = Database::insert($isNewsletter ? 'newsletter_subscribers' : 'quotes', $row);
+            return $row;
+        } catch (Throwable $e) {
+            // Duplicate newsletter email is not an error.
+            if ($isNewsletter && stripos($e->getMessage(), 'UNIQUE') !== false) {
+                return $row;
             }
+            error_log('Database error: ' . $e->getMessage());
         }
-        // Fallback: keep the lead locally so nothing is lost.
+
+        // Fallback: keep the request as a JSON file so nothing is lost.
         $row['created_at'] = date('c');
         $file = BASE_PATH . '/storage/leads/' . date('Y-m-d_His') . '_' . bin2hex(random_bytes(3)) . '.json';
         @file_put_contents($file, json_encode($row, JSON_PRETTY_PRINT));
@@ -106,7 +105,7 @@ class LeadService
 
         $rows = [
             'Name' => $data['name'], 'Email' => $data['email'], 'Phone' => $data['phone'],
-            'Service' => $serviceName, 'Budget' => $data['budget'], 'Manuscript' => $data['manuscript_status'],
+            'Service' => $serviceName, 'Package' => $data['package'], 'Budget' => $data['budget'], 'Manuscript' => $data['manuscript_status'],
             'Form' => $data['form_type'], 'Page' => $data['source_page'],
             'Landing page' => $_SESSION['landing_page'] ?? '', 'Referrer' => $_SESSION['referrer'] ?? '',
             'UTM' => !empty($_SESSION['utm']) ? http_build_query($_SESSION['utm'], '', ', ') : '',
@@ -123,8 +122,8 @@ class LeadService
         }
         Mailer::send(
             config('smtp.notify'),
-            'New lead: ' . $data['name'] . ($serviceName ? ' — ' . $serviceName : ''),
-            Mailer::layout('New Website Lead', $table),
+            'New quote request: ' . $data['name'] . ($data['package'] ? ' — ' . $data['package'] . ' package' : ($serviceName ? ' — ' . $serviceName : '')),
+            Mailer::layout('New Quote Request', $table),
             $data['email'],
             $data['name']
         );
@@ -132,10 +131,10 @@ class LeadService
         if (config('smtp.autoreply')) {
             $first = e(explode(' ', $data['name'])[0]);
             $body = "<p>Hi {$first},</p>"
-                . '<p>Thank you for reaching out to ' . e(config('name')) . '! We have received your request and a publishing consultant will contact you within one business day.</p>'
+                . '<p>Thank you for reaching out to ' . e(config('name')) . '! We have received your quote request and a publishing consultant will contact you within one business day with a custom plan and pricing for your book.</p>'
                 . '<p>Need us sooner? Call us at <a href="' . e(tel_link()) . '" style="color:#e30b1f">' . e(config('phone')) . '</a>.</p>'
                 . '<p style="margin-top:24px">Blessings,<br><strong>The ' . e(config('name')) . ' Team</strong><br><em style="color:#6b7280">' . e(config('tagline')) . '</em></p>';
-            Mailer::send($data['email'], 'We received your request — ' . config('name'), Mailer::layout('Thank you for contacting us', $body));
+            Mailer::send($data['email'], 'We received your quote request — ' . config('name'), Mailer::layout('Thank you for contacting us', $body));
         }
     }
 }

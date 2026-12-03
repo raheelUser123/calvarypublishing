@@ -47,8 +47,13 @@
         if (nav) closeNav();
         const select = $('select[name="service"]', modal);
         if (select && opts.service) select.value = opts.service;
-        const msg = $('textarea[name="message"]', modal);
-        if (msg && opts.pkg && !msg.value) msg.value = 'I am interested in the ' + opts.pkg + ' package.';
+        const pkgField = $('[data-package-field]', modal);
+        const pkgNote = $('[data-modal-pkg]', modal);
+        if (pkgField) pkgField.value = opts.pkg || '';
+        if (pkgNote) {
+            pkgNote.hidden = !opts.pkg;
+            pkgNote.textContent = opts.pkg ? 'Selected package: ' + opts.pkg : '';
+        }
         setTimeout(() => { const f = $('input[name="name"]', modal); f && f.focus(); }, 50);
     };
     const closeModal = () => {
@@ -65,7 +70,7 @@
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal && !modal.hidden) closeModal(); });
 
     // Gentle timed popup, once per session
-    if (modal && !sessionStorage.getItem('cp_popup') && !/thank-you|contact-us|get-started/.test(location.pathname)) {
+    if (modal && !sessionStorage.getItem('cp_popup') && !/thank-you|contact-us|get-a-quote/.test(location.pathname)) {
         setTimeout(() => {
             if (modal.hidden && !document.querySelector('.lead-form input:focus')) {
                 openModal();

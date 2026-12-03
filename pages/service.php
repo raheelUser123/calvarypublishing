@@ -26,7 +26,7 @@ $others = array_diff_key(data('services'), [$slug => true]);
                 <?php foreach ($service['bullets'] as $b): ?><li><?= icon('check-circle') ?> <?= e($b) ?></li><?php endforeach; ?>
             </ul>
             <div class="hero__actions">
-                <button type="button" class="btn btn--red btn--lg" data-open-modal data-service="<?= e($slug) ?>">Get Started</button>
+                <button type="button" class="btn btn--red btn--lg" data-open-modal data-service="<?= e($slug) ?>">Get a Free Quote</button>
                 <a href="<?= e(tel_link()) ?>" class="hero__call">
                     <span class="hero__call-icon"><?= icon('phone') ?></span>
                     <span><small>Speak with an expert</small><strong><?= e(config('phone')) ?></strong></span>

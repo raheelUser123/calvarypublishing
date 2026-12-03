@@ -8,6 +8,8 @@ $compact   = $compact ?? false;
 $button    = $button ?? 'Get My Free Consultation';
 $p         = $id_prefix ?? $form_type;
 $selected  = $selected ?? '';
+$pkgNames  = array_column(data('packages'), 'name');
+$pkgSel    = $old['package'] ?? (in_array($_GET['package'] ?? '', $pkgNames, true) ? $_GET['package'] : '');
 $old       = $GLOBALS['__form_old'] ??= (flash('form_old') ?? []);
 $error     = $GLOBALS['__form_error'] ??= (flash('form_error') ?? '');
 ?>
@@ -19,6 +21,7 @@ $error     = $GLOBALS['__form_error'] ??= (flash('form_error') ?? '');
     <input type="hidden" name="source_page" value="<?= e(current_path()) ?>">
     <input type="hidden" name="ts" value="<?= time() ?>">
     <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <?php if ($compact): ?><input type="hidden" name="package" value="<?= e($pkgSel) ?>" data-package-field><?php endif; ?>
 
     <div class="lead-form__grid">
         <div class="field">
@@ -44,6 +47,14 @@ $error     = $GLOBALS['__form_error'] ??= (flash('form_error') ?? '');
             </select>
         </div>
         <?php if (!$compact): ?>
+        <div class="field">
+            <label for="<?= $p ?>-package" class="sr-only">Package</label>
+            <select id="<?= $p ?>-package" name="package">
+                <option value="">Interested in a package?</option>
+                <?php foreach ($pkgNames as $n): ?><option<?= $pkgSel === $n ? ' selected' : '' ?>><?= e($n) ?></option><?php endforeach; ?>
+                <option value="Custom"<?= $pkgSel === 'Custom' ? ' selected' : '' ?>>Not sure / custom plan</option>
+            </select>
+        </div>
         <div class="field">
             <label for="<?= $p ?>-ms" class="sr-only">Manuscript status</label>
             <select id="<?= $p ?>-ms" name="manuscript_status">
