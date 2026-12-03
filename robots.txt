@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /submit
+Disallow: /thank-you
+Disallow: /storage/
+Disallow: /vendor/
+
+Sitemap: https://calvarypublishing.com/sitemap.xml
