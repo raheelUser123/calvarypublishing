@@ -17,7 +17,7 @@ $bodyClass = $page['body_class'] ?? '';
     <link rel="manifest" href="/site.webmanifest">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap">
     <link rel="preload" as="image" href="/assets/img/logo.png">
     <link rel="stylesheet" href="<?= asset('css/style.css') ?>">
     <link rel="stylesheet" href="<?= asset('css/theme.css') ?>">
@@ -45,7 +45,7 @@ $bodyClass = $page['body_class'] ?? '';
                 <li class="nav__item--dropdown">
                     <a href="/services" class="nav__link<?= is_active('services') ?>" aria-haspopup="true">Services <span class="caret" aria-hidden="true"></span></a>
                     <div class="mega">
-                        <?php foreach (service_groups() as $g): ?>
+                        <?php $groups = service_groups(); foreach ($groups as $g): ?>
                         <div class="mega__col">
                             <p class="mega__kicker"><?= e($g['kicker']) ?></p>
                             <p class="mega__heading"><?= e($g['title']) ?></p>
@@ -57,6 +57,13 @@ $bodyClass = $page['body_class'] ?? '';
                                     </a></li>
                                 <?php endforeach; ?>
                             </ul>
+                            <?php if ($g === end($groups)): ?>
+                            <div class="mega__stats">
+                                <?php foreach (array_slice(data('stats'), 0, 2) as $st): ?>
+                                <div><strong><?= e($st['n'] . $st['s']) ?></strong><small><?= e($st['l']) ?></small></div>
+                                <?php endforeach; ?>
+                            </div>
+                            <?php endif; ?>
                         </div>
                         <?php endforeach; ?>
                         <div class="mega__promo">

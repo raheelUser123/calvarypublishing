@@ -88,6 +88,10 @@ Put the project in `htdocs/calvarypublishing` and open `http://localhost/calvary
 - `/bookstore` lists `data/books.php`. "Request a Copy" opens the quote form; there is no cart or payment.
 - `/contact-us` uses the detailed `contact-form` component. Instead of a file upload, authors paste a manuscript link (Google Drive or Dropbox). The extra fields are added to the lead's message under "Project details".
 
+- Font: Poppins (Google Fonts), loaded in `includes/header.php`. Big headings use the Light (300) weight; change that in the "Typography" block near the end of `theme.css`.
+- Book pages: every book in `data/books.php` gets its own page at `/bookstore/{slug}`, using its `'blurb'` text.
+- `/sms-terms` is a template, like the other legal pages. Have it reviewed and matched to your SMS provider before you send texts.
+
 ## Editing content
 
 Each service page is one entry in `data/services.php`, keyed by its URL slug. An entry holds the meta title, description, keywords, H1, hero text, bullets, intro, features and FAQs. To add a service, add an entry: the page, menu, sitemap, form options and schema update automatically.

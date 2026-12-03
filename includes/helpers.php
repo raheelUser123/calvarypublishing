@@ -169,12 +169,26 @@ function service_options(): array
 }
 
 /** Services split into the two mega-menu / footer groups. */
+/** Bookstore genre labels. */
+function book_genres(): array
+{
+    return ['christian' => 'Christian Living', 'fiction' => 'Fiction', 'memoir' => 'Memoir', 'children' => "Children's", 'self-help' => 'Self-Help', 'poetry' => 'Poetry', 'business' => 'Business'];
+}
+
+function book_by_slug(string $slug): ?array
+{
+    foreach (data('books') as $b) {
+        if ($b['slug'] === $slug) return $b;
+    }
+    return null;
+}
+
 function service_groups(): array
 {
     $all = data('services');
     $groups = [
-        'publish' => ['kicker' => 'Start here', 'title' => 'Publish Your Book', 'slugs' => ['ghostwriting-services', 'book-editing-services', 'book-cover-design', 'book-formatting', 'christian-book-publishing', 'childrens-book-illustration']],
-        'grow'    => ['kicker' => 'Next steps', 'title' => 'Launch & Grow', 'slugs' => ['book-publishing-services', 'book-marketing-services', 'audiobook-production', 'author-website-design']],
+        'publish' => ['kicker' => 'Start here', 'title' => 'Publish Your Book', 'slugs' => ['book-publishing-services', 'book-writing-coach', 'ghostwriting-services', 'book-editing-services', 'book-cover-design', 'proofreading-services', 'book-formatting', 'ebook-creation', 'audiobook-production', 'childrens-book-illustration']],
+        'grow'    => ['kicker' => 'Next steps', 'title' => 'Launch & Grow', 'slugs' => ['book-marketing-services', 'book-printing', 'global-book-distribution', 'book-translation', 'book-royalties', 'literary-agents', 'christian-book-publishing', 'author-website-design']],
     ];
     $used = [];
     foreach ($groups as &$g) {
@@ -200,8 +214,8 @@ function service_tagline(array $s): string
         'Book Formatting & Layout' => 'Print & ebook interior layout',
         'Christian Book Publishing' => 'Faith-centered publishing',
         "Children's Book Illustration" => 'Illustrations for young readers',
-        'Book Publishing' => 'Amazon, IngramSpark & 40K+ outlets',
-        'Book Marketing' => 'Launch plans, ads & author branding',
+        'Book Publishing' => 'All-in-one, full rights ownership',
+        'Book Marketing' => 'Launch plans, ads & branding',
         'Audiobook Production' => 'Studio narration & distribution',
         'Author Website Design' => 'A professional home for your books',
     ];

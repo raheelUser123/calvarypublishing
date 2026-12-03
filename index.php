@@ -21,6 +21,7 @@ $routes = [
     'terms-and-conditions' => 'terms',
     'refund-policy'        => 'refund-policy',
     'thank-you'            => 'thank-you',
+    'sms-terms'            => 'sms-terms',
 ];
 
 // Legacy / alias redirects (301) — keep old URLs ranking.
@@ -34,6 +35,9 @@ $redirects = [
     'book-publishing' => 'book-publishing-services', 'marketing' => 'book-marketing-services',
     'book-marketing' => 'book-marketing-services', 'audiobook' => 'audiobook-production',
     'author-website' => 'author-website-design', 'childrens-book' => 'childrens-book-illustration',
+    'childrens-books' => 'childrens-book-illustration', 'writing-coach' => 'book-writing-coach', 'proofreading' => 'proofreading-services',
+    'ebook' => 'ebook-creation', 'printing' => 'book-printing', 'distribution' => 'global-book-distribution',
+    'translation' => 'book-translation', 'royalties' => 'book-royalties', 'blogs' => 'blog', 'store' => 'bookstore',
 ];
 
 if (isset($redirects[$path])) {
@@ -64,6 +68,10 @@ switch (true) {
     case preg_match('#^blog/([a-z0-9-]+)$#', $path, $m) && blog_post($m[1]):
         $post = blog_post($m[1]);
         require BASE_PATH . '/pages/blog-post.php';
+        break;
+    case preg_match('#^bookstore/([a-z0-9-]+)$#', $path, $m) && book_by_slug($m[1]):
+        $book = book_by_slug($m[1]);
+        require BASE_PATH . '/pages/book.php';
         break;
     case isset($routes[$path]):
         require BASE_PATH . '/pages/' . $routes[$path] . '.php';

@@ -12,8 +12,11 @@ $entries[] = ['blog', '0.8', 'weekly'];
 foreach (blog_categories() as $cat => $label) {
     if (blog_by_category($cat)) $entries[] = ['blog/category/' . $cat, '0.5', 'weekly'];
 }
-foreach (['packages' => '0.8', 'portfolio' => '0.8', 'about-us' => '0.7', 'contact-us' => '0.7', 'faq' => '0.6', 'get-a-quote' => '0.8', 'bookstore' => '0.7', 'privacy-policy' => '0.3', 'terms-and-conditions' => '0.3', 'refund-policy' => '0.3'] as $slug => $prio) {
+foreach (['packages' => '0.8', 'portfolio' => '0.8', 'about-us' => '0.7', 'contact-us' => '0.7', 'faq' => '0.6', 'get-a-quote' => '0.8', 'bookstore' => '0.7', 'privacy-policy' => '0.3', 'terms-and-conditions' => '0.3', 'refund-policy' => '0.3', 'sms-terms' => '0.3'] as $slug => $prio) {
     $entries[] = [$slug, $prio, 'yearly'];
+}
+foreach (data('books') as $b) {
+    $entries[] = ['bookstore/' . $b['slug'], '0.5', 'monthly'];
 }
 echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
 echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";

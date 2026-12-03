@@ -18,7 +18,6 @@
                 <ul class="footer__links">
                     <li><a href="/services">Our Services</a></li>
                     <?php foreach ($groups['grow']['items'] as $navSlug => $s): ?><li><a href="/<?= e($navSlug) ?>"><?= e($s['name']) ?></a></li><?php endforeach; ?>
-                    <li><a href="/packages">Packages</a></li>
                     <li><a href="/portfolio">Portfolio</a></li>
                     <li><a href="/bookstore">Bookstore</a></li>
                 </ul>
@@ -28,11 +27,13 @@
                 <ul class="footer__links">
                     <li><a href="/about-us">About us</a></li>
                     <li><a href="/blog">Blogs</a></li>
+                    <li><a href="/packages">Packages</a></li>
                     <li><a href="/faq">FAQs</a></li>
                     <li><a href="/contact-us">Contact Us</a></li>
                     <li><a href="/get-a-quote">Get a Quote</a></li>
                     <li><a href="/privacy-policy">Privacy Policy</a></li>
                     <li><a href="/refund-policy">Refund Policy</a></li>
+                    <li><a href="/sms-terms">SMS Terms &amp; Conditions</a></li>
                     <li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li>
                 </ul>
             </div>

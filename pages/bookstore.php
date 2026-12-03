@@ -7,7 +7,7 @@ $page = [
 ];
 require BASE_PATH . '/includes/header.php';
 $books = data('books');
-$genres = ['all' => 'All Books', 'christian' => 'Christian Living', 'fiction' => 'Fiction', 'memoir' => 'Memoir', 'children' => "Children's", 'self-help' => 'Self-Help', 'poetry' => 'Poetry', 'business' => 'Business'];
+$genres = ['all' => 'All Books'] + book_genres();
 ?>
 <section class="page-hero">
     <div class="container narrow">
@@ -32,8 +32,8 @@ $genres = ['all' => 'All Books', 'christian' => 'Christian Living', 'fiction' =>
         <div class="store-grid">
             <?php foreach ($books as $b): ?>
                 <article class="store-card book" id="<?= e($b['slug']) ?>" data-genre="<?= e($b['genre']) ?>">
-                    <span class="store-card__cover"><img src="<?= e(book_image($b)) ?>" alt="<?= e($b['title']) ?> by <?= e($b['author']) ?>" width="400" height="600" loading="lazy"></span>
-                    <h3><?= e($b['title']) ?></h3>
+                    <a href="/bookstore/<?= e($b['slug']) ?>" class="store-card__cover"><img src="<?= e(book_image($b)) ?>" alt="<?= e($b['title']) ?> by <?= e($b['author']) ?>" width="400" height="600" loading="lazy"></a>
+                    <h3><a href="/bookstore/<?= e($b['slug']) ?>"><?= e($b['title']) ?></a></h3>
                     <p><?= e($b['author']) ?> · <?= e($genres[$b['genre']] ?? ucfirst($b['genre'])) ?></p>
                     <button type="button" class="btn btn--outline-red btn--block" data-open-modal><?= icon('book', 'icon icon--xs') ?> Request a Copy</button>
                 </article>
