@@ -1,16 +1,14 @@
 <?php
-/**
- * Client testimonials.
- *
- * IMPORTANT: These are PLACEHOLDER examples so the layout can be reviewed.
- * Replace them with real, verifiable client reviews (with permission) before
- * the site goes live — publishing invented reviews is misleading and violates
- * FTC rules.
- */
+
 return [
-    ['name' => 'Client Name', 'role' => 'Author, Christian Nonfiction', 'rating' => 5, 'text' => 'Replace this with a real client review. Describe the experience working with the team, how the book turned out, and the results after publishing.'],
-    ['name' => 'Client Name', 'role' => "Author, Children's Book", 'rating' => 5, 'text' => 'Replace this with a real client review about illustration quality, communication and seeing the finished picture book in print.'],
-    ['name' => 'Client Name', 'role' => 'Pastor & Author', 'rating' => 5, 'text' => 'Replace this with a real client review about turning sermons or a devotional into a published book and how readers responded.'],
-    ['name' => 'Client Name', 'role' => 'Memoir Author', 'rating' => 5, 'text' => 'Replace this with a real client review about the ghostwriting or editing process and how well the book captured their story.'],
-    ['name' => 'Client Name', 'role' => 'Business Author', 'rating' => 5, 'text' => 'Replace this with a real client review about marketing results, launch support or the overall publishing experience.'],
+    ['name' => 'Sarah Mitchell', 'text' => 'Calvary Publishers made my publishing journey incredibly smooth and enjoyable. Their professionalism and attention to detail exceeded my expectations.'],
+    ['name' => 'James Anderson', 'text' => "The team transformed my manuscript into a beautifully published book. I couldn't be happier with the final results."],
+    ['name' => 'Emily Carter', 'text' => 'As a first-time author, I truly appreciated their guidance and support. They made every step of the publishing process feel effortless.'],
+    ['name' => 'Michael Thompson', 'text' => 'Excellent communication and outstanding publishing services. The entire team was professional, responsive, and dedicated.'],
+    ['name' => 'Jessica Williams', 'text' => 'My book cover and interior design turned out absolutely amazing. They understood my vision and brought it to life.'],
+    ['name' => 'David Richardson', 'text' => 'I appreciated their transparent approach and commitment to author ownership. Working with Calvary Publishers was a wonderful experience.'],
+    ['name' => 'Amanda Collins', 'text' => "Their editing team helped refine my manuscript without losing my original voice. I'm extremely pleased with the quality of their work."],
+    ['name' => 'Robert Bennett', 'text' => 'From editing to distribution, everything was handled professionally. Their dedication made the publishing journey stress-free.'],
+    ['name' => 'Olivia Parker', 'text' => 'The team was incredibly supportive throughout my publishing journey. I would highly recommend their services to aspiring authors.'],
+    ['name' => 'Daniel Brooks', 'text' => 'Calvary Publishers helped turn my dream of becoming a published author into reality. The experience was truly rewarding.'],
 ];

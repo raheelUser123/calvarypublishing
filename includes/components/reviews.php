@@ -7,7 +7,6 @@ $t = data('trust');
     <div class="container">
         <div class="sec-head">
             <h2 class="h-md"><?= e($t['authors']) ?> <span class="accent">Authors</span>, One Mission: <span class="accent">Their Story</span></h2>
-            <p>No tech skills. No design background. Just their story, brought to life.</p>
         </div>
     </div>
     <?php foreach ($rows as $r => $row): ?>
@@ -17,8 +16,12 @@ $t = data('trust');
                     <blockquote class="rcard"<?= $i ? ' aria-hidden="true"' : '' ?>>
                         <p><?= e($rv['text']) ?></p>
                         <footer>
-                            <span class="rcard__avatar"><?= e(strtoupper(substr($rv['name'], 0, 1))) ?></span>
-                            <span><strong><?= e($rv['name']) ?></strong><span class="stars-inline" aria-label="<?= (int) $rv['rating'] ?> out of 5"><?= str_repeat('★', (int) $rv['rating']) ?></span></span>
+                            <?php if (!empty($rv['avatar'])): ?>
+                                <img class="rcard__avatar" src="<?= e($rv['avatar']) ?>" alt="" width="40" height="40" loading="lazy" decoding="async">
+                            <?php else: ?>
+                                <span class="rcard__avatar" aria-hidden="true"><?= e(strtoupper(substr($rv['name'], 0, 1))) ?></span>
+                            <?php endif; ?>
+                            <span><strong><?= e($rv['name']) ?></strong></span>
                         </footer>
                         <span class="rcard__quote" aria-hidden="true">&rdquo;</span>
                     </blockquote>

@@ -1,11 +1,22 @@
 </main>
 
-<?php $groups = service_groups(); ?>
+<?php
+$groups = service_groups();
+$socialLinks = config('social') ?: [];
+?>
 <footer class="footer">
     <div class="footer__card">
         <div class="footer__grid">
             <div class="footer__brand">
                 <a href="/" aria-label="<?= e(config('name')) ?> home"><img src="/assets/img/logo.png" alt="<?= e(config('name')) ?>" width="560" height="214" loading="lazy"></a>
+                <p class="footer__tagline"><?= e(config('tagline')) ?></p>
+                <?php if ($socialLinks): ?>
+                    <ul class="social" aria-label="Social media">
+                        <?php foreach ($socialLinks as $net => $link): ?>
+                            <li><a href="<?= e($link) ?>" target="_blank" rel="noopener" aria-label="<?= e(ucfirst($net)) ?>"><?= icon($net) ?></a></li>
+                        <?php endforeach; ?>
+                    </ul>
+                <?php endif; ?>
             </div>
             <div>
                 <h3 class="footer__title">Publish Your Book</h3>
@@ -31,10 +42,6 @@
                     <li><a href="/faq">FAQs</a></li>
                     <li><a href="/contact-us">Contact Us</a></li>
                     <li><a href="/get-a-quote">Get a Quote</a></li>
-                    <li><a href="/privacy-policy">Privacy Policy</a></li>
-                    <li><a href="/refund-policy">Refund Policy</a></li>
-                    <li><a href="/sms-terms">SMS Terms &amp; Conditions</a></li>
-                    <li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li>
                 </ul>
             </div>
             <div class="footer__contact">
@@ -45,19 +52,19 @@
                 <p class="footer__muted"><strong>Office:</strong> <?= e(config('address')) ?></p>
                 <p class="footer__muted"><strong>Hours:</strong> <?= e(config('hours')) ?></p>
             </div>
-            <div>
-                <h3 class="footer__title">Social Links</h3>
-                <ul class="social">
-                    <?php foreach ((config('social') ?: ['facebook' => '#', 'linkedin' => '#', 'instagram' => '#', 'youtube' => '#']) as $net => $link): ?>
-                        <li><a href="<?= e($link) ?>" target="_blank" rel="noopener" aria-label="<?= e(ucfirst($net)) ?>"><?= icon($net) ?></a></li>
-                    <?php endforeach; ?>
-                </ul>
-            </div>
         </div>
         <div class="footer__bottom">
             <div class="footer__badge"><span class="footer__badge-icon footer__badge-icon--green"><?= icon('check') ?></span><p><strong>Free consultation</strong><small>No-obligation quote for every project</small></p></div>
             <div class="footer__badge"><span class="footer__badge-icon"><?= icon('shield') ?></span><p><strong>Your rights, protected</strong><small>Keep 100% of your rights &amp; royalties</small></p></div>
-            <p class="footer__legal">&copy; <?= date('Y') ?> <?= e(config('name')) ?>. All rights reserved. <span><?= e(config('tagline')) ?></span></p>
+        </div>
+        <div class="footer__legal">
+            <p>&copy; <?= date('Y') ?> <?= e(config('name')) ?>. All rights reserved.</p>
+            <ul class="footer__policies" aria-label="Policies">
+                <li><a href="/privacy-policy">Privacy Policy</a></li>
+                <li><a href="/refund-policy">Refund Policy</a></li>
+                <li><a href="/sms-terms">SMS Terms &amp; Conditions</a></li>
+                <li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li>
+            </ul>
         </div>
     </div>
 </footer>

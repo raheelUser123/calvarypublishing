@@ -9,11 +9,10 @@
                 <?php foreach (data('testimonials') as $t): ?>
                     <blockquote class="testimonial">
                         <span class="testimonial__quote"><?= icon('quote') ?></span>
-                        <div class="stars" aria-label="<?= (int) $t['rating'] ?> out of 5 stars"><?= str_repeat(icon('star', 'icon icon--sm'), (int) $t['rating']) ?></div>
                         <p><?= e($t['text']) ?></p>
                         <footer>
                             <span class="testimonial__avatar" aria-hidden="true"><?= e(strtoupper(substr($t['name'], 0, 1))) ?></span>
-                            <span><strong><?= e($t['name']) ?></strong><small><?= e($t['role']) ?></small></span>
+                            <span><strong><?= e($t['name']) ?></strong></span>
                         </footer>
                     </blockquote>
                 <?php endforeach; ?>
