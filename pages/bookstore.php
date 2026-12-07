@@ -7,41 +7,33 @@ $page = [
 ];
 require BASE_PATH . '/includes/header.php';
 $books = showcase_books();
-$genres = ['all' => 'All Books'] + book_genres();
+$categories = [
+    'christian' => ['for-faith', 'For Faith'],
+    'children' => ['childrens-books', 'Children’s Books'],
+];
 ?>
 <section class="page-hero store-hero">
     <div class="container narrow">
         <p class="kicker">Our Bookstore</p>
         <h1>Calvary <span>Bookstore</span></h1>
         <p class="page-hero__text">Where our authors' books live side by side. Browse for your next read and picture your own cover on this shelf.</p>
-        <ul class="pillbar" style="margin-top:30px">
-            <li><?= icon('dollar') ?> <b>100%</b> Author Royalties</li>
-            <li><?= icon('globe') ?> Listed on <b>Major Retailers</b></li>
-            <li><?= icon('book') ?> <b>Print, Ebook</b> &amp; Audio</li>
-        </ul>
+        <nav class="btn-row btn-row--center" aria-label="Book categories">
+            <?php foreach ($categories as [$id, $heading]): ?>
+                <a class="btn btn--outline-red" href="#<?= e($id) ?>"><?= e($heading) ?></a>
+            <?php endforeach; ?>
+        </nav>
     </div>
 </section>
 
-<section class="sec store-page">
-    <div class="container">
-        <h2 class="store-page__title">Our Books</h2>
-        <div class="filters" role="group" aria-label="Filter books by genre">
-            <?php foreach ($genres as $k => $label): if ($k !== 'all' && !in_array($k, array_column($books, 'genre'), true)) continue; ?>
-                <button type="button" class="filters__btn<?= $k === 'all' ? ' is-active' : '' ?>" data-filter="<?= e($k) ?>"><?= e($label) ?></button>
-            <?php endforeach; ?>
-        </div>
-        <div class="store-grid">
-            <?php foreach ($books as $b): ?>
-                <article class="store-card book" id="<?= e($b['slug']) ?>" data-genre="<?= e($b['genre']) ?>">
-                    <a href="/bookstore/<?= e($b['slug']) ?>" class="store-card__cover"><img src="<?= e(book_image($b)) ?>" alt="<?= e(book_image_alt($b)) ?>" width="400" height="600" loading="lazy"></a>
-                    <h3><a href="/bookstore/<?= e($b['slug']) ?>"><?= e($b['display_title'] ?? $b['title']) ?></a></h3>
-                    <p><?= e($b['label']) ?><br><strong><?= e($b['edition']) ?></strong></p>
-                    <?= book_buy_button($b, 'btn btn--red btn--block') ?>
-                </article>
-            <?php endforeach; ?>
-        </div>
-    </div>
+<?php foreach ($categories as $genre => [$id, $heading]):
+    $titles = array_values(array_filter($books, fn($book) => $book['genre'] === $genre));
+    if (!$titles) continue;
+?>
+<section class="sec bookstore-sec store-category" id="<?= e($id) ?>" aria-labelledby="<?= e($id) ?>-heading">
+    <h2 class="store-category__title" id="<?= e($id) ?>-heading"><?= e($heading) ?></h2>
+    <?php component('book-carousel', ['books' => $titles, 'carouselLabel' => $heading]); ?>
 </section>
+<?php endforeach; ?>
 
 <section class="sec store-sell">
     <div class="container">

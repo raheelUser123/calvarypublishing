@@ -592,21 +592,39 @@ span.vcard__play { cursor: default; opacity: .9; }
 }
 
 /* ---------- Bookstore page ---------- */
-.store-page { padding-top: 60px; }
-.store-page .filters { margin: 0 0 44px; }
+.store-category { padding-block: clamp(30px, 5vw, 72px); scroll-margin-top: 112px; }
+.store-category + .store-category { border-top: 1px solid #dce6f1; background: #f8fafd; }
+.store-category__title {
+    width: min(100%, 1500px);
+    margin: 0 auto;
+    padding-inline: clamp(24px, 6vw, 96px);
+    color: var(--navy);
+    font-size: clamp(28px, 3.4vw, 48px);
+}
+.store-category .scroller {
+    --category-gap: clamp(16px, 2vw, 28px);
+    max-width: 1500px;
+    margin-top: clamp(18px, 3vw, 34px);
+}
+.store-category .scroller__track { gap: var(--category-gap); }
+.store-category .scroller__track > .store-card { width: calc((100% - 3 * var(--category-gap)) / 4); }
+.store-category .store-card .btn { width: fit-content; min-width: 128px; margin-inline: auto; }
+.bookstore-sec .scroller__btn:disabled { color: #63748a; background: #eef3f8; box-shadow: none; cursor: default; }
+
+@media (max-width: 899px) {
+    .store-category .scroller__track > .store-card { width: max(170px, 30%); }
+}
+@media (max-width: 600px) {
+    .store-category .scroller__track > .store-card { width: max(162px, 55%); }
+}
 .filters__btn { border: 1px solid #cad8e7; color: var(--ink); font-weight: 400; font-size: 14px; }
 .filters__btn:hover { border-color: var(--red); }
 .filters__btn.is-active { background: var(--red-grad); border-color: transparent; color: #fff; box-shadow: 0 8px 18px rgba(37, 76, 115, .25); }
-.store-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 40px clamp(16px, 2vw, 30px); }
-@media (min-width: 1025px) and (max-width: 1199px) { .store-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.store-grid .store-card { width: auto; }
-.store-grid .store-card.is-hidden { display: none; }
 .store-sell__card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 30px; background: linear-gradient(135deg, #fff, #e8eff7); border: 1px solid #cad8e7; border-radius: 22px; padding: 44px 50px; }
 .store-sell__card h2 { font-size: clamp(28px, 3vw, 40px); margin: 0 0 10px; }
 .store-sell__card p { margin: 0; max-width: 620px; color: var(--text); }
 .store-sell__card .btn-row { margin: 0; }
-@media (max-width: 1024px) { .store-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 720px) { .store-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 16px; } .store-sell__card { padding: 30px 24px; } }
+@media (max-width: 720px) { .store-sell__card { padding: 30px 24px; } }
 
 /* ---------- Fixes ---------- */
 .sec-head { max-width: 1140px; }
@@ -862,9 +880,6 @@ img[src*="/img/books/"] { aspect-ratio: 2 / 3; object-fit: cover; }
 
 .why__photo { display: block; width: 100%; border-radius: var(--radius); box-shadow: var(--shadow); }
 .store-hero { background: linear-gradient(160deg, var(--rose-50), var(--navy-100)); }
-.store-page__title { margin-bottom: 24px; text-align: center; }
-.store-grid .store-card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(10px, 1.5vw, 18px); }
-.store-grid .store-card:hover, .store-grid .store-card:focus-within { border-color: var(--red); }
 .store-card .btn--red { margin-top: auto; padding-inline: 12px; }
 .bcard { border-color: var(--line); background: var(--white); }
 .bcard__img { border-radius: var(--radius-sm); }

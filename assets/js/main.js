@@ -97,12 +97,30 @@
     }
 
     /* AJAX forms with validation */
+    const recaptcha = $('#site-recaptcha');
+    function recaptchaToken() {
+        const api = window.grecaptcha;
+        if (!api || !recaptcha.dataset.siteKey) {
+            return Promise.reject(new Error('reCAPTCHA unavailable'));
+        }
+        return new Promise((resolve, reject) => {
+            const timer = setTimeout(() => reject(new Error('reCAPTCHA timed out')), 10000);
+            api.ready(() => {
+                Promise.resolve()
+                    .then(() => api.execute(recaptcha.dataset.siteKey, { action: recaptcha.dataset.action }))
+                    .then(resolve, reject)
+                    .finally(() => clearTimeout(timer));
+            });
+        });
+    }
+
     const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     $$('.js-form').forEach(form => {
         form.addEventListener('submit', async e => {
             e.preventDefault();
             const msg = $('.form-msg', form);
             const btn = $('button[type="submit"]', form);
+            if (btn.disabled) return;
             $$('.field', form).forEach(f => f.classList.remove('has-error'));
             msg.textContent = ''; msg.classList.remove('is-error');
 
@@ -117,11 +135,15 @@
             });
             if (error) { msg.textContent = error; msg.classList.add('is-error'); return; }
 
+            btn.disabled = true;
             btn.classList.add('is-loading');
             try {
+                const body = new FormData(form);
+                if (recaptcha) body.set('g-recaptcha-response', await recaptchaToken());
+
                 const res = await fetch(form.action, {
                     method: 'POST',
-                    body: new FormData(form),
+                    body,
                     headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' },
                     credentials: 'same-origin'
                 });
@@ -137,8 +159,14 @@
                     });
                 }
             } catch (err) {
-                form.submit(); // graceful fallback to a normal POST
+                if (!recaptcha) {
+                    form.submit(); // graceful fallback to a normal POST
+                } else {
+                    msg.textContent = 'We could not complete your submission. Please try again.';
+                    msg.classList.add('is-error');
+                }
             } finally {
+                btn.disabled = false;
                 btn.classList.remove('is-loading');
             }
         });
@@ -228,7 +256,19 @@
     /* Horizontal scrollers (author videos, bookstore) */
     $$('[data-scroller]').forEach(sc => {
         const track = $('.scroller__track', sc);
-        $$('.scroller__btn', sc).forEach(btn => btn.addEventListener('click', () => {
+        const buttons = $$('.scroller__btn', sc);
+        if (sc.hasAttribute('data-book-carousel')) {
+            const updateButtons = () => {
+                const end = track.scrollWidth - track.clientWidth;
+                buttons.forEach(btn => {
+                    btn.disabled = Number(btn.dataset.dir) < 0 ? track.scrollLeft <= 1 : track.scrollLeft >= end - 1;
+                });
+            };
+            track.addEventListener('scroll', updateButtons, { passive: true });
+            new ResizeObserver(updateButtons).observe(track);
+            updateButtons();
+        }
+        buttons.forEach(btn => btn.addEventListener('click', () => {
             const card = track.firstElementChild;
             if (!card) return;
             const gap = parseFloat(getComputedStyle(track).columnGap) || 0;

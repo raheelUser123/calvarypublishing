@@ -72,6 +72,13 @@ $GLOBALS['CONFIG'] = [
         'notify'    => env('LEADS_NOTIFY_EMAIL', env('SITE_EMAIL', '')),
         'autoreply' => (bool) env('SEND_AUTOREPLY', true),
     ],
+    'recaptcha' => [
+        'site_key'   => (string) env('RECAPTCHA_SITE_KEY', ''),
+        'secret_key' => (string) env('RECAPTCHA_SECRET_KEY', ''),
+        'min_score'  => filter_var(env('RECAPTCHA_MIN_SCORE', 0.5), FILTER_VALIDATE_FLOAT, [
+            'options' => ['min_range' => 0, 'max_range' => 1, 'default' => 0.5],
+        ]),
+    ],
     'admin' => [
         'username' => env('ADMIN_USERNAME', 'admin'),
         'hash'     => env('ADMIN_PASSWORD_HASH', ''),

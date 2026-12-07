@@ -47,6 +47,7 @@ require BASE_PATH . '/includes/blog.php';
 require BASE_PATH . '/lib/Database.php';
 require BASE_PATH . '/lib/Mailer.php';
 require BASE_PATH . '/lib/LeadService.php';
+require BASE_PATH . '/lib/Recaptcha.php';
 
 capture_utm();
 

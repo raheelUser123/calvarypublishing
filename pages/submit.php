@@ -16,7 +16,7 @@ $fail = function (string $message, array $errors = []) use ($back) {
         json_response(['ok' => false, 'message' => $message, 'errors' => $errors], 422);
     }
     flash('form_error', $message);
-    flash('form_old', $_POST);
+    flash('form_old', array_diff_key($_POST, ['g-recaptcha-response' => true]));
     redirect($back . '#form');
 };
 
@@ -32,6 +32,10 @@ if (LeadService::isSpam($_POST)) {
 [$data, $errors] = LeadService::validate($_POST);
 if ($errors) {
     $fail(reset($errors), $errors);
+}
+
+if (!Recaptcha::verify($_POST['g-recaptcha-response'] ?? null)) {
+    $fail('We could not verify this submission. Please try again.');
 }
 
 try {

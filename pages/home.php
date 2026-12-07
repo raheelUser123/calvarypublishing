@@ -58,7 +58,14 @@ $right = array_slice($books, -5);
 
 <?php component('reviews'); ?>
 
-<?php component('resources'); ?>
+<?php
+$featuredResources = array_filter([
+    blog_post('the-complete-guide-to-publishing-a-book-in-the-usa'),
+    blog_post('how-to-choose-the-right-publishing-company-for-your-book'),
+    blog_post('from-draft-to-shelf-the-full-set-of-services-behind-a-finished-book'),
+]);
+component('resources', ['posts' => $featuredResources]);
+?>
 
 <?php component('faq'); ?>
 

@@ -93,6 +93,10 @@ $socialLinks = config('social') ?: [];
     <button type="button" class="floating__btn floating__btn--top" id="toTop" aria-label="Back to top"><?= icon('chevron') ?></button>
 </div>
 
+<?php if (Recaptcha::enabled()): ?>
+    <?php $recaptchaSiteKey = config('recaptcha.site_key'); ?>
+    <script id="site-recaptcha" data-site-key="<?= e($recaptchaSiteKey) ?>" data-action="<?= e(Recaptcha::ACTION) ?>"<?php if ($recaptchaSiteKey !== ''): ?> src="https://www.google.com/recaptcha/api.js?render=<?= e(rawurlencode($recaptchaSiteKey)) ?>" defer<?php endif; ?>></script>
+<?php endif; ?>
 <script src="<?= asset('js/main.js') ?>" defer></script>
 <?php if (config('analytics.chat')): ?>
 <script src="<?= e(config('analytics.chat')) ?>" async></script>
