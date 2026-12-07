@@ -8,17 +8,22 @@ $page = [
 ];
 require BASE_PATH . '/includes/header.php';
 $books = showcase_books();
-$left = array_slice($books, 0, 3);
-$right = array_slice($books, 3);
+$left = array_slice($books, 0, 5);
+$right = array_slice($books, -5);
 ?>
 
 <section class="hero2">
     <div class="container hero2__inner">
+        <p class="kicker kicker--caps">Full-Service Book Publishing</p>
         <h1>Publish your book <span class="accent">beautifully</span> without the stress.</h1>
-        <p class="hero2__text">Everything your book needs, under one roof. <a href="/book-editing-services">Editing</a>, <a href="/book-cover-design">design</a>, <a href="/book-publishing-services">publishing</a>, and <a href="/book-marketing-services">marketing</a>, handled by one caring team instead of a dozen different vendors. You bring the message. We turn it into a finished book readers can find, hold and share.</p>
+        <p class="hero2__text">Everything your book needs, under one roof. <a href="/book-editing-services">Editing</a>, <a href="/book-cover-design">design</a>, <a href="/book-publishing-services">publishing</a>, and <a href="/book-marketing-services">marketing</a>, handled by one caring team. We help turn your manuscript into a finished book readers can find, hold and share.</p>
+        <div class="hero2__actions btn-row btn-row--center">
+            <button type="button" class="btn btn--red btn--lg" data-open-modal>Start Your Book <?= icon('arrow', 'icon icon--xs') ?></button>
+            <a href="/bookstore" class="btn btn--outline-red btn--lg">Browse Our Books</a>
+        </div>
     </div>
     <div class="showcase" aria-hidden="true">
-        <svg class="showcase__swoosh" viewBox="0 0 1440 300" preserveAspectRatio="none"><defs><linearGradient id="sw" x1="0" x2="1"><stop offset="0" stop-color="#ad4700" stop-opacity="0"/><stop offset=".25" stop-color="#ad4700" stop-opacity=".85"/><stop offset=".75" stop-color="#ad4700" stop-opacity=".9"/><stop offset="1" stop-color="#f4b483" stop-opacity=".2"/></linearGradient></defs><path d="M20 290 C 260 150, 520 120, 640 150 C 700 165, 760 120, 860 70 C 980 10, 1000 120, 980 140 C 1040 120, 1250 70, 1420 50" fill="none" stroke="url(#sw)" stroke-width="26" stroke-linecap="round"/></svg>
+        <div class="showcase__halo"></div>
         <div class="showcase__fan showcase__fan--left"><?php foreach ($left as $b): ?><img src="<?= e(book_image($b)) ?>" alt="" width="400" height="600"><?php endforeach; ?></div>
         <div class="ereader">
             <div class="ereader__screen">
@@ -32,6 +37,11 @@ $right = array_slice($books, 3);
         <div class="showcase__fan showcase__fan--right"><?php foreach ($right as $b): ?><img src="<?= e(book_image($b)) ?>" alt="" width="400" height="600"><?php endforeach; ?></div>
     </div>
     <div class="container">
+        <ul class="hero2__steps" aria-label="Publishing services">
+            <li><a href="/book-editing-services"><strong>Refine Your Manuscript</strong><span>Work with an editor to strengthen your draft and preserve your voice.</span></a></li>
+            <li><a href="/book-cover-design"><strong>Design Your Book</strong><span>Get a custom cover and a professionally formatted interior.</span></a></li>
+            <li><a href="/book-publishing-services"><strong>Publish and Reach Readers</strong><span>Prepare your book for print, ebook, and distribution.</span></a></li>
+        </ul>
         <?php component('trust-row'); ?>
     </div>
 </section>
@@ -39,8 +49,6 @@ $right = array_slice($books, 3);
 <?php component('platforms'); ?>
 
 <?php component('why'); ?>
-
-<?php component('author-videos'); ?>
 
 <?php component('bookstore'); ?>
 

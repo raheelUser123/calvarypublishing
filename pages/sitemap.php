@@ -15,7 +15,7 @@ foreach (blog_categories() as $cat => $label) {
 foreach (['portfolio' => '0.8', 'about-us' => '0.7', 'contact-us' => '0.7', 'faq' => '0.6', 'get-a-quote' => '0.8', 'bookstore' => '0.7', 'privacy-policy' => '0.3', 'terms-and-conditions' => '0.3', 'refund-policy' => '0.3', 'sms-terms' => '0.3'] as $slug => $prio) {
     $entries[] = [$slug, $prio, 'yearly'];
 }
-foreach (data('books') as $b) {
+foreach (showcase_books() as $b) {
     $entries[] = ['bookstore/' . $b['slug'], '0.5', 'monthly'];
 }
 echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";

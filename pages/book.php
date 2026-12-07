@@ -6,6 +6,7 @@ $author = $book['author'] ?? null;
 $byline = $author ? ' by ' . $author : '';
 $displayTitle = $book['display_title'] ?? $book['title'];
 $genreLabel = $genres[$book['genre']] ?? ucfirst($book['genre']);
+$publisher = $book['publisher'] ?? config('name');
 $blurb = $book['blurb'] ?? ($book['title'] . $byline . ', published with ' . config('name') . '.');
 $page = [
     'title'       => $book['title'] . $byline . ' | Calvary Bookstore',
@@ -15,7 +16,7 @@ $page = [
     'schema'      => [[
         '@type' => 'Book', 'name' => $book['title'],
         'genre' => $genreLabel, 'description' => $blurb, 'image' => url(ltrim(book_image($book), '/')),
-        'publisher' => ['@type' => 'Organization', 'name' => config('name')],
+        'publisher' => ['@type' => 'Organization', 'name' => $publisher],
     ] + ($author ? ['author' => ['@type' => 'Person', 'name' => $author]] : [])
       + (!$showcase && !empty($book['buy_url']) ? ['url' => $book['buy_url']] : [])],
 ];
@@ -26,7 +27,7 @@ require BASE_PATH . '/includes/header.php';
         <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/bookstore">Bookstore</a> <span>/</span> <b><?= e($book['title']) ?></b></nav>
         <div class="book-hero__grid">
             <div class="book-hero__cover">
-                <img src="<?= e(book_image($book)) ?>" alt="<?= e($book['title'] . $byline . ' book cover') ?>" width="400" height="600">
+                <img src="<?= e(book_image($book)) ?>" alt="<?= e(book_image_alt($book)) ?>" width="400" height="600">
             </div>
             <div class="book-hero__info">
                 <p class="kicker kicker--caps"><?= e($genreLabel) ?></p>
@@ -52,19 +53,19 @@ require BASE_PATH . '/includes/header.php';
                 <?php endif; ?>
                 <div class="btn-row">
                     <?php if (!$showcase): ?><?= book_buy_button($book, 'btn btn--red btn--lg') ?><?php endif; ?>
-                    <a href="/contact-us" class="btn btn--outline-red btn--lg">Ask About This Book</a>
+                    <a href="/contact-us?book=<?= e(rawurlencode($book['slug'])) ?>" class="btn btn--outline-red btn--lg">Ask About This Book</a>
                 </div>
                 <dl class="book-hero__meta">
                     <?php if ($author): ?><div><dt>Author</dt><dd><?= e($author) ?></dd></div><?php endif; ?>
                     <div><dt>Genre</dt><dd><?= e($genreLabel) ?></dd></div>
-                    <div><dt>Publisher</dt><dd><?= e(config('name')) ?></dd></div>
+                    <div><dt>Publisher</dt><dd><?= e($publisher) ?></dd></div>
                 </dl>
             </div>
         </div>
     </div>
 </section>
 
-<?php if ($showcase): ?>
+<?php if (!empty($book['description'])): ?>
 <section class="sec">
     <div class="container narrow prose">
         <h2><?= e($book['description_heading']) ?></h2>
@@ -86,7 +87,7 @@ require BASE_PATH . '/includes/header.php';
         <div class="scroller__track">
             <?php foreach (showcase_books() as $b): ?>
                 <article class="store-card">
-                    <a href="/bookstore/<?= e($b['slug']) ?>" class="store-card__cover"><img src="<?= e(book_image($b)) ?>" alt="<?= e($b['title'] . ' book cover') ?>" width="400" height="600" loading="lazy"></a>
+                    <a href="/bookstore/<?= e($b['slug']) ?>" class="store-card__cover"><img src="<?= e(book_image($b)) ?>" alt="<?= e(book_image_alt($b)) ?>" width="400" height="600" loading="lazy"></a>
                     <h3><a href="/bookstore/<?= e($b['slug']) ?>"><?= e($b['display_title'] ?? $b['title']) ?></a></h3>
                     <p><?= e($b['label']) ?><br><strong><?= e($b['edition']) ?></strong></p>
                     <p><?= e($b['blurb']) ?></p>

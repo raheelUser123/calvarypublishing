@@ -2,7 +2,7 @@
     <div class="container why__inner">
         <div class="why__visual" aria-hidden="true">
             <div class="book-stack">
-                <?php foreach (array_slice(data('books'), 0, 3) as $i => $b): ?>
+                <?php foreach (array_slice(showcase_books(), 0, 3) as $i => $b): ?>
                     <img class="book-stack__item book-stack__item--<?= $i + 1 ?>" src="<?= e(book_image($b)) ?>" alt="" width="400" height="600" loading="lazy">
                 <?php endforeach; ?>
             </div>

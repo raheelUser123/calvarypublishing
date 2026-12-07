@@ -34,8 +34,15 @@ if ($errors) {
     $fail(reset($errors), $errors);
 }
 
-LeadService::store($data);
-LeadService::notify($data);
+try {
+    $stored = LeadService::store($data);
+} catch (Throwable $e) {
+    error_log('Submission storage failed: ' . $e->getMessage());
+    $fail('We could not save your request. Please try again.');
+}
+if (empty($stored['duplicate'])) {
+    LeadService::notify($data, $stored);
+}
 
 $_SESSION['lead_submitted'] = $data['form_type'];
 

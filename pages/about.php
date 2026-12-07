@@ -6,7 +6,7 @@ $page = [
     'breadcrumbs' => ['About Us' => '/about-us'],
 ];
 require BASE_PATH . '/includes/header.php';
-$books = data('books');
+$books = showcase_books();
 $stats = data('stats');
 ?>
 <section class="page-hero page-hero--about">

@@ -91,7 +91,7 @@ if ($sub === 'export') {
     header('Content-Type: text/csv; charset=utf-8');
     header('Content-Disposition: attachment; filename="quote-requests-' . date('Y-m-d') . '.csv"');
     $out = fopen('php://output', 'w');
-    $cols = ['id', 'created_at', 'name', 'email', 'phone', 'service', 'package', 'budget', 'manuscript_status', 'status', 'form_type', 'source_page', 'landing_page', 'referrer', 'utm', 'message', 'notes'];
+    $cols = ['id', 'created_at', 'name', 'email', 'phone', 'service', 'package', 'budget', 'manuscript_status', 'status', 'form_type', 'source_page', 'landing_page', 'referrer', 'utm', 'book_slug', 'book_title', 'message', 'notes'];
     fputcsv($out, $cols);
     foreach ($rows as $r) {
         // prevent CSV formula injection
@@ -118,6 +118,7 @@ if ($sub === 'quote') {
                         'Email' => $q['email'], 'Phone' => $q['phone'],
                         'Service' => $services[$q['service'] ?? ''] ?? $q['service'],
                         'Package' => $q['package'], 'Budget' => $q['budget'], 'Manuscript' => $q['manuscript_status'],
+                        'Book inquiry' => $q['book_title'] ?? null,
                         'Form' => $q['form_type'], 'Submitted on' => $q['source_page'],
                         'Landing page' => $q['landing_page'], 'Referrer' => $q['referrer'],
                         'UTM' => $utm ? http_build_query($utm, '', ', ') : '',
@@ -178,14 +179,14 @@ admin_layout('Quote requests', function () use ($quotes, $total, $filters, $page
         <?php endforeach; ?>
     </div>
     <form class="filters-bar" method="get" action="/admin">
-        <input type="search" name="q" placeholder="Search name, email, phone" value="<?= e($filters['q']) ?>">
+        <input type="search" name="q" placeholder="Search name, email, phone, book" value="<?= e($filters['q']) ?>">
         <select name="status"><option value="">All statuses</option><?php foreach (LeadService::STATUSES as $s): ?><option value="<?= $s ?>"<?= $filters['status'] === $s ? ' selected' : '' ?>><?= ucfirst($s) ?></option><?php endforeach; ?></select>
         <select name="service"><option value="">All services</option><?php foreach ($services as $k => $v): ?><option value="<?= e($k) ?>"<?= $filters['service'] === $k ? ' selected' : '' ?>><?= e($v) ?></option><?php endforeach; ?></select>
         <button class="abtn">Filter</button>
     </form>
     <div class="table-scroll">
     <table class="table">
-        <thead><tr><th>Date</th><th>Name</th><th>Contact</th><th>Service / Package</th><th>Budget</th><th>Status</th></tr></thead>
+        <thead><tr><th>Date</th><th>Name</th><th>Contact</th><th>Service / Book</th><th>Budget</th><th>Status</th></tr></thead>
         <tbody>
         <?php if (!$quotes): ?><tr><td colspan="6" class="empty">No quote requests yet.</td></tr><?php endif; ?>
         <?php foreach ($quotes as $q): ?>
@@ -193,7 +194,14 @@ admin_layout('Quote requests', function () use ($quotes, $total, $filters, $page
                 <td><?= e(date('M j, g:i A', strtotime($q['created_at'] . ' UTC'))) ?></td>
                 <td><a href="/admin/quote?id=<?= (int) $q['id'] ?>"><strong><?= e($q['name']) ?></strong></a></td>
                 <td><?= e($q['email']) ?><br><small><?= e($q['phone'] ?? '') ?></small></td>
-                <td><?= e($services[$q['service'] ?? ''] ?? ($q['service'] ?? '')) ?><?php if ($q['package']): ?><br><small><?= e($q['package']) ?> package</small><?php endif; ?></td>
+                <td>
+                    <?php if (!empty($q['book_title'])): ?>
+                        <?= e($q['book_title']) ?><br><small>Book inquiry</small>
+                    <?php else: ?>
+                        <?= e($services[$q['service'] ?? ''] ?? ($q['service'] ?? '')) ?>
+                        <?php if ($q['package']): ?><br><small><?= e($q['package']) ?> package</small><?php endif; ?>
+                    <?php endif; ?>
+                </td>
                 <td><?= e($q['budget'] ?? '') ?></td>
                 <td><span class="badge badge--<?= e($q['status']) ?>"><?= e(ucfirst($q['status'])) ?></span></td>
             </tr>

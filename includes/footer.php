@@ -6,9 +6,25 @@ $socialLinks = config('social') ?: [];
 ?>
 <footer class="footer">
     <div class="footer__card">
+        <div class="footer__feature">
+            <div>
+                <h2>Ready to publish your book?</h2>
+                <button type="button" class="btn footer__quote" data-open-modal>Get a Free Quote <?= icon('arrow', 'icon icon--xs') ?></button>
+            </div>
+            <div class="footer__benefits">
+                <div class="footer__badge">
+                    <span class="footer__badge-icon"><?= icon('check') ?></span>
+                    <p><strong>Free consultation</strong><small>No-obligation quote for every project</small></p>
+                </div>
+                <div class="footer__badge">
+                    <span class="footer__badge-icon"><?= icon('shield') ?></span>
+                    <p><strong>Your rights, protected</strong><small>Keep 100% of your rights &amp; royalties</small></p>
+                </div>
+            </div>
+        </div>
         <div class="footer__grid">
             <div class="footer__brand">
-                <a href="/" aria-label="<?= e(config('name')) ?> home"><img src="/assets/img/logo.png" alt="<?= e(config('name')) ?>" width="560" height="214" loading="lazy"></a>
+                <a href="/" aria-label="<?= e(config('name')) ?> home"><img src="/assets/img/logo-white.png" alt="<?= e(config('name')) ?>" width="400" height="153" loading="lazy"></a>
                 <p class="footer__tagline"><?= e(config('tagline')) ?></p>
                 <?php if ($socialLinks): ?>
                     <ul class="social" aria-label="Social media">
@@ -45,19 +61,18 @@ $socialLinks = config('social') ?: [];
             </div>
             <div class="footer__contact">
                 <h3 class="footer__title">Get in Touch</h3>
-                <p><a href="mailto:<?= e(config('email')) ?>"><?= e(config('email')) ?></a></p>
-                <p><strong>Main:</strong> <a href="<?= e(tel_link()) ?>"><?= e(config('phone')) ?></a></p>
-                <?php if (config('whatsapp')): ?><p><strong>WhatsApp:</strong> <a href="https://wa.me/<?= e(preg_replace('/\D/', '', config('whatsapp'))) ?>" target="_blank" rel="noopener"><?= e(config('whatsapp')) ?></a></p><?php endif; ?>
-                <p class="footer__muted"><strong>Office:</strong> <?= e(config('address')) ?></p>
-                <p class="footer__muted"><strong>Hours:</strong> <?= e(config('hours')) ?></p>
+                <p><?= icon('mail') ?><a href="mailto:<?= e(config('email')) ?>"><?= e(config('email')) ?></a></p>
+                <p><?= icon('phone') ?><a href="<?= e(tel_link()) ?>"><?= e(config('phone')) ?></a></p>
+                <?php if (config('whatsapp')): ?>
+                    <p><?= icon('whatsapp') ?><a href="https://wa.me/<?= e(preg_replace('/\D/', '', config('whatsapp'))) ?>" target="_blank" rel="noopener">WhatsApp <?= e(config('whatsapp')) ?></a></p>
+                <?php endif; ?>
+                <p><?= icon('pin') ?><span><?= e(config('address')) ?></span></p>
+                <p><?= icon('clock') ?><span><?= e(config('hours')) ?></span></p>
             </div>
-        </div>
-        <div class="footer__bottom">
-            <div class="footer__badge"><span class="footer__badge-icon footer__badge-icon--green"><?= icon('check') ?></span><p><strong>Free consultation</strong><small>No-obligation quote for every project</small></p></div>
-            <div class="footer__badge"><span class="footer__badge-icon"><?= icon('shield') ?></span><p><strong>Your rights, protected</strong><small>Keep 100% of your rights &amp; royalties</small></p></div>
         </div>
         <div class="footer__legal">
             <p>&copy; <?= date('Y') ?> <?= e(config('name')) ?>. All rights reserved.</p>
+            <img class="footer__payments" src="/assets/img/payment-cards.png" alt="Visa, Mastercard, Discover, and American Express" width="416" height="64" loading="lazy">
             <ul class="footer__policies" aria-label="Policies">
                 <li><a href="/privacy-policy">Privacy Policy</a></li>
                 <li><a href="/refund-policy">Refund Policy</a></li>

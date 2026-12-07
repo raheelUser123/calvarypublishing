@@ -1,6 +1,6 @@
 <?php
 /** Laptop + book + tablet mockup. Vars: $book (array), $book2 (array) */
-$books = data('books');
+$books = showcase_books();
 $book  = $book ?? $books[0];
 $book2 = $book2 ?? $books[3];
 ?>

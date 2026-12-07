@@ -18,6 +18,20 @@
     onScroll();
     toTop && toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' }));
 
+    /* Homepage section entrances */
+    if (document.body.classList.contains('home') && !reducedMotion.matches && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('is-entering');
+                observer.unobserve(entry.target);
+            });
+        }, { threshold: 0.15 });
+        $$('main .sec-head, main .why__photo, main .ocard, main .bcard').forEach(element => {
+            if (element.getBoundingClientRect().top >= window.innerHeight) observer.observe(element);
+        });
+    }
+
     /* Mobile navigation */
     const nav = $('#nav');
     const toggle = $('#navToggle');

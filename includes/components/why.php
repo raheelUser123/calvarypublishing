@@ -1,6 +1,5 @@
 <?php
 /** "Why us" — image composition + outlined feature cards. Vars: $kicker, $title, $sub, $items */
-$books = data('books');
 $items = $items ?? [
     ['icon' => 'award',  't' => 'Bookstore-Quality Results', 'd' => 'Your book is edited, designed and produced to the same standard as titles from major publishers, so it sits proudly beside them on any shelf.'],
     ['icon' => 'users',  't' => 'A Dedicated Project Manager', 'd' => 'One friendly point of contact guides you from first call to launch day, keeps every step on schedule and answers your questions along the way.'],
@@ -16,17 +15,7 @@ $items = $items ?? [
             <p class="sec-head__sub"><?= $sub ?? 'Has Never Felt This <em class="accent">Simple</em>' ?></p>
         </div>
         <div class="why__grid">
-            <div class="studio" aria-hidden="true">
-                <div class="studio__shelf">
-                    <?php foreach (array_slice($books, 0, 7) as $book): ?><span style="--c:<?= e($book['palette'][0]) ?>"></span><?php endforeach; ?>
-                </div>
-                <img class="studio__book studio__book--back" src="<?= e(book_image($books[2])) ?>" alt="" width="400" height="600" loading="lazy">
-                <img class="studio__book studio__book--front" src="<?= e(book_image($books[0])) ?>" alt="" width="400" height="600" loading="lazy">
-                <div class="studio__laptop"><div class="studio__screen"><span></span><span></span><span></span><span></span><span></span></div></div>
-                <div class="studio__mug">Write</div>
-                <div class="studio__chip studio__chip--1"><?= icon('check-circle') ?> Manuscript approved</div>
-                <div class="studio__chip studio__chip--2"><?= icon('star') ?> Cover concept #2</div>
-            </div>
+            <img class="why__photo" src="/assets/img/picturenew.jpg" alt="" width="1376" height="768" loading="lazy" decoding="async">
             <div class="why__cards">
                 <?php foreach ($items as $it): ?>
                     <div class="ocard">

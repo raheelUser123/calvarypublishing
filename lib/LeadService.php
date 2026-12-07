@@ -26,6 +26,16 @@ class LeadService
             'source_page' => $clean('source_page', 300),
         ];
 
+        if ($data['form_type'] === 'contact' && $clean('catalog_book') !== '') {
+            $book = book_by_slug($clean('catalog_book'));
+            if (!$book) {
+                $errors['catalog_book'] = 'Please select a valid bookstore title.';
+            } else {
+                $data['book_slug'] = $book['slug'];
+                $data['book_title'] = $book['title'];
+            }
+        }
+
         // Optional project details from the detailed contact form; stored with the message.
         $extras = [
             'Preferred contact' => $clean('contact_method', 40),
@@ -102,60 +112,71 @@ class LeadService
         } catch (Throwable $e) {
             // Duplicate newsletter email is not an error.
             if ($isNewsletter && stripos($e->getMessage(), 'UNIQUE') !== false) {
-                return $row;
+                return $row + ['duplicate' => true];
             }
             error_log('Database error: ' . $e->getMessage());
         }
 
         // Fallback: keep the request as a JSON file so nothing is lost.
         $row['created_at'] = date('c');
-        $file = BASE_PATH . '/storage/leads/' . date('Y-m-d_His') . '_' . bin2hex(random_bytes(3)) . '.json';
-        @file_put_contents($file, json_encode($row, JSON_PRETTY_PRINT));
+        $row['reference'] = bin2hex(random_bytes(6));
+        $file = BASE_PATH . '/storage/leads/' . date('Y-m-d_His') . '_' . $row['reference'] . '.json';
+        if (file_put_contents($file, json_encode($row, JSON_PRETTY_PRINT | JSON_THROW_ON_ERROR), LOCK_EX) === false) {
+            throw new RuntimeException('Unable to store form submission.');
+        }
         return $row;
     }
 
-    public static function notify(array $data): void
+    public static function notify(array $data, array $stored): void
     {
+        $newsletter = $data['form_type'] === 'newsletter';
+        $book = $data['book_title'] ?? '';
+        $topic = match (true) {
+            $newsletter => 'Newsletter subscription',
+            $book !== '' => 'Book inquiry',
+            $data['form_type'] === 'contact' => 'Contact inquiry',
+            default => 'Publishing request',
+        };
         $services = service_options();
         $serviceName = $services[$data['service']] ?? $data['service'];
+        $details = [
+            'Reference' => $stored['id'] ?? $stored['reference'] ?? '',
+            'Book' => $book,
+            'Service' => $serviceName,
+            'Package' => $data['package'],
+        ];
+        $adminDetails = $details + [
+            'Name' => $data['name'], 'Email' => $data['email'], 'Phone' => $data['phone'],
+            'Budget' => $data['budget'], 'Manuscript' => $data['manuscript_status'],
+            'Form' => $data['form_type'], 'Page' => $data['source_page'],
+            'Landing page' => $stored['landing_page'] ?? '', 'Referrer' => $stored['referrer'] ?? '',
+            'UTM' => !empty($_SESSION['utm']) ? http_build_query($_SESSION['utm'], '', ', ') : '',
+        ];
+        $adminBody = Mailer::details($adminDetails);
+        if ($data['message'] !== '') {
+            $adminBody .= '<p><strong>Message</strong><br>' . nl2br(e($data['message'])) . '</p>';
+        }
+        if (isset($stored['id'])) {
+            $adminPath = $newsletter ? 'admin/subscribers' : 'admin/quote?id=' . (int) $stored['id'];
+            $adminBody .= '<p><a style="color:#244c76" href="' . e(url($adminPath)) . '">Open in admin</a></p>';
+        }
+        Mailer::send(config('smtp.notify'), 'New ' . strtolower($topic), Mailer::layout('New ' . strtolower($topic), $adminBody, 'Admin notification'), $data['email'], $data['name']);
 
-        if ($data['form_type'] === 'newsletter') {
-            Mailer::send(config('smtp.notify'), 'New newsletter subscriber', Mailer::layout('New Subscriber', '<p>' . e($data['email']) . ' subscribed from ' . e($data['source_page']) . '.</p>'));
+        if (!config('smtp.autoreply')) {
             return;
         }
-
-        $rows = [
-            'Name' => $data['name'], 'Email' => $data['email'], 'Phone' => $data['phone'],
-            'Service' => $serviceName, 'Package' => $data['package'], 'Budget' => $data['budget'], 'Manuscript' => $data['manuscript_status'],
-            'Form' => $data['form_type'], 'Page' => $data['source_page'],
-            'Landing page' => $_SESSION['landing_page'] ?? '', 'Referrer' => $_SESSION['referrer'] ?? '',
-            'UTM' => !empty($_SESSION['utm']) ? http_build_query($_SESSION['utm'], '', ', ') : '',
-            'IP' => client_ip(),
-        ];
-        $table = '<table cellpadding="8" cellspacing="0" style="width:100%;border-collapse:collapse;font-size:14px">';
-        foreach ($rows as $k => $v) {
-            if ($v === '' || $v === null) continue;
-            $table .= '<tr><td style="border-bottom:1px solid #e5e7eb;width:140px;color:#6b7280"><strong>' . e($k) . '</strong></td><td style="border-bottom:1px solid #e5e7eb">' . e($v) . '</td></tr>';
-        }
-        $table .= '</table>';
-        if ($data['message'] !== '') {
-            $table .= '<p style="margin-top:16px"><strong>Message:</strong><br>' . nl2br(e($data['message'])) . '</p>';
-        }
-        Mailer::send(
-            config('smtp.notify'),
-            'New quote request: ' . $data['name'] . ($data['package'] ? ' — ' . $data['package'] . ' package' : ($serviceName ? ' — ' . $serviceName : '')),
-            Mailer::layout('New Quote Request', $table),
-            $data['email'],
-            $data['name']
-        );
-
-        if (config('smtp.autoreply')) {
+        $title = $newsletter ? 'You’re subscribed!' : 'We’ve received your ' . strtolower($topic);
+        if ($newsletter) {
+            $body = '<p>Thanks for subscribing to Calvary Publishers. We’ll email you about new titles and publishing resources.</p>';
+        } else {
             $first = e(explode(' ', $data['name'])[0]);
-            $body = "<p>Hi {$first},</p>"
-                . '<p>Thank you for reaching out to ' . e(config('name')) . '! We have received your quote request and a publishing consultant will contact you within one business day with a custom plan and pricing for your book.</p>'
-                . '<p>Need us sooner? Call us at <a href="' . e(tel_link()) . '" style="color:#e30b1f">' . e(config('phone')) . '</a>.</p>'
-                . '<p style="margin-top:24px">Blessings,<br><strong>The ' . e(config('name')) . ' Team</strong><br><em style="color:#6b7280">' . e(config('tagline')) . '</em></p>';
-            Mailer::send($data['email'], 'We received your quote request — ' . config('name'), Mailer::layout('Thank you for contacting us', $body));
+            $next = $book !== ''
+                ? 'Our team will follow up about availability and how to get your copy.'
+                : 'Our team will review your request and follow up by email.';
+            $body = "<p>Hi {$first},</p><p>Thank you for reaching out to Calvary Publishers. {$next}</p>"
+                . Mailer::details($details);
         }
+        $body .= '<p>Blessings,<br><strong>The Calvary Publishers Team</strong></p>';
+        Mailer::send($data['email'], $title, Mailer::layout($title, $body, $newsletter ? 'Subscription confirmed' : $topic), config('email'), config('name'));
     }
 }

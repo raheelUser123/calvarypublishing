@@ -9,10 +9,10 @@ require BASE_PATH . '/includes/header.php';
 $books = showcase_books();
 $genres = ['all' => 'All Books'] + book_genres();
 ?>
-<section class="page-hero">
+<section class="page-hero store-hero">
     <div class="container narrow">
         <p class="kicker">Our Bookstore</p>
-        <h1>Step Into the Calvary <span>Bookstore</span></h1>
+        <h1>Calvary <span>Bookstore</span></h1>
         <p class="page-hero__text">Where our authors' books live side by side. Browse for your next read and picture your own cover on this shelf.</p>
         <ul class="pillbar" style="margin-top:30px">
             <li><?= icon('dollar') ?> <b>100%</b> Author Royalties</li>
@@ -24,7 +24,8 @@ $genres = ['all' => 'All Books'] + book_genres();
 
 <section class="sec store-page">
     <div class="container">
-        <div class="filters" role="tablist" aria-label="Filter books by genre">
+        <h2 class="store-page__title">Our Books</h2>
+        <div class="filters" role="group" aria-label="Filter books by genre">
             <?php foreach ($genres as $k => $label): if ($k !== 'all' && !in_array($k, array_column($books, 'genre'), true)) continue; ?>
                 <button type="button" class="filters__btn<?= $k === 'all' ? ' is-active' : '' ?>" data-filter="<?= e($k) ?>"><?= e($label) ?></button>
             <?php endforeach; ?>
@@ -32,11 +33,10 @@ $genres = ['all' => 'All Books'] + book_genres();
         <div class="store-grid">
             <?php foreach ($books as $b): ?>
                 <article class="store-card book" id="<?= e($b['slug']) ?>" data-genre="<?= e($b['genre']) ?>">
-                    <a href="/bookstore/<?= e($b['slug']) ?>" class="store-card__cover"><img src="<?= e(book_image($b)) ?>" alt="<?= e($b['title'] . ' book cover') ?>" width="400" height="600" loading="lazy"></a>
+                    <a href="/bookstore/<?= e($b['slug']) ?>" class="store-card__cover"><img src="<?= e(book_image($b)) ?>" alt="<?= e(book_image_alt($b)) ?>" width="400" height="600" loading="lazy"></a>
                     <h3><a href="/bookstore/<?= e($b['slug']) ?>"><?= e($b['display_title'] ?? $b['title']) ?></a></h3>
                     <p><?= e($b['label']) ?><br><strong><?= e($b['edition']) ?></strong></p>
-                    <p><?= e($b['blurb']) ?></p>
-                    <?= book_buy_button($b) ?>
+                    <?= book_buy_button($b, 'btn btn--red btn--block') ?>
                 </article>
             <?php endforeach; ?>
         </div>

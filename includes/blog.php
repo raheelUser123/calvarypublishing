@@ -40,7 +40,7 @@ function blog_posts(): array
         $post['slug']     = $slug;
         $post['url']      = '/blog/' . $slug;
         $post['updated']  = $post['updated'] ?? $post['date'];
-        $post['image']    = $post['image'] ?? '/assets/img/blog/' . $slug . '.jpg';
+        $post['image']    = $post['image'] ?? $post['resource_image'] ?? '/assets/img/blog/' . $slug . '.jpg';
         $post['minutes']  = max(1, (int) round(str_word_count(strip_tags($post['content'])) / 225));
         $post['category_name'] = blog_categories()[$post['category']] ?? ucfirst($post['category']);
         $posts[$slug] = $post;

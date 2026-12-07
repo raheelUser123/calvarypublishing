@@ -23,7 +23,7 @@ $genres = ['all' => 'All', 'christian' => 'Christian', 'fiction' => 'Fiction', '
             <?php foreach ($books as $b): ?>
                 <figure class="book" data-genre="<?= e($b['genre']) ?>">
                     <a class="book__cover" href="/bookstore/<?= e($b['slug']) ?>">
-                        <img src="<?= e(book_image($b)) ?>" alt="<?= e($b['title'] . ' book cover') ?>" width="400" height="600" loading="lazy">
+                        <img src="<?= e(book_image($b)) ?>" alt="<?= e(book_image_alt($b)) ?>" width="400" height="600" loading="lazy">
                     </a>
                     <figcaption>
                         <strong><a href="/bookstore/<?= e($b['slug']) ?>"><?= e($b['display_title'] ?? $b['title']) ?></a></strong>

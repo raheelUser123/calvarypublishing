@@ -2,6 +2,8 @@
 /** Detailed contact / quote form (contact page). */
 $old   = $GLOBALS['__form_old'] ??= (flash('form_old') ?? []);
 $error = $GLOBALS['__form_error'] ??= (flash('form_error') ?? '');
+$bookKey = $old['catalog_book'] ?? $_GET['book'] ?? '';
+$catalogBook = is_string($bookKey) ? book_by_slug($bookKey) : null;
 $o = fn($k) => e($old[$k] ?? '');
 $sel = function ($name, $label, $opts, $icon, $req = false) use ($old) {
     $v = $old[$name] ?? ($name === 'service' ? ($_GET['service'] ?? '') : '');
@@ -17,7 +19,11 @@ $sel = function ($name, $label, $opts, $icon, $req = false) use ($old) {
     <?= csrf_field() ?>
     <input type="hidden" name="form_type" value="contact">
     <input type="hidden" name="require_agree" value="1">
-    <input type="hidden" name="source_page" value="<?= e(current_path()) ?>">
+    <?php if ($catalogBook): ?>
+        <input type="hidden" name="catalog_book" value="<?= e($catalogBook['slug']) ?>">
+        <p><strong>Book inquiry</strong> &middot; <?= e($catalogBook['title']) ?></p>
+    <?php endif; ?>
+    <input type="hidden" name="source_page" value="<?= e(current_path() . ($catalogBook ? '?book=' . rawurlencode($catalogBook['slug']) : '')) ?>">
     <input type="hidden" name="ts" value="<?= time() ?>">
     <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
 
@@ -31,6 +37,7 @@ $sel = function ($name, $label, $opts, $icon, $req = false) use ($old) {
         </div>
     </fieldset>
 
+    <?php if (!$catalogBook): ?>
     <fieldset>
         <legend>Manuscript &amp; Book Details</legend>
         <div class="cf__grid">
@@ -53,9 +60,11 @@ $sel = function ($name, $label, $opts, $icon, $req = false) use ($old) {
         </div>
     </fieldset>
 
+    <?php endif; ?>
+
     <fieldset>
         <legend>Additional Details</legend>
-        <div class="field cf__field"><label for="cf-message">Tell us about your book</label><textarea id="cf-message" name="message" rows="4" placeholder="What is your book about, and how can we help?"><?= $o('message') ?></textarea></div>
+        <div class="field cf__field"><label for="cf-message"><?= $catalogBook ? 'How can we help with this book?' : 'Tell us about your book' ?></label><textarea id="cf-message" name="message" rows="4" placeholder="<?= $catalogBook ? 'Tell us what you would like to know.' : 'What is your book about, and how can we help?' ?>"><?= $o('message') ?></textarea></div>
         <label class="cf__check field"><input type="checkbox" name="agree" value="1" required> <span>I agree to the <a href="/terms-and-conditions" target="_blank">Terms &amp; Conditions</a> and <a href="/privacy-policy" target="_blank">Privacy Policy</a>.</span></label>
     </fieldset>
 

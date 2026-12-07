@@ -74,6 +74,20 @@ CREATE TABLE IF NOT EXISTS newsletter_subscribers (
     ip_address  TEXT
 );
 SQL);
+        // Existing databases also need the catalog fields. Serialize schema changes across workers.
+        $pdo->exec('BEGIN IMMEDIATE');
+        try {
+            $columns = $pdo->query('PRAGMA table_info(quotes)')->fetchAll(PDO::FETCH_COLUMN, 1);
+            foreach (['book_slug', 'book_title'] as $column) {
+                if (!in_array($column, $columns, true)) {
+                    $pdo->exec("ALTER TABLE quotes ADD COLUMN {$column} TEXT");
+                }
+            }
+            $pdo->exec('COMMIT');
+        } catch (Throwable $e) {
+            $pdo->exec('ROLLBACK');
+            throw $e;
+        }
     }
 
     public static function insert(string $table, array $row): int
@@ -143,7 +157,7 @@ SQL);
         if (!empty($f['status']))  { $where[] = 'status = :status';   $params[':status'] = $f['status']; }
         if (!empty($f['service'])) { $where[] = 'service = :service'; $params[':service'] = $f['service']; }
         if (!empty($f['q'])) {
-            $where[] = '(name LIKE :q OR email LIKE :q OR phone LIKE :q)';
+            $where[] = '(name LIKE :q OR email LIKE :q OR phone LIKE :q OR book_title LIKE :q)';
             $params[':q'] = '%' . $f['q'] . '%';
         }
         return [$where ? 'WHERE ' . implode(' AND ', $where) : '', $params];

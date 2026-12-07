@@ -23,11 +23,18 @@ function book_image(array $book): string
     return '/assets/img/books/' . $book['slug'] . '.svg';
 }
 
+/** Descriptive alternative text for informative cover images. */
+function book_image_alt(array $book): string
+{
+    return $book['image_alt'] ?? $book['title'] . ' book cover';
+}
+
 /** Primary action for a catalog card. */
 function book_buy_button(array $book, string $class = 'btn btn--outline-red btn--block'): string
 {
     if (isset($book['edition'])) {
-        return '<a href="/bookstore/' . e($book['slug']) . '" class="' . e($class) . '">View Book</a>';
+        $label = $book['edition'] === 'Catalog preview' ? 'View Book' : 'Buy Now';
+        return '<a href="/bookstore/' . e($book['slug']) . '" class="' . e($class) . '">' . $label . '</a>';
     }
     if (!empty($book['buy_url'])) {
         return '<a href="' . e($book['buy_url']) . '" class="' . e($class) . '" target="_blank" rel="noopener">' . icon('book', 'icon icon--xs') . ' Buy Now</a>';

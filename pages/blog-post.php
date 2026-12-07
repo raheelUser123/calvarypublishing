@@ -48,7 +48,7 @@ require BASE_PATH . '/includes/header.php';
 <div class="container article-layout">
     <article class="article">
         <figure class="article__image">
-            <img src="<?= e($post['image']) ?>" alt="<?= e($post['title']) ?>" width="1200" height="630">
+            <img src="<?= e($post['image']) ?>" alt="<?= e($post['resource_image_alt'] ?? $post['title']) ?>" width="1200" height="<?= isset($post['resource_image']) ? 675 : 630 ?>">
         </figure>
 
         <?php if (count($toc) > 2): ?>

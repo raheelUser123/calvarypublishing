@@ -58,21 +58,41 @@ class Mailer
         }
     }
 
-    /** Wraps content in the branded email layout. */
-    public static function layout(string $title, string $body): string
+    public static function details(array $fields): string
     {
-        $logo = url('assets/img/logo.png');
+        $rows = '';
+        foreach ($fields as $label => $value) {
+            if ($value === '' || $value === null) {
+                continue;
+            }
+            $rows .= '<tr><th scope="row" align="left" style="padding:9px 12px;border-bottom:1px solid #dce6f0;color:#334b65;font-size:13px">' . e($label)
+                . '</th><td style="padding:9px 12px;border-bottom:1px solid #dce6f0;overflow-wrap:anywhere">' . e($value) . '</td></tr>';
+        }
+        return $rows === '' ? '' : '<table width="100%" cellpadding="0" cellspacing="0" style="background:#f2f6fb;margin:18px 0;font-size:14px">' . $rows . '</table>';
+    }
+
+    /** Wraps content in a branded layout using inline styles for email clients. */
+    public static function layout(string $title, string $body, string $label = 'Calvary Publishers'): string
+    {
+        $logo = e(url('assets/img/logo.png'));
+        $site = e(url());
         $name = e(config('name'));
-        $year = date('Y');
-        $phone = e(config('phone'));
+        $tagline = e(config('tagline'));
         $email = e(config('email'));
+        $heading = e($title);
+        $eyebrow = e($label);
         return <<<HTML
-<!DOCTYPE html><html><body style="margin:0;background:#f3f5f9;font-family:Arial,Helvetica,sans-serif;color:#1f2937">
-<table width="100%" cellpadding="0" cellspacing="0" style="background:#f3f5f9;padding:24px 0"><tr><td align="center">
-<table width="600" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:10px;overflow:hidden;max-width:600px">
-<tr><td style="padding:24px 32px;border-bottom:4px solid #e30b1f;text-align:center"><img src="{$logo}" alt="{$name}" width="200" style="max-width:200px;height:auto"></td></tr>
-<tr><td style="padding:32px"><h2 style="margin:0 0 16px;color:#071c36;font-family:Georgia,serif">{$title}</h2>{$body}</td></tr>
-<tr><td style="background:#071c36;color:#cbd5e1;padding:20px 32px;font-size:12px;text-align:center">{$name} · {$phone} · {$email}<br>&copy; {$year} {$name}. All rights reserved.</td></tr>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body style="margin:0;background:#eef2f7;font-family:Arial,Helvetica,sans-serif;color:#24364b">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#eef2f7"><tr><td align="center" style="padding:28px 12px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#fff;border:1px solid #dce6f0;border-top:5px solid #244c76;border-radius:14px">
+<tr><td style="padding:26px 30px 18px"><a href="{$site}"><img src="{$logo}" alt="{$name}" width="160" style="display:block;width:160px;max-width:100%;height:auto;border:0"></a></td></tr>
+<tr><td style="padding:10px 30px 30px;font-size:15px;line-height:1.6">
+<p style="margin:0 0 8px;color:#244c76;font-size:12px;font-weight:bold;letter-spacing:1.5px;text-transform:uppercase">{$eyebrow}</p>
+<h1 style="margin:0 0 16px;color:#0b203b;font-size:28px;line-height:1.2">{$heading}</h1>
+{$body}</td></tr>
+<tr><td style="background:#0b203b;color:#cfdef0;padding:20px 30px;border-radius:0 0 13px 13px;font-size:13px;line-height:1.6">
+<strong style="color:#fff">{$name}</strong><br>{$tagline}<br><a href="mailto:{$email}" style="color:#d8eaff">{$email}</a></td></tr>
 </table></td></tr></table></body></html>
 HTML;
     }

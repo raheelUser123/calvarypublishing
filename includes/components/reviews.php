@@ -21,7 +21,13 @@ $t = data('trust');
                             <?php else: ?>
                                 <span class="rcard__avatar" aria-hidden="true"><?= e(strtoupper(substr($rv['name'], 0, 1))) ?></span>
                             <?php endif; ?>
-                            <span><strong><?= e($rv['name']) ?></strong></span>
+                            <span>
+                                <strong><?= e($rv['name']) ?></strong>
+                                <?php $rating = (int) ($rv['rating'] ?? 0); ?>
+                                <?php if ($rating >= 1 && $rating <= 5): ?>
+                                    <span class="stars-inline" role="img" aria-label="<?= $rating ?> out of 5 stars"><?= str_repeat('&#9733;', $rating) ?></span>
+                                <?php endif; ?>
+                            </span>
                         </footer>
                         <span class="rcard__quote" aria-hidden="true">&rdquo;</span>
                     </blockquote>

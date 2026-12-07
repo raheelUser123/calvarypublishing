@@ -1,6 +1,6 @@
 <?php
 /** Home services: sticky book mockup on the left, outlined service cards on the right. */
-$services = data('services'); $books = data('books');
+$services = data('services'); $books = showcase_books();
 $overview = [
     'ghostwriting-services' => ['Ghostwriting', 'Have a story, ministry message, or guide in mind, but lack the time to write it? We work directly with you to turn your ideas and outlines into a finished manuscript written in your natural voice.'],
     'book-editing-services' => ['Book Editing', 'Before you publish, your manuscript needs a thorough, honest review. Whether you need structural feedback on pacing or a clean line-by-line check for grammar and clarity, we polish your draft while keeping your voice intact.'],

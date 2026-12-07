@@ -10,7 +10,7 @@
     <div class="scroller" data-scroller>
         <div class="scroller__track">
             <?php foreach ($t['videos'] as $v): $b = $books[$v['book']] ?? reset($books); ?>
-                <article class="vcard" style="--c1:<?= e($b['palette'][0]) ?>;--c2:<?= e($b['palette'][1]) ?>">
+                <article class="vcard" style="--c1:<?= e($b['palette'][0] ?? '#244c76') ?>;--c2:<?= e($b['palette'][1] ?? '#09172a') ?>">
                     <img class="vcard__book" src="<?= e(book_image($b)) ?>" alt="" width="400" height="600" loading="lazy">
                     <?php if (!empty($v['video'])): ?>
                         <button type="button" class="vcard__play" data-video="<?= e($v['video']) ?>" aria-label="Play video from <?= e($v['name']) ?>"><?= icon('arrow') ?></button>

@@ -22,5 +22,8 @@ if (!$posts) return;
                 </article>
             <?php endforeach; ?>
         </div>
+        <?php if (current_path() === '/'): ?>
+            <div class="btn-row btn-row--center resources__actions"><a href="/blog" class="btn btn--outline-red">View All Resources</a></div>
+        <?php endif; ?>
     </div>
 </section>

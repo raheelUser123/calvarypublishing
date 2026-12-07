@@ -1,5 +1,7 @@
 <?php
 return [
+    'resource_image' => '/assets/img/blog/ghostwriting-manuscript.jpg',
+    'resource_image_alt' => 'Two writers reviewing a printed manuscript together.',
     'title'       => 'How to Hire a Ghostwriter for Your Book (and What to Expect)',
     'meta_title'  => 'How to Hire a Ghostwriter for Your Book: Complete Guide | Calvary Publishers',
     'description' => 'Thinking about hiring a book ghostwriter? Learn how ghostwriting works, what to look for, questions to ask, how pricing and rights work, and how to protect your voice and your story.',

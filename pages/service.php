@@ -9,7 +9,7 @@ $page = [
     'schema'      => [service_schema($service, $slug), faq_schema($service['faqs'])],
 ];
 require BASE_PATH . '/includes/header.php';
-$books = data('books');
+$books = showcase_books();
 $groups = service_groups();
 $others = array_diff_key(data('services'), [$slug => true]);
 $related = array_slice($others, (crc32($slug) % max(1, count($others) - 3)), 3, true);
