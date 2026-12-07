@@ -67,7 +67,7 @@ $posts = array_slice(array_merge($posts, array_filter(blog_posts(), fn($p) => !i
             <ol class="steps">
                 <?php foreach ($process as $st): ?><li><h3><?= e($st['t']) ?></h3><p><?= e($st['d']) ?></p></li><?php endforeach; ?>
             </ol>
-            <p class="svc-process__lead">Authors who follow a structured process like this end up with a book that actually gets finished — and one they're proud to share.</p>
+            <p class="svc-process__lead">Authors who follow a structured process like this end up with a book that actually gets finished and one they're proud to share.</p>
         </div>
     </div>
 </section>
@@ -84,7 +84,7 @@ $posts = array_slice(array_merge($posts, array_filter(blog_posts(), fn($p) => !i
             <?php foreach ([
                 ['Experience You Can See on the Shelf', 'Our team has edited, designed and published books across Christian living, devotionals, memoir, fiction, business and children\'s categories. Every project is handled by specialists who understand your genre and your readers.'],
                 ['Clear Pricing, Clear Ownership', 'You receive an itemized quote before any work begins, and every agreement states plainly that you keep 100% of your rights, files and royalties. No hidden fees, no surprises.'],
-                ['A Guide Beside You at Every Step', 'A dedicated project manager keeps your book on schedule, explains each decision in plain language and is available whenever you have a question — from first call to launch day and beyond.'],
+                ['A Guide Beside You at Every Step', 'A dedicated project manager keeps your book on schedule, explains each decision in plain language and is available whenever you have a question, from first call to launch day and beyond.'],
             ] as $i => [$t, $d]): ?>
                 <div class="tabs__panel" role="tabpanel"<?= $i ? ' hidden' : '' ?>><h3><?= e($t) ?></h3><p><?= e($d) ?></p></div>
             <?php endforeach; ?>
@@ -108,7 +108,7 @@ $posts = array_slice(array_merge($posts, array_filter(blog_posts(), fn($p) => !i
         <div class="global__fan" aria-hidden="true"><?php foreach (array_slice($books, 0, 5) as $cover): ?><img src="<?= e(book_image($cover)) ?>" alt=""><?php endforeach; ?></div>
         <div class="sec-head">
             <h2 class="h-md">Your Book Deserves a Global Audience</h2>
-            <p class="muted">We connect your book with a worldwide network of retail, library and audio platforms, in every major format — so readers can discover it wherever they shop.</p>
+            <p class="muted">We connect your book with a worldwide network of retail, library and audio platforms, in every major format, so readers can discover it wherever they shop.</p>
         </div>
         <ul class="global__logos"><?php foreach (data('platforms') as $k => $pl): ?><li class="retailers__item retailers__item--<?= $k % 4 ?>"><?= e($pl) ?></li><?php endforeach; ?></ul>
     </div>

@@ -1,7 +1,5 @@
 <?php
-$books = data('books');
-$split = (int) ceil(count($books) / 2);
-$rows = array_filter([array_slice($books, 0, $split), array_slice($books, $split)]);
+$books = showcase_books();
 ?>
 <section class="sec client-books">
     <div class="container">
@@ -11,16 +9,15 @@ $rows = array_filter([array_slice($books, 0, $split), array_slice($books, $split
             <p>Real books, written by real people and brought to life with our team. Yours could be next on this shelf.</p>
         </div>
     </div>
-    <?php foreach ($rows as $r => $row):
-        // Keep at least one wide viewport of covers ahead of the loop point.
-        $copies = 2 * (int) ceil(22 / count($row));
-    ?>
-        <div class="marquee<?= $r ? ' marquee--reverse' : '' ?>">
-            <div class="marquee__track">
-                <?php for ($i = 0; $i < $copies; $i++): foreach ($row as $b): ?>
-                    <img class="marquee__book" src="<?= e(book_image($b)) ?>" alt="<?= $i ? '' : e($b['title'] . ' by ' . $b['author']) ?>" width="400" height="600"<?= $i ? ' aria-hidden="true"' : '' ?>>
-                <?php endforeach; endfor; ?>
-            </div>
+    <div class="scroller client-books__scroller" data-scroller>
+        <div class="scroller__track">
+            <?php foreach ($books as $book): ?>
+                <a href="/bookstore/<?= e($book['slug']) ?>">
+                    <img class="marquee__book" src="<?= e(book_image($book)) ?>" alt="<?= e($book['title'] . ' book cover') ?>" width="400" height="600" loading="lazy">
+                </a>
+            <?php endforeach; ?>
         </div>
-    <?php endforeach; ?>
+        <button type="button" class="scroller__btn scroller__btn--prev" data-dir="-1" aria-label="Previous"><?= icon('arrow') ?></button>
+        <button type="button" class="scroller__btn scroller__btn--next" data-dir="1" aria-label="Next"><?= icon('arrow') ?></button>
+    </div>
 </section>

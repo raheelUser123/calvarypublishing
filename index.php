@@ -10,7 +10,6 @@ $path = trim(current_path(), '/');
 $routes = [
     ''                     => 'home',
     'services'             => 'services',
-    'packages'             => 'packages',
     'portfolio'            => 'portfolio',
     'bookstore'            => 'bookstore',
     'about-us'             => 'about',
@@ -28,7 +27,7 @@ $routes = [
 $redirects = [
     'get-started' => 'get-a-quote', 'quote' => 'get-a-quote', 'request-a-quote' => 'get-a-quote', 'cart' => 'get-a-quote', 'checkout' => 'get-a-quote',
     'home' => '', 'index' => '', 'index.php' => '', 'about' => 'about-us', 'contact' => 'contact-us',
-    'pricing' => 'packages', 'articles' => 'blog', 'news' => 'blog', 'our-work' => 'portfolio', 'faqs' => 'faq',
+    'packages' => 'get-a-quote', 'pricing' => 'get-a-quote', 'articles' => 'blog', 'news' => 'blog', 'our-work' => 'portfolio', 'faqs' => 'faq',
     'ghostwriting' => 'ghostwriting-services', 'editing' => 'book-editing-services',
     'book-editing' => 'book-editing-services', 'cover-design' => 'book-cover-design',
     'formatting' => 'book-formatting', 'publishing' => 'book-publishing-services',
@@ -41,7 +40,7 @@ $redirects = [
 ];
 
 if (isset($redirects[$path])) {
-    redirect('/' . $redirects[$path], 301);
+    redirect('/' . $redirects[$path], in_array($path, ['packages', 'pricing'], true) ? 302 : 301);
 }
 
 switch (true) {

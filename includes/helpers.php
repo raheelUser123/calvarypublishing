@@ -175,6 +175,12 @@ function book_genres(): array
     return ['christian' => 'Christian Living', 'fiction' => 'Fiction', 'memoir' => 'Memoir', 'children' => "Children's", 'self-help' => 'Self-Help', 'poetry' => 'Poetry', 'business' => 'Business'];
 }
 
+/** Public showcase listings. The complete catalog remains available to detail routes. */
+function showcase_books(): array
+{
+    return array_values(array_filter(data('books'), fn($book) => isset($book['edition'])));
+}
+
 function book_by_slug(string $slug): ?array
 {
     foreach (data('books') as $b) {

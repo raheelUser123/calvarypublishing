@@ -17,7 +17,7 @@ require BASE_PATH . '/includes/header.php';
         <div class="contact2__grid">
             <aside class="contact2__info">
                 <h2>Contact Information</h2>
-                <p>Reach out to us directly or fill in the form — our publishing experts are ready to help.</p>
+                <p>Reach out to us directly or fill in the form. Our publishing experts are ready to help.</p>
                 <ul>
                     <li><span><?= icon('phone') ?></span><div><small>Call us</small><a href="<?= e(tel_link()) ?>"><?= e(config('phone')) ?></a></div></li>
                     <?php if (config('whatsapp')): ?><li><span><?= icon('whatsapp') ?></span><div><small>WhatsApp</small><a href="https://wa.me/<?= e(preg_replace('/\D/', '', config('whatsapp'))) ?>" target="_blank" rel="noopener"><?= e(config('whatsapp')) ?></a></div></li><?php endif; ?>

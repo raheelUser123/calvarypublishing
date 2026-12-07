@@ -38,7 +38,6 @@ $socialLinks = config('social') ?: [];
                 <ul class="footer__links">
                     <li><a href="/about-us">About us</a></li>
                     <li><a href="/blog">Blogs</a></li>
-                    <li><a href="/packages">Packages</a></li>
                     <li><a href="/faq">FAQs</a></li>
                     <li><a href="/contact-us">Contact Us</a></li>
                     <li><a href="/get-a-quote">Get a Quote</a></li>

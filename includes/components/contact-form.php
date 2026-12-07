@@ -37,9 +37,9 @@ $sel = function ($name, $label, $opts, $icon, $req = false) use ($old) {
             <div class="field cf__field"><label for="cf-book_title">Book Title (if any)</label><div class="cf__control"><?= icon('book') ?><input id="cf-book_title" name="book_title" type="text" placeholder="Enter your book title" value="<?= $o('book_title') ?>"></div></div>
             <?php $sel('genre', 'Genre', ['Christian Living / Devotional', 'Bible Study / Theology', 'Memoir / Testimony', 'Fiction', "Children's Book", 'Poetry', 'Self-Help', 'Business / Leadership', 'Other'], 'book-open'); ?>
             <?php $sel('manuscript_status', 'Manuscript Status', ['Just an idea', 'Partially written', 'Manuscript complete', 'Already published'], 'file', true); ?>
-            <?php $sel('word_count', 'Approx. Word Count', ['Under 20,000', '20,000 – 50,000', '50,000 – 80,000', '80,000 – 120,000', '120,000+', 'Not sure'], 'layout'); ?>
+            <?php $sel('word_count', 'Approx. Word Count', ['Under 20,000', '20,000 to 50,000', '50,000 to 80,000', '80,000 to 120,000', '120,000+', 'Not sure'], 'layout'); ?>
             <div class="field cf__field"><label for="cf-target_date">Target Publish Date</label><div class="cf__control"><?= icon('clock') ?><input id="cf-target_date" name="target_date" type="date" value="<?= $o('target_date') ?>"></div></div>
-            <div class="field cf__field"><label for="cf-manuscript_link">Manuscript Link</label><div class="cf__control"><?= icon('send') ?><input id="cf-manuscript_link" name="manuscript_link" type="url" placeholder="Google Drive / Dropbox link (optional)" value="<?= $o('manuscript_link') ?>"></div><small class="cf__hint">Share a view link to your file — we'll keep it confidential.</small></div>
+            <div class="field cf__field"><label for="cf-manuscript_link">Manuscript Link</label><div class="cf__control"><?= icon('send') ?><input id="cf-manuscript_link" name="manuscript_link" type="url" placeholder="Google Drive / Dropbox link (optional)" value="<?= $o('manuscript_link') ?>"></div><small class="cf__hint">Share a view link to your file. We'll keep it confidential.</small></div>
         </div>
     </fieldset>
 
@@ -47,7 +47,7 @@ $sel = function ($name, $label, $opts, $icon, $req = false) use ($old) {
         <legend>Service Requirements</legend>
         <div class="cf__grid">
             <?php $sel('service', 'Service Interested In', service_options() + ['full-package' => 'Complete Publishing Package'], 'layout', true); ?>
-            <?php $sel('budget', 'Estimated Budget', ['Under $1,000', '$1,000 – $3,000', '$3,000 – $7,500', '$7,500 – $15,000', '$15,000+', 'Not sure yet'], 'dollar'); ?>
+            <?php $sel('budget', 'Estimated Budget', ['Under $1,000', '$1,000 to $3,000', '$3,000 to $7,500', '$7,500 to $15,000', '$15,000+', 'Not sure yet'], 'dollar'); ?>
             <?php $sel('heard_about', 'How Did You Hear About Us?', ['Google search', 'Social media', 'Church / ministry', 'Friend or family', 'Podcast or event', 'Other'], 'search'); ?>
             <?php $sel('first_time', 'Are You a First-Time Author?', ['Yes', 'No'], 'pen'); ?>
         </div>

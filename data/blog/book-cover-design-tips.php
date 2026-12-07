@@ -9,12 +9,12 @@ return [
     'date'        => '2026-10-13',
     'excerpt'     => 'Readers really do judge a book by its cover. These ten principles help your cover look professional, fit your genre and stand out on a crowded page of search results.',
     'content'     => <<<'HTML'
-<p>Readers say you shouldn't judge a book by its cover — and then they do exactly that. In a bookstore or on an Amazon search page, your cover has about two seconds to tell a reader what kind of book this is and whether it's for them.</p>
+<p>Readers say you shouldn't judge a book by its cover, and then they do exactly that. In a bookstore or on an Amazon search page, your cover has about two seconds to tell a reader what kind of book this is and whether it's for them.</p>
 <p>Here are ten principles professional designers use to create covers that sell.</p>
 
 <h2>1. Design for Your Genre First</h2>
 <p>Every genre has a visual language. Thrillers use bold type and dark tones. Romance favors couples or soft scripts. Devotionals often feature light, airy imagery and elegant typography. Christian living, theology, children's books and business books each have their own conventions.</p>
-<p>Before you start, study the top 20 bestsellers in your category. Your cover should look like it belongs on that shelf — and then find one way to stand out.</p>
+<p>Before you start, study the top 20 bestsellers in your category. Design a cover that belongs on that shelf, then find one way to make it stand out.</p>
 
 <h2>2. Make the Title Readable at Thumbnail Size</h2>
 <p>Most readers first see your cover as a tiny image on a phone screen. Shrink your design to the size of a postage stamp. Can you still read the title? Does the main image still make sense? If not, simplify. Bold, clear typography almost always beats intricate detail.</p>
@@ -50,10 +50,10 @@ return [
 </ul>
 
 <h2>9. Keep the Series Look Consistent</h2>
-<p>If you plan more than one book — a devotional series, a fiction trilogy, or a set of Bible studies — design a consistent look from the start. Matching typography, layout and color treatment make the books instantly recognizable as a set and encourage readers to buy the next one.</p>
+<p>If you plan more than one book, such as a devotional series, a fiction trilogy, or a set of Bible studies, design a consistent look from the start. Matching typography, layout and color treatment make the books instantly recognizable as a set and encourage readers to buy the next one.</p>
 
 <h2>10. Test Before You Commit</h2>
-<p>Show two or three cover concepts to readers in your target audience — not just friends and family. Ask which one they'd click on and why. Their instinctive reactions are more valuable than anyone's design opinion, including yours.</p>
+<p>Show two or three cover concepts to readers in your target audience, not just friends and family. Ask which one they'd click on and why. Their instinctive reactions are more valuable than anyone's design opinion, including yours.</p>
 
 <h2>Common Cover Mistakes to Avoid</h2>
 <ul>

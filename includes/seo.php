@@ -10,7 +10,7 @@ function seo_defaults(): array
 {
     return [
         'title'       => 'Calvary Publishers | Christian & Self-Publishing Services for Authors',
-        'description' => 'Calvary Publishers helps authors write, edit, design, publish and market books worldwide. Ghostwriting, editing, cover design, formatting, audiobooks and Amazon publishing — you keep 100% of your rights.',
+        'description' => 'Calvary Publishers helps authors write, edit, design, publish and market books worldwide. Ghostwriting, editing, cover design, formatting, audiobooks and Amazon publishing. You keep 100% of your rights.',
         'keywords'    => 'book publishing services, christian book publishing, self publishing company, ghostwriting services, book editing services, book cover design, book marketing services, amazon kdp publishing, audiobook production',
         'image'       => url('assets/img/og-image.jpg'),
         'type'        => 'website',

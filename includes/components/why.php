@@ -4,7 +4,7 @@ $books = data('books');
 $items = $items ?? [
     ['icon' => 'award',  't' => 'Bookstore-Quality Results', 'd' => 'Your book is edited, designed and produced to the same standard as titles from major publishers, so it sits proudly beside them on any shelf.'],
     ['icon' => 'users',  't' => 'A Dedicated Project Manager', 'd' => 'One friendly point of contact guides you from first call to launch day, keeps every step on schedule and answers your questions along the way.'],
-    ['icon' => 'palette','t' => 'Your Book, Your Decisions', 'd' => 'You approve every edit, cover concept and layout. Our experts advise — you stay in full creative control and keep 100% of your rights.'],
+    ['icon' => 'palette','t' => 'Your Book, Your Decisions', 'd' => 'You approve every edit, cover concept and layout. Our experts advise. You stay in full creative control and keep 100% of your rights.'],
     ['icon' => 'globe',  't' => 'Worldwide Distribution & Marketing', 'd' => 'We publish in print, ebook and audio across major retailers, then help you reach the readers who need your message most.'],
 ];
 ?>

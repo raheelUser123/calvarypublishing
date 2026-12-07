@@ -1,15 +1,17 @@
 <?php
 return [
+    'resource_image' => '/assets/img/blog/self-publishing-budget.jpg',
+    'resource_image_alt' => 'A publishing budget worksheet, a calculator, and paperback book proofs.',
     'title'       => 'How Much Does It Cost to Self-Publish a Book? A Realistic Breakdown',
     'meta_title'  => 'How Much Does It Cost to Self-Publish a Book in 2026? | Calvary Publishers',
-    'description' => 'A realistic breakdown of self-publishing costs: editing, cover design, formatting, ISBNs, printing, audiobooks and marketing — plus where to save and where never to cut corners.',
+    'description' => 'A realistic breakdown of self-publishing costs: editing, cover design, formatting, ISBNs, printing, audiobooks and marketing, plus where to save and where never to cut corners.',
     'keywords'    => 'how much does it cost to self publish a book, self publishing cost, cost to publish a book, book editing cost, book cover design cost, isbn cost',
     'category'    => 'self-publishing',
     'service'     => 'book-publishing-services',
     'date'        => '2026-11-17',
-    'excerpt'     => 'Editing, design, ISBNs, printing and marketing — here is what each part of self-publishing typically costs, and how to budget wisely for a book you will be proud of.',
+    'excerpt'     => 'Learn what editing, design, ISBNs, printing and marketing typically cost and how to budget for a book you will be proud of.',
     'content'     => <<<'HTML'
-<p>"How much will it cost to publish my book?" is one of the first questions every author asks — and one of the hardest to answer with a single number. The honest answer is: <strong>it depends on what your book needs.</strong> A polished manuscript that only needs a cover and formatting costs very differently from a book that still needs to be written.</p>
+<p>"How much will it cost to publish my book?" is one of the first questions every author asks, and one of the hardest to answer with a single number. The honest answer is: <strong>it depends on what your book needs.</strong> A polished manuscript that only needs a cover and formatting costs very differently from a book that still needs to be written.</p>
 <p>This guide breaks self-publishing costs into their individual parts so you can build a realistic budget. The ranges below reflect typical prices for professional freelance and agency work in the U.S. market; your exact quote will depend on length, complexity and timeline.</p>
 
 <h2>The Short Answer</h2>
@@ -17,7 +19,7 @@ return [
 <p>Let's look at each component.</p>
 
 <h2>1. Editing</h2>
-<p>Editing is usually the largest single production cost — and the one that most affects how readers experience your book. Editors commonly price per word, so length matters.</p>
+<p>Editing is usually the largest single production cost, and the one that most affects how readers experience your book. Editors commonly price per word, so length matters.</p>
 <ul>
     <li><strong>Developmental editing</strong> (structure, content, flow) is the most in-depth and the most expensive.</li>
     <li><strong>Line editing</strong> (sentence-level style and clarity) is next.</li>
@@ -35,13 +37,13 @@ return [
 
 <h2>4. ISBNs and Copyright Registration</h2>
 <ul>
-    <li><strong>ISBNs:</strong> In the U.S., Bowker sells single ISBNs and discounted blocks. Because each format needs its own ISBN, a block is often the better value. Free ISBNs from some platforms are an option, but they list the platform — not you — as the publisher.</li>
+    <li><strong>ISBNs:</strong> In the U.S., Bowker sells single ISBNs and discounted blocks. Because each format needs its own ISBN, a block is often the better value. Free ISBNs from some platforms are an option, but they list the platform, not you, as the publisher.</li>
     <li><strong>Copyright registration:</strong> Your work is protected by copyright the moment it is written, but registering with the U.S. Copyright Office gives you additional legal advantages. The government filing fee is modest.</li>
     <li><strong>Library of Congress Control Number (LCCN):</strong> free for eligible U.S. publishers and useful if you want library distribution.</li>
 </ul>
 
 <h2>5. Printing and Distribution</h2>
-<p>With print-on-demand (POD), you pay <strong>no upfront printing costs</strong>. The retailer prints each copy when it is ordered and deducts the print cost from the sale price before paying your royalty. Platforms like Amazon KDP have no setup fee; IngramSpark — which reaches bookstores and libraries — may charge small setup or revision fees depending on current promotions.</p>
+<p>With print-on-demand (POD), you pay <strong>no upfront printing costs</strong>. The retailer prints each copy when it is ordered and deducts the print cost from the sale price before paying your royalty. Platforms like Amazon KDP have no setup fee; IngramSpark, which reaches bookstores and libraries, may charge small setup or revision fees depending on current promotions.</p>
 <p>You will want to budget for <strong>proof copies</strong> and <strong>author copies</strong> for events, gifts and your church or ministry book table. These are purchased at print cost plus shipping.</p>
 
 <h2>6. Audiobook Production</h2>
@@ -53,10 +55,10 @@ return [
 <h2>8. Ghostwriting (If You Need It)</h2>
 <p>Ghostwriting is priced differently because you are commissioning the writing itself. Fees depend on length, research, number of interviews and the writer's experience. It is a substantial investment, but for busy pastors, executives and storytellers it is often the only realistic way to get the book written. Our guide on <a href="/blog/how-to-hire-a-ghostwriter">how to hire a ghostwriter</a> explains what to look for.</p>
 
-<h2>Where to Save — and Where Not To</h2>
+<h2>Which Costs Are Worth Paying?</h2>
 <h3>Smart ways to save</h3>
 <ul>
-    <li>Self-edit thoroughly before hiring an editor — a cleaner manuscript can reduce editing time.</li>
+    <li>Self-edit thoroughly before hiring an editor. A cleaner manuscript can reduce editing time.</li>
     <li>Start with paperback and ebook; add hardcover and audiobook once the book proves itself.</li>
     <li>Use print-on-demand instead of ordering a large print run.</li>
     <li>Choose a bundled package rather than hiring each service separately.</li>
@@ -78,10 +80,10 @@ return [
 <p>At Calvary Publishers, you keep 100% of your rights and royalties, and every quote is itemized before any work begins.</p>
 
 <h2>Get a Custom Estimate</h2>
-<p>The fastest way to know what your book will cost is to get a quote based on your actual manuscript and goals. <a href="/get-a-quote">Request a free quote</a> and we'll recommend exactly what your book needs — and nothing it doesn't.</p>
+<p>The fastest way to know what your book will cost is to get a quote based on your actual manuscript and goals. <a href="/get-a-quote">Request a free quote</a> and we'll recommend what your book needs.</p>
 HTML,
     'faqs' => [
-        ['q' => 'Is self-publishing free?', 'a' => 'Uploading a book to platforms like Amazon KDP is free, but producing a professional-quality book — editing, cover design and formatting — requires an investment.'],
+        ['q' => 'Is self-publishing free?', 'a' => 'Uploading a book to platforms like Amazon KDP is free, but producing a professional-quality book, including editing, cover design and formatting, requires an investment.'],
         ['q' => 'What is the most important thing to spend money on?', 'a' => 'Professional editing and a professional cover. They have the biggest impact on reviews and sales.'],
         ['q' => 'Do I have to pay for printing upfront?', 'a' => 'No. With print-on-demand, books are printed as they are ordered and the cost is deducted from each sale.'],
     ],

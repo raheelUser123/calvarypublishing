@@ -80,7 +80,7 @@ require BASE_PATH . '/includes/header.php';
             <div>
                 <p class="eyebrow eyebrow--light">Free consultation</p>
                 <h2><?= $service ? 'Need help with ' . e(strtolower($service['name'])) . '?' : 'Ready to publish your book?' ?></h2>
-                <p>Talk to a publishing consultant and get a custom plan and quote for your book — no obligation.</p>
+                <p>Talk to a publishing consultant and get a custom plan and quote for your book, with no obligation.</p>
             </div>
             <div class="article-cta__actions">
                 <button type="button" class="btn btn--red btn--lg" data-open-modal<?= !empty($post['service']) ? ' data-service="' . e($post['service']) . '"' : '' ?>>Get a Free Quote</button>

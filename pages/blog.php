@@ -12,7 +12,7 @@ if ($category) {
     $catName = $cats[$category];
     $page = [
         'title'       => $catName . ' Articles & Guides | Calvary Publishers Blog',
-        'description' => 'Expert ' . strtolower($catName) . ' advice for authors from the Calvary Publishers team — practical guides to help you write, publish and share your book.',
+        'description' => 'Expert ' . strtolower($catName) . ' advice for authors from the Calvary Publishers team. Find practical guides to help you write, publish and share your book.',
         'keywords'    => strtolower($catName) . ', ' . strtolower($catName) . ' tips, author guides, book publishing blog',
         'breadcrumbs' => ['Blog' => '/blog', $catName => $base],
     ];
@@ -25,7 +25,7 @@ if ($category) {
     ];
 }
 if ($pageNo > 1) {
-    $page['title'] = 'Page ' . $pageNo . ' — ' . $page['title'];
+    $page['title'] = 'Page ' . $pageNo . ', ' . $page['title'];
     $page['canonical'] = url(ltrim($base, '/')) . '?page=' . $pageNo;
 }
 $items = [];

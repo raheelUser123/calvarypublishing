@@ -13,17 +13,17 @@ return [
 <p>If you are considering ghostwriting, this guide will help you understand how it works and how to choose a writer you can trust with your story.</p>
 
 <h2>What Does a Ghostwriter Actually Do?</h2>
-<p>A ghostwriter is a professional writer who writes a book that is published under <strong>your</strong> name. Rather than inventing the content, a good ghostwriter draws it out of you — your experiences, convictions, expertise and way of speaking — and shapes it into a well-structured, compelling book.</p>
+<p>A ghostwriter is a professional writer who writes a book that is published under <strong>your</strong> name. Rather than inventing the content, a good ghostwriter draws it out of you, including your experiences, convictions, expertise and way of speaking, and shapes it into a well-structured, compelling book.</p>
 <p>A typical ghostwriting project includes:</p>
 <ul>
-    <li><strong>Discovery interviews</strong> — recorded conversations where you share your stories and ideas.</li>
-    <li><strong>Research</strong> — gathering supporting material, background and, for Christian books, Scripture references.</li>
-    <li><strong>A detailed outline</strong> — a chapter-by-chapter plan you approve before writing begins.</li>
-    <li><strong>Drafting and revisions</strong> — chapters delivered in stages for your feedback.</li>
+    <li><strong>Discovery interviews</strong>: recorded conversations where you share your stories and ideas.</li>
+    <li><strong>Research</strong>: gathering supporting material, background and, for Christian books, Scripture references.</li>
+    <li><strong>A detailed outline</strong>: a chapter-by-chapter plan you approve before writing begins.</li>
+    <li><strong>Drafting and revisions</strong>: chapters delivered in stages for your feedback.</li>
 </ul>
 
 <h2>Is Using a Ghostwriter Honest?</h2>
-<p>This is a common and good question — especially for Christian authors. Ghostwriting is a long-established, widely accepted practice. The ideas, stories and message belong to you; the ghostwriter provides the craftsmanship to express them clearly, much like a speechwriter or an editor.</p>
+<p>This is a common and good question, especially for Christian authors. Ghostwriting is a long-established, widely accepted practice. The ideas, stories and message belong to you; the ghostwriter provides the craftsmanship to express them clearly, much like a speechwriter or an editor.</p>
 <p>Some authors choose to acknowledge their writer in the acknowledgments or with an "as told to" or "with" credit on the cover. Others keep the arrangement confidential. Both are legitimate; it's your choice.</p>
 
 <h2>Signs You Might Need a Ghostwriter</h2>
@@ -31,7 +31,7 @@ return [
     <li>You have started your book several times but can't finish it.</li>
     <li>You're a strong speaker or teacher but find writing slow or frustrating.</li>
     <li>You have a full calendar and the book keeps getting pushed aside.</li>
-    <li>You have material — sermons, recordings, journals — that needs to be organized into a book.</li>
+    <li>You need to organize existing material such as sermons, recordings or journals into a book.</li>
     <li>You want a professional-quality book on a specific timeline.</li>
 </ul>
 
@@ -39,7 +39,7 @@ return [
 <h3>Genre experience</h3>
 <p>Memoir, business, Christian nonfiction and fiction each require different skills. Look for a writer with experience in your genre. For faith-based books, a writer who understands Christian language, doctrine and audiences is essential.</p>
 <h3>A sample that sounds like someone else</h3>
-<p>Ask for writing samples — and notice whether the samples sound like different people. A great ghostwriter adapts to each client's voice instead of imposing their own style.</p>
+<p>Ask for writing samples and notice whether the samples sound like different people. A great ghostwriter adapts to each client's voice instead of imposing their own style.</p>
 <h3>A clear process</h3>
 <p>You should know exactly how interviews, outlines, drafts and revisions will work, how long each stage takes, and how much input you'll have.</p>
 <h3>Strong communication</h3>
@@ -54,12 +54,12 @@ return [
     <li>What is the timeline, and what do you need from me to keep it on track?</li>
     <li>Who owns the copyright and royalties? (The answer should be: you.)</li>
     <li>Will you sign a confidentiality agreement?</li>
-    <li>Does your fee include editing, proofreading or publishing — or only writing?</li>
+    <li>Does your fee include editing, proofreading or publishing, or only writing?</li>
 </ol>
 
 <h2>How Ghostwriting Is Priced</h2>
 <p>Ghostwriting fees depend on the length of the book, the amount of research required, the number of interviews and the writer's experience. Most projects are priced per project or per word, with payments split into milestones such as signing, outline approval, draft completion and final delivery.</p>
-<p>Be wary of fees that seem far too low — they often mean an inexperienced writer, minimal revisions or content that isn't original. Always ask for an itemized proposal. For a broader look at budgeting, see <a href="/blog/how-much-does-it-cost-to-self-publish-a-book">how much it costs to self-publish a book</a>.</p>
+<p>Be wary of fees that seem far too low. They often mean an inexperienced writer, minimal revisions or content that isn't original. Always ask for an itemized proposal. For a broader look at budgeting, see <a href="/blog/how-much-does-it-cost-to-self-publish-a-book">how much it costs to self-publish a book</a>.</p>
 
 <h2>Protecting Your Rights and Your Story</h2>
 <p>Your agreement should clearly state that:</p>
@@ -75,14 +75,14 @@ return [
 
 <h2>Making the Most of the Process</h2>
 <ul>
-    <li><strong>Gather your materials</strong> — sermons, journals, recordings, photos and notes.</li>
+    <li><strong>Gather your materials</strong>: sermons, journals, recordings, photos and notes.</li>
     <li><strong>Be candid in interviews.</strong> The honest details make a book come alive.</li>
     <li><strong>Read every chapter aloud.</strong> If it sounds like you, it's working.</li>
-    <li><strong>Give specific feedback</strong> — "I would never say it this way" is more useful than "something feels off."</li>
+    <li><strong>Give specific feedback</strong>: "I would never say it this way" is more useful than "something feels off."</li>
 </ul>
 
 <h2>Ready to Tell Your Story?</h2>
-<p>Our <a href="/ghostwriting-services">ghostwriting team</a> specializes in Christian nonfiction, testimonies, memoirs, leadership books and fiction. Every project includes discovery interviews, an approved outline, chapter-by-chapter reviews and a strict confidentiality agreement — and you keep full ownership of your book.</p>
+<p>Our <a href="/ghostwriting-services">ghostwriting team</a> specializes in Christian nonfiction, testimonies, memoirs, leadership books and fiction. Every project includes discovery interviews, an approved outline, chapter-by-chapter reviews and a strict confidentiality agreement. You keep full ownership of your book.</p>
 HTML,
     'faqs' => [
         ['q' => 'Will my name be on the book?', 'a' => 'Yes. With ghostwriting, the book is published under your name. Whether to credit the writer is your choice.'],

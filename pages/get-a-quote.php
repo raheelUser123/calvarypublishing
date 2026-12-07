@@ -6,7 +6,7 @@ $page = [
     'breadcrumbs' => ['Get a Quote' => '/get-a-quote'],
 ];
 require BASE_PATH . '/includes/header.php';
-component('page-hero', ['title' => 'Get a Free <span>Quote</span>', 'eyebrow' => 'No payment needed', 'text' => 'Tell us about your book and we will send you a custom plan with exact pricing — usually within one business day.', 'crumbs' => ['Get a Quote' => '/get-a-quote']]);
+component('page-hero', ['title' => 'Get a Free <span>Quote</span>', 'eyebrow' => 'No payment needed', 'text' => 'Tell us about your book and we will send you a custom plan with exact pricing, usually within one business day.', 'crumbs' => ['Get a Quote' => '/get-a-quote']]);
 ?>
 <section class="section quote-page">
     <div class="container quote-page__inner" id="form">
@@ -23,7 +23,7 @@ component('page-hero', ['title' => 'Get a Free <span>Quote</span>', 'eyebrow' =>
             <ol class="quote-steps">
                 <li><span>1</span><div><strong>We review your request</strong><p>A publishing consultant reads your details and any notes about your book.</p></div></li>
                 <li><span>2</span><div><strong>Free consultation call</strong><p>We talk through your goals, timeline and the services your book needs.</p></div></li>
-                <li><span>3</span><div><strong>Your custom quote</strong><p>You receive a clear, itemized proposal — no hidden fees, no obligation.</p></div></li>
+                <li><span>3</span><div><strong>Your custom quote</strong><p>You receive a clear, itemized proposal with no hidden fees or obligation.</p></div></li>
                 <li><span>4</span><div><strong>We start when you're ready</strong><p>Approve the plan and your dedicated project manager gets started.</p></div></li>
             </ol>
             <div class="quote-page__call">
@@ -39,6 +39,5 @@ component('page-hero', ['title' => 'Get a Free <span>Quote</span>', 'eyebrow' =>
     </div>
 </section>
 <?php
-component('packages');
 component('faq');
 require BASE_PATH . '/includes/footer.php';

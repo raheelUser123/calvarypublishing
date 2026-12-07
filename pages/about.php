@@ -13,14 +13,14 @@ $stats = data('stats');
     <div class="container narrow">
         <p class="kicker kicker--caps"><?= e(config('name')) ?></p>
         <h1>Publishing Made For You</h1>
-        <p class="page-hero__text">Bringing your book to life shouldn't mean fighting confusing contracts or giving up your rights. At <?= e(config('name')) ?>, we provide transparent, author-first publishing services that turn your manuscript into a professionally edited, beautifully designed and widely distributed book — while you keep 100% of your ownership and royalties.</p>
+        <p class="page-hero__text">Bringing your book to life shouldn't mean fighting confusing contracts or giving up your rights. At <?= e(config('name')) ?>, we provide transparent, author-first publishing services that turn your manuscript into a professionally edited, beautifully designed and widely distributed book while you keep 100% of your ownership and royalties.</p>
     </div>
     <div class="container">
         <div class="cover-wall" aria-hidden="true">
             <?php foreach (array_merge($books, array_slice($books, 0, 1)) as $i => $b): ?><img src="<?= e(book_image($b)) ?>" alt="" width="400" height="600" style="--r:<?= ($i % 5) * 2 - 4 ?>deg"><?php endforeach; ?>
             <div class="cover-wall__label"><span class="cover-wall__icon"><?= icon('dove') ?></span><p><strong>Faith. Hope. Inspiration.</strong>One story at a time.</p></div>
         </div>
-        <p class="note-box">Our name points to the heart of our mission. Just as Calvary represents hope offered to all, we believe every person has a story worth sharing — and we are honored to help tell it with excellence.</p>
+        <p class="note-box">Our name points to the heart of our mission. Just as Calvary represents hope offered to all, we believe every person has a story worth sharing, and we are honored to help tell it with excellence.</p>
     </div>
 </section>
 
@@ -53,7 +53,7 @@ $stats = data('stats');
 <section class="mission">
     <div class="container narrow">
         <h2>Made By Readers, For Writers</h2>
-        <p><?= e(config('name')) ?> was founded on a simple mission: to make professional publishing accessible, transparent and hassle-free for authors with stories of faith, hope and purpose. We remove the confusing gatekeeping and technical hurdles so you can focus on what matters most — writing and inspiring your readers.</p>
+        <p><?= e(config('name')) ?> was founded on a simple mission: to make professional publishing accessible, transparent and hassle-free for authors with stories of faith, hope and purpose. We remove the confusing gatekeeping and technical hurdles so you can focus on what matters most, writing and inspiring your readers.</p>
     </div>
 </section>
 

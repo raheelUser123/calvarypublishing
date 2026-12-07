@@ -10,7 +10,7 @@ require BASE_PATH . '/includes/header.php';
     <div class="container narrow center">
         <span class="thanks__icon"><?= icon('check-circle') ?></span>
         <p class="eyebrow">Request received</p>
-        <h1 class="section-title">Thank You — <span>We've Got It!</span></h1>
+        <h1 class="section-title">Thank You! <span>We've Got It!</span></h1>
         <p class="section-lead">A publishing consultant will contact you within one business day. We have also sent a confirmation to your email.</p>
         <p>Want to talk sooner? Call us now at <a href="<?= e(tel_link()) ?>"><strong><?= e(config('phone')) ?></strong></a>.</p>
         <div class="btn-row btn-row--center">

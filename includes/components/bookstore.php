@@ -1,10 +1,10 @@
-<?php $books = data('books'); ?>
+<?php $books = showcase_books(); ?>
 <section class="sec bookstore-sec">
     <div class="container">
         <div class="sec-head">
             <p class="kicker">Our Bookstore</p>
             <h2>Step Into the Calvary <em class="accent">Bookstore</em></h2>
-            <p class="muted">The Calvary Bookstore is where our authors' books live side by side — from quiet debuts to titles that have found a wide audience. Browse it for your next read, and picture your own cover on that shelf.</p>
+            <p class="muted">The Calvary Bookstore is where our authors' books live side by side, from quiet debuts to titles that have found a wide audience. Browse it for your next read, and picture your own cover on that shelf.</p>
         </div>
         <ul class="pillbar">
             <li><?= icon('dollar') ?> <b>100%</b> Author Royalties</li>
@@ -20,9 +20,10 @@
         <div class="scroller__track">
             <?php foreach ($books as $b): ?>
                 <article class="store-card">
-                    <a href="/bookstore/<?= e($b['slug']) ?>" class="store-card__cover"><img src="<?= e(book_image($b)) ?>" alt="<?= e($b['title']) ?> by <?= e($b['author']) ?>" width="400" height="600" loading="lazy"></a>
-                    <h3><a href="/bookstore/<?= e($b['slug']) ?>"><?= e($b['title']) ?></a></h3>
-                    <p><?= e($b['author']) ?></p>
+                    <a href="/bookstore/<?= e($b['slug']) ?>" class="store-card__cover"><img src="<?= e(book_image($b)) ?>" alt="<?= e($b['title'] . ' book cover') ?>" width="400" height="600" loading="lazy"></a>
+                    <h3><a href="/bookstore/<?= e($b['slug']) ?>"><?= e($b['display_title'] ?? $b['title']) ?></a></h3>
+                    <p><?= e($b['label']) ?><br><strong><?= e($b['edition']) ?></strong></p>
+                    <p><?= e($b['blurb']) ?></p>
                     <?= book_buy_button($b) ?>
                 </article>
             <?php endforeach; ?>

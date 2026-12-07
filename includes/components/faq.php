@@ -1,12 +1,12 @@
 <?php
-$faqs = $faqs ?? array_slice(data('faqs'), 0, 7);
+$faqs = $faqs ?? data('faqs');
 $heading = $heading ?? 'Frequently Asked Questions';
 ?>
 <section class="sec faq2">
     <div class="container">
         <div class="sec-head">
             <h2><?= $heading ?></h2>
-            <p class="muted"><?= e($sub ?? 'Everything you need to know about publishing with ' . config('name') . '.') ?></p>
+            <p class="muted"><?= e($sub ?? 'The questions authors ask us most before getting started.') ?></p>
         </div>
         <div class="faq2__list">
             <?php foreach ($faqs as $i => $f): ?>

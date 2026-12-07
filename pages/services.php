@@ -13,7 +13,7 @@ $groups = service_groups();
         <div class="hero-split__grid">
             <div>
                 <h1>Explore Calvary Services: From Creation to Publication and Beyond</h1>
-                <p>At <?= e(config('name')) ?>, we offer everything you need to bring your book to life — from writing and editing to design, distribution and marketing. Every service is built to support each step of your publishing journey with clarity, care and excellence.</p>
+                <p>At <?= e(config('name')) ?>, we offer everything you need to bring your book to life, from writing and editing to design, distribution and marketing. Every service is built to support each step of your publishing journey with clarity, care and excellence.</p>
                 <button type="button" class="btn btn--red" data-open-modal>Start Now <?= icon('arrow', 'icon icon--xs') ?></button>
             </div>
             <div class="hero-split__visual"><?php component('device-mockup'); ?></div>

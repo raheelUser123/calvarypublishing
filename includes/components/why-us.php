@@ -11,10 +11,10 @@
         <div class="why__content">
             <p class="eyebrow">Why Calvary Publishers</p>
             <h2 class="section-title section-title--left">A Publishing Partner Who <span>Believes in Your Story</span></h2>
-            <p>We are more than a service provider — we are a team of believers, storytellers and publishing professionals who treat every manuscript like a calling. You get big-publisher quality with the freedom and ownership of self-publishing.</p>
+            <p>We are more than a service provider. We are a team of believers, storytellers and publishing professionals who treat every manuscript like a calling. You get big-publisher quality with the freedom and ownership of self-publishing.</p>
             <div class="why__grid">
                 <?php foreach ([
-                    ['shield', 'You Own Everything', 'Full copyright and 100% royalties — always.'],
+                    ['shield', 'You Own Everything', 'Full copyright and 100% royalties, always.'],
                     ['users', 'Dedicated Team', 'One project manager, a team of specialists.'],
                     ['award', 'Industry Standards', 'Editing and design that rival major publishers.'],
                     ['clock', 'On-Time Delivery', 'Clear milestones and timelines you can count on.'],

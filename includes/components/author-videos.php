@@ -4,7 +4,7 @@
         <div class="sec-head">
             <p class="kicker">Hear From Our Authors</p>
             <h2>Don't Just Take Our Word for It</h2>
-            <p>Hear it straight from the writers who published with us — real authors, real books, in their own words.</p>
+            <p>Hear it straight from the writers who published with us. Real authors, real books, in their own words.</p>
         </div>
     </div>
     <div class="scroller" data-scroller>

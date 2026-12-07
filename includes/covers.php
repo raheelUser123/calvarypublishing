@@ -13,7 +13,7 @@
 function book_image(array $book): string
 {
     if (!empty($book['image'])) {
-        return $book['image'];
+        return implode('/', array_map('rawurlencode', explode('/', $book['image'])));
     }
     foreach (['jpg', 'jpeg', 'png', 'webp'] as $ext) {
         if (is_file(BASE_PATH . '/assets/img/books/' . $book['slug'] . '.' . $ext)) {
@@ -23,9 +23,12 @@ function book_image(array $book): string
     return '/assets/img/books/' . $book['slug'] . '.svg';
 }
 
-/** "Buy Now" (when the book has a buy_url) or "Request a Copy" button. */
+/** Primary action for a catalog card. */
 function book_buy_button(array $book, string $class = 'btn btn--outline-red btn--block'): string
 {
+    if (isset($book['edition'])) {
+        return '<a href="/bookstore/' . e($book['slug']) . '" class="' . e($class) . '">View Book</a>';
+    }
     if (!empty($book['buy_url'])) {
         return '<a href="' . e($book['buy_url']) . '" class="' . e($class) . '" target="_blank" rel="noopener">' . icon('book', 'icon icon--xs') . ' Buy Now</a>';
     }

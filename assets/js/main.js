@@ -4,6 +4,8 @@
     const $ = (s, c = document) => c.querySelector(s);
     const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
 
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
     /* Sticky header shadow + back to top */
     const header = $('#header');
     const toTop = $('#toTop');
@@ -14,16 +16,17 @@
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
-    toTop && toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    toTop && toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' }));
 
     /* Mobile navigation */
     const nav = $('#nav');
     const toggle = $('#navToggle');
-    const closeNav = () => { nav.classList.remove('is-open'); toggle.setAttribute('aria-expanded', 'false'); };
+    const closeNav = () => { nav.classList.remove('is-open'); toggle.setAttribute('aria-expanded', 'false'); toggle.setAttribute('aria-label', 'Open menu'); };
     if (nav && toggle) {
         toggle.addEventListener('click', () => {
             const open = nav.classList.toggle('is-open');
             toggle.setAttribute('aria-expanded', String(open));
+            toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
         });
         $$('.nav__item--dropdown > .nav__link', nav).forEach(link => {
             link.addEventListener('click', e => {
@@ -33,7 +36,7 @@
                 }
             });
         });
-        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeNav(); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('is-open')) { closeNav(); toggle.focus(); } });
     }
 
     /* Lead modal */
@@ -213,8 +216,10 @@
         const track = $('.scroller__track', sc);
         $$('.scroller__btn', sc).forEach(btn => btn.addEventListener('click', () => {
             const card = track.firstElementChild;
-            const step = card ? card.getBoundingClientRect().width + 30 : 300;
-            track.scrollBy({ left: step * Number(btn.dataset.dir), behavior: 'smooth' });
+            if (!card) return;
+            const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+            const step = card.getBoundingClientRect().width + gap;
+            track.scrollBy({ left: step * Number(btn.dataset.dir), behavior: reducedMotion.matches ? 'auto' : 'smooth' });
         }));
     });
 
