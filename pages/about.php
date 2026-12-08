@@ -18,7 +18,7 @@ $stats = data('stats');
     <div class="container">
         <div class="cover-wall" aria-hidden="true">
             <?php foreach (array_merge($books, array_slice($books, 0, 1)) as $i => $b): ?><img src="<?= e(book_image($b)) ?>" alt="" width="400" height="600" style="--r:<?= ($i % 5) * 2 - 4 ?>deg"><?php endforeach; ?>
-            <div class="cover-wall__label"><span class="cover-wall__icon"><?= icon('dove') ?></span><p><strong>Faith. Hope. Inspiration.</strong>One story at a time.</p></div>
+            <div class="cover-wall__label"><span class="cover-wall__icon"><?= icon('dove') ?></span><p><?= e(config('tagline')) ?></p></div>
         </div>
         <p class="note-box">Our name points to the heart of our mission. Just as Calvary represents hope offered to all, we believe every person has a story worth sharing, and we are honored to help tell it with excellence.</p>
     </div>

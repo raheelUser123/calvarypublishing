@@ -1,6 +1,6 @@
 <?php
-/** Home services: sticky book mockup on the left, outlined service cards on the right. */
-$services = data('services'); $books = showcase_books();
+/** Home services: sticky publishing process graphic on the left, outlined service cards on the right. */
+$services = data('services');
 $overview = [
     'ghostwriting-services' => ['Ghostwriting', 'Have a story, ministry message, or guide in mind, but lack the time to write it? We work directly with you to turn your ideas and outlines into a finished manuscript written in your natural voice.'],
     'book-editing-services' => ['Book Editing', 'Before you publish, your manuscript needs a thorough, honest review. Whether you need structural feedback on pacing or a clean line-by-line check for grammar and clarity, we polish your draft while keeping your voice intact.'],
@@ -19,11 +19,8 @@ $overview = [
             <p>Why juggle separate freelancers when one team can handle the entire process? From ghostwriting and editing to publishing and promotion, we manage every detail so you can stay focused on your message.</p>
         </div>
         <div class="services-split__grid">
-            <div class="services-split__visual" aria-hidden="true">
-                <div class="device-pair">
-                    <img class="device-pair__book" src="<?= e(book_image($books[9])) ?>" alt="" width="400" height="600" loading="lazy">
-                    <div class="tablet"><img src="<?= e(book_image($books[9])) ?>" alt="" width="400" height="600" loading="lazy"></div>
-                </div>
+            <div class="services-split__visual">
+                <img src="<?= e(asset('img/our-publishing-process.jpg')) ?>" alt="Our publishing process: 1. Submit Manuscript, 2. Editing &amp; Formatting, 3. Cover Design &amp; ISBN, 4. Book Optimization, 5. Global Publishing, 6. Launch &amp; Promotion." width="1728" height="2304" loading="lazy" decoding="async">
             </div>
             <div class="services-split__list">
                 <?php foreach ($overview as $slug => [$name, $description]): ?>

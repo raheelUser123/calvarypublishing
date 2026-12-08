@@ -1,22 +1,22 @@
 <?php
 $page = [
-    'title'       => 'Calvary Publishers | Christian & Self-Publishing Services for Authors',
+    'title'       => 'Professional Book Publishing Services, Calvary Publishers',
     'description' => 'Calvary Publishers is a full-service book publishing company. Ghostwriting, editing, cover design, formatting, audiobooks, Amazon publishing and book marketing. Keep 100% of your rights and royalties.',
     'keywords'    => 'book publishing services, christian book publishing, self publishing company, publish my book, ghostwriting services, book editing services, book cover design, book marketing services, amazon kdp publishing, christian publishers',
     'body_class'  => 'home',
     'schema'      => [faq_schema(data('faqs'))],
 ];
 require BASE_PATH . '/includes/header.php';
-$books = showcase_books();
+$books = data('featured-books');
 $left = array_slice($books, 0, 5);
 $right = array_slice($books, -5);
 ?>
 
 <section class="hero2">
     <div class="container hero2__inner">
-        <p class="kicker kicker--caps">Full-Service Book Publishing</p>
-        <h1>Publish your book <span class="accent">beautifully</span> without the stress.</h1>
-        <p class="hero2__text">Everything your book needs, under one roof. <a href="/book-editing-services">Editing</a>, <a href="/book-cover-design">design</a>, <a href="/book-publishing-services">publishing</a>, and <a href="/book-marketing-services">marketing</a>, handled by one caring team. We help turn your manuscript into a finished book readers can find, hold and share.</p>
+        <p class="kicker"><?= e(config('tagline')) ?></p>
+        <h1>What if your story is the exact answer someone is praying for?</h1>
+        <p class="hero2__text">From testimonies of faith and deeply personal memoirs to gripping works of fiction, every book carries the power to change a life. We stand beside you with thoughtful editing, cover design, publishing, and global distribution to help your words reach the exact readers meant to find them.</p>
         <div class="hero2__actions btn-row btn-row--center">
             <button type="button" class="btn btn--red btn--lg" data-open-modal>Start Your Book <?= icon('arrow', 'icon icon--xs') ?></button>
             <a href="/bookstore" class="btn btn--outline-red btn--lg">Browse Our Books</a>
@@ -24,7 +24,7 @@ $right = array_slice($books, -5);
     </div>
     <div class="showcase" aria-hidden="true">
         <div class="showcase__halo"></div>
-        <div class="showcase__fan showcase__fan--left"><?php foreach ($left as $b): ?><img src="<?= e(book_image($b)) ?>" alt="" width="400" height="600"><?php endforeach; ?></div>
+        <div class="showcase__fan showcase__fan--left"><?php foreach ($left as $b): ?><img src="<?= e(book_image($b)) ?>" alt="" width="300" height="400"><?php endforeach; ?></div>
         <div class="ereader">
             <div class="ereader__screen">
                 <p class="ereader__chapter">Chapter 1</p>
@@ -34,7 +34,7 @@ $right = array_slice($books, -5);
             </div>
             <span class="ereader__brand">Calvary</span>
         </div>
-        <div class="showcase__fan showcase__fan--right"><?php foreach ($right as $b): ?><img src="<?= e(book_image($b)) ?>" alt="" width="400" height="600"><?php endforeach; ?></div>
+        <div class="showcase__fan showcase__fan--right"><?php foreach ($right as $b): ?><img src="<?= e(book_image($b)) ?>" alt="" width="300" height="400"><?php endforeach; ?></div>
     </div>
     <div class="container">
         <ul class="hero2__steps" aria-label="Publishing services">
@@ -52,11 +52,9 @@ $right = array_slice($books, -5);
 
 <?php component('author-stories'); ?>
 
-<?php component('bookstore'); ?>
+<?php component('bookstore', ['featured' => true]); ?>
 
 <?php component('services-split'); ?>
-
-<?php component('client-books'); ?>
 
 <?php component('reviews'); ?>
 

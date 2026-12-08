@@ -172,7 +172,7 @@ function service_options(): array
 /** Bookstore genre labels. */
 function book_genres(): array
 {
-    return ['christian' => 'Christian Living', 'fiction' => 'Fiction', 'memoir' => 'Memoir', 'children' => "Children's", 'self-help' => 'Self-Help', 'poetry' => 'Poetry', 'business' => 'Business'];
+    return ['christian' => 'Christian Living', 'fiction' => 'Fiction', 'memoir' => 'Memoir', 'children' => "Children's", 'self-help' => 'Self-Help', 'poetry' => 'Poetry', 'business' => 'Business', 'relationships' => 'Relationships', 'history' => 'History'];
 }
 
 /** Public showcase listings. The complete catalog remains available to detail routes. */
@@ -183,7 +183,7 @@ function showcase_books(): array
 
 function book_by_slug(string $slug): ?array
 {
-    foreach (data('books') as $b) {
+    foreach (array_merge(data('featured-books'), data('books')) as $b) {
         if ($b['slug'] === $slug) return $b;
     }
     return null;

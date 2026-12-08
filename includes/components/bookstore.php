@@ -1,5 +1,8 @@
-<?php $books = showcase_books(); ?>
-<section class="sec bookstore-sec">
+<?php
+$featured = $featured ?? false;
+$books = $featured ? data('featured-books') : showcase_books();
+?>
+<section class="sec bookstore-sec<?= $featured ? ' bookstore-sec--featured' : '' ?>">
     <div class="container">
         <div class="sec-head">
             <p class="kicker">Our Bookstore</p>
@@ -16,7 +19,13 @@
             <button type="button" class="link-accent" data-open-modal>List Your Book With Us</button>
         </div>
     </div>
-    <?php component('book-carousel', ['books' => $books, 'carouselLabel' => 'Bookstore titles']); ?>
+    <?php if ($featured): ?>
+        <?php foreach (array_chunk($books, 5) as $index => $row): ?>
+            <?php component('book-carousel', ['books' => $row, 'carouselLabel' => 'Featured books, row ' . ($index + 1)]); ?>
+        <?php endforeach; ?>
+    <?php else: ?>
+        <?php component('book-carousel', ['books' => $books, 'carouselLabel' => 'Bookstore titles']); ?>
+    <?php endif; ?>
     <div class="container">
         <form class="notify js-form" action="/submit" method="post" novalidate>
             <?= csrf_field() ?>

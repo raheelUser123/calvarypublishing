@@ -5,7 +5,7 @@ $showcase = isset($book['edition']);
 $author = $book['author'] ?? null;
 $byline = $author ? ' by ' . $author : '';
 $displayTitle = $book['display_title'] ?? $book['title'];
-$genreLabel = $genres[$book['genre']] ?? ucfirst($book['genre']);
+$genreLabel = $book['label'] ?? ($genres[$book['genre']] ?? ucfirst($book['genre']));
 $publisher = $book['publisher'] ?? config('name');
 $blurb = $book['blurb'] ?? ($book['title'] . $byline . ', published with ' . config('name') . '.');
 $page = [
@@ -41,7 +41,6 @@ require BASE_PATH . '/includes/header.php';
                 <p class="book-hero__blurb"><?= e($blurb) ?></p>
                 <?php if ($showcase): ?>
                     <ul class="pillbar">
-                        <li><?= e($book['label']) ?></li>
                         <li><b><?= e($book['edition']) ?></b></li>
                     </ul>
                 <?php else: ?>

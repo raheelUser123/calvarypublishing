@@ -6,8 +6,8 @@ $page = [
     'breadcrumbs' => ['Portfolio' => '/portfolio'],
 ];
 require BASE_PATH . '/includes/header.php';
-$books = showcase_books();
-$genres = ['all' => 'All Books', 'christian' => 'Christian Living', 'fiction' => 'Fiction', 'memoir' => 'Memoir', 'children' => "Children's", 'self-help' => 'Self-Help', 'poetry' => 'Poetry', 'business' => 'Business'];
+$books = data('featured-books');
+$genres = ['all' => 'All Books'] + book_genres();
 ?>
 <section class="page-hero">
     <div class="container narrow">
@@ -35,12 +35,12 @@ $genres = ['all' => 'All Books', 'christian' => 'Christian Living', 'fiction' =>
             <?php foreach ($books as $b): ?>
                 <figure class="book" data-genre="<?= e($b['genre']) ?>">
                     <a href="/bookstore/<?= e($b['slug']) ?>">
-                        <img src="<?= e(book_image($b)) ?>" alt="<?= e(book_image_alt($b)) ?>" width="400" height="600" loading="lazy">
+                        <img src="<?= e(book_image($b)) ?>" alt="<?= e(book_image_alt($b)) ?>" width="300" height="400" loading="lazy">
                     </a>
                     <figcaption>
                         <strong><a href="/bookstore/<?= e($b['slug']) ?>"><?= e($b['display_title'] ?? $b['title']) ?></a></strong>
-                        <span><?= e($b['label']) ?> &middot; <?= e($b['edition']) ?></span>
-                        <p><?= e($b['blurb']) ?></p>
+                        <span><?= e($b['author']) ?></span>
+                        <span><?= e($b['label']) ?></span>
                     </figcaption>
                 </figure>
             <?php endforeach; ?>

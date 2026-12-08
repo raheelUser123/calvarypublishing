@@ -97,23 +97,6 @@
     }
 
     /* AJAX forms with validation */
-    const recaptcha = $('#site-recaptcha');
-    function recaptchaToken() {
-        const api = window.grecaptcha;
-        if (!api || !recaptcha.dataset.siteKey) {
-            return Promise.reject(new Error('reCAPTCHA unavailable'));
-        }
-        return new Promise((resolve, reject) => {
-            const timer = setTimeout(() => reject(new Error('reCAPTCHA timed out')), 10000);
-            api.ready(() => {
-                Promise.resolve()
-                    .then(() => api.execute(recaptcha.dataset.siteKey, { action: recaptcha.dataset.action }))
-                    .then(resolve, reject)
-                    .finally(() => clearTimeout(timer));
-            });
-        });
-    }
-
     const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     $$('.js-form').forEach(form => {
         form.addEventListener('submit', async e => {
@@ -138,12 +121,9 @@
             btn.disabled = true;
             btn.classList.add('is-loading');
             try {
-                const body = new FormData(form);
-                if (recaptcha) body.set('g-recaptcha-response', await recaptchaToken());
-
                 const res = await fetch(form.action, {
                     method: 'POST',
-                    body,
+                    body: new FormData(form),
                     headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' },
                     credentials: 'same-origin'
                 });
@@ -159,12 +139,7 @@
                     });
                 }
             } catch (err) {
-                if (!recaptcha) {
-                    form.submit(); // graceful fallback to a normal POST
-                } else {
-                    msg.textContent = 'We could not complete your submission. Please try again.';
-                    msg.classList.add('is-error');
-                }
+                form.submit(); // graceful fallback to a normal POST
             } finally {
                 btn.disabled = false;
                 btn.classList.remove('is-loading');
