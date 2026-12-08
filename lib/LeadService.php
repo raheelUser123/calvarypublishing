@@ -156,10 +156,6 @@ class LeadService
         if ($data['message'] !== '') {
             $adminBody .= '<p><strong>Message</strong><br>' . nl2br(e($data['message'])) . '</p>';
         }
-        if (isset($stored['id'])) {
-            $adminPath = $newsletter ? 'admin/subscribers' : 'admin/quote?id=' . (int) $stored['id'];
-            $adminBody .= '<p><a style="color:#244c76" href="' . e(url($adminPath)) . '">Open in admin</a></p>';
-        }
         Mailer::send(config('smtp.notify'), 'New ' . strtolower($topic), Mailer::layout('New ' . strtolower($topic), $adminBody, 'Admin notification'), $data['email'], $data['name']);
 
         if (!config('smtp.autoreply')) {

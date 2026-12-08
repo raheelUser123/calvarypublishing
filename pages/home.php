@@ -50,6 +50,8 @@ $right = array_slice($books, -5);
 
 <?php component('why'); ?>
 
+<?php component('author-stories'); ?>
+
 <?php component('bookstore'); ?>
 
 <?php component('services-split'); ?>
