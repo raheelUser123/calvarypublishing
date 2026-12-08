@@ -6,4 +6,4 @@ Disallow: /thank-you
 Disallow: /storage/
 Disallow: /vendor/
 
-Sitemap: https://calvarypublishing.com/sitemap.xml
+Sitemap: https://calvarypublishers.com/sitemap.xml
