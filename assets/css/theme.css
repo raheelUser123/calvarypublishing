@@ -907,10 +907,11 @@ img[src*="/img/books/"] { aspect-ratio: 2 / 3; object-fit: cover; }
         linear-gradient(180deg, #f9fbff, #edf3fa 72%, #fff);
 }
 .home .hero2__inner { position: relative; z-index: 1; }
+.home .hero2__inner .kicker { font-size: clamp(1.0625rem, 1.6vw, 1.25rem); font-style: italic; }
 .home .hero2 h1 {
-    max-width: 15ch;
+    max-width: 30ch;
     color: var(--navy);
-    font-size: clamp(2.25rem, 5.5vw, 4.8rem);
+    font-size: clamp(1.75rem, 4.2vw, 3.5rem);
     letter-spacing: -.055em;
     text-wrap: balance;
 }
