@@ -12,13 +12,13 @@ $bodyClass = $page['body_class'] ?? '';
     <meta name="format-detection" content="telephone=no">
 <?php render_seo($page); ?>
     <link rel="icon" href="/favicon.ico" sizes="any">
-    <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png">
-    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+    <link rel="icon" type="image/webp" sizes="32x32" href="/assets/img/favicon-32.webp">
+    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.webp">
     <link rel="manifest" href="/site.webmanifest">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap">
-    <link rel="preload" as="image" href="/assets/img/logo.png">
+    <link rel="preload" as="image" href="/assets/img/logo.webp">
     <link rel="stylesheet" href="<?= asset('css/style.css') ?>">
     <link rel="stylesheet" href="<?= asset('css/theme.css') ?>">
 <?php if (config('analytics.gtm')): ?>
@@ -35,7 +35,7 @@ $bodyClass = $page['body_class'] ?? '';
 <header class="header" id="header">
     <div class="header__bar">
         <a href="/" class="header__logo" aria-label="<?= e(config('name')) ?> home">
-            <img src="/assets/img/logo.png" alt="<?= e(config('name')) ?> logo" width="560" height="214">
+            <img src="/assets/img/logo.webp" alt="<?= e(config('name')) ?> logo" width="560" height="214">
         </a>
 
         <nav class="nav" id="nav" aria-label="Main navigation">

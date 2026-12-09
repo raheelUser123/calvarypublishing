@@ -1,6 +1,6 @@
 <?php
 return [
-    'resource_image' => '/assets/img/blog/cover-design-workspace.jpg',
+    'resource_image' => '/assets/img/blog/cover-design-workspace.webp',
     'resource_image_alt' => 'A clothbound hardcover, printed cover proofs, and color swatches.',
     'title'       => '10 Book Cover Design Tips That Help Your Book Sell',
     'meta_title'  => '10 Book Cover Design Tips That Sell Books | Calvary Publishers',

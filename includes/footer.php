@@ -24,7 +24,7 @@ $socialLinks = config('social') ?: [];
         </div>
         <div class="footer__grid">
             <div class="footer__brand">
-                <a href="/" aria-label="<?= e(config('name')) ?> home"><img src="/assets/img/logo-white.png" alt="<?= e(config('name')) ?>" width="400" height="153" loading="lazy"></a>
+                <a href="/" aria-label="<?= e(config('name')) ?> home"><img src="/assets/img/logo-white.webp" alt="<?= e(config('name')) ?>" width="400" height="153" loading="lazy"></a>
                 <p class="footer__tagline"><?= e(config('tagline')) ?></p>
                 <?php if ($socialLinks): ?>
                     <ul class="social" aria-label="Social media">
@@ -72,7 +72,7 @@ $socialLinks = config('social') ?: [];
         </div>
         <div class="footer__legal">
             <p>&copy; <?= date('Y') ?> <?= e(config('name')) ?>. All rights reserved.</p>
-            <img class="footer__payments" src="/assets/img/payment-cards.png" alt="Visa, Mastercard, Discover, and American Express" width="416" height="64" loading="lazy">
+            <img class="footer__payments" src="/assets/img/payment-cards.webp" alt="Visa, Mastercard, Discover, and American Express" width="416" height="64" loading="lazy">
             <ul class="footer__policies" aria-label="Policies">
                 <li><a href="/privacy-policy">Privacy Policy</a></li>
                 <li><a href="/refund-policy">Refund Policy</a></li>

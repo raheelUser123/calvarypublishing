@@ -1,6 +1,6 @@
 <?php
 return [
-    'resource_image' => '/assets/img/blog/publishing-options-book-proofs.jpg',
+    'resource_image' => '/assets/img/blog/publishing-options-book-proofs.webp',
     'resource_image_alt' => 'Two hardcover book proofs beside a stack of manuscript pages.',
     'title'       => 'Self-Publishing vs. Traditional Publishing: Which Is Right for Your Book?',
     'meta_title'  => 'Self-Publishing vs Traditional Publishing: Pros, Cons & Costs | Calvary Publishers',

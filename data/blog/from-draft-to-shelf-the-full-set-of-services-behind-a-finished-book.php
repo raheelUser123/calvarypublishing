@@ -1,6 +1,6 @@
 <?php
 return [
-    'resource_image' => '/assets/img/blog/cover-design-workspace.jpg',
+    'resource_image' => '/assets/img/blog/cover-design-workspace.webp',
     'resource_image_alt' => 'A navy hardcover beside printed cover proofs and color swatches.',
     'title' => 'From Draft to Shelf: The Full Set of Services Behind a Finished Book',
     'meta_title' => 'From Draft to Shelf: The Full Set of Services Behind a Finished Book | Calvary Publishers',

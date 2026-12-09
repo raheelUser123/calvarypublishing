@@ -1,6 +1,6 @@
 <?php
 return [
-    'resource_image' => '/assets/img/blog/christian-publishing-desk.jpg',
+    'resource_image' => '/assets/img/blog/christian-publishing-desk.webp',
     'resource_image_alt' => 'A clipped manuscript, an open Bible, and a finished clothbound book on a wooden desk.',
     'title'       => 'How to Publish a Christian Book: A Step-by-Step Guide for First-Time Authors',
     'meta_title'  => 'How to Publish a Christian Book (Step-by-Step Guide) | Calvary Publishers',

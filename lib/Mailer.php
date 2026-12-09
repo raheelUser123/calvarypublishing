@@ -74,7 +74,7 @@ class Mailer
     /** Wraps content in a branded layout using inline styles for email clients. */
     public static function layout(string $title, string $body, string $label = 'Calvary Publishers'): string
     {
-        $logo = 'https://calvarypublishers.com/assets/img/logo.png';
+        $logo = 'https://calvarypublishers.com/assets/img/logo.webp';
         $site = e(url());
         $name = e(config('name'));
         $tagline = e(config('tagline'));

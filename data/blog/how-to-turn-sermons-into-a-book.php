@@ -1,6 +1,6 @@
 <?php
 return [
-    'resource_image' => '/assets/img/blog/sermon-notes-and-bible.jpg',
+    'resource_image' => '/assets/img/blog/sermon-notes-and-bible.webp',
     'resource_image_alt' => 'An open Bible, sermon notes, and a clothbound book on a church lectern.',
     'title'       => 'How to Turn Your Sermons Into a Book: A Guide for Pastors',
     'meta_title'  => 'How to Turn Sermons Into a Book: A Practical Guide for Pastors | Calvary Publishers',

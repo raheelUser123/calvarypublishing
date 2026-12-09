@@ -1,6 +1,6 @@
 <?php
 return [
-    'resource_image' => '/assets/img/blog/devotional-writing-desk.jpg',
+    'resource_image' => '/assets/img/blog/devotional-writing-desk.webp',
     'resource_image_alt' => 'A pen across an open devotional journal beside an open Bible.',
     'title'       => 'How to Write a Devotional Book That Readers Return to Every Day',
     'meta_title'  => 'How to Write a Devotional Book: Structure, Tips & Examples | Calvary Publishers',

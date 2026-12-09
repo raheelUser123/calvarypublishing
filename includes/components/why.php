@@ -15,7 +15,7 @@ $items = $items ?? [
             <p class="sec-head__sub"><?= $sub ?? 'Has Never Felt This <em class="accent">Simple</em>' ?></p>
         </div>
         <div class="why__grid">
-            <img class="why__photo" src="/assets/img/picturenew.jpg" alt="" width="1376" height="768" loading="lazy" decoding="async">
+            <img class="why__photo" src="/assets/img/picturenew.webp" alt="" width="1376" height="768" loading="lazy" decoding="async">
             <div class="why__cards">
                 <?php foreach ($items as $it): ?>
                     <div class="ocard">

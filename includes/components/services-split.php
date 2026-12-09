@@ -20,7 +20,7 @@ $overview = [
         </div>
         <div class="services-split__grid">
             <div class="services-split__visual">
-                <img src="<?= e(asset('img/our-publishing-process.jpg')) ?>" alt="Our publishing process: 1. Submit Manuscript, 2. Editing &amp; Formatting, 3. Cover Design &amp; ISBN, 4. Book Optimization, 5. Global Publishing, 6. Launch &amp; Promotion." width="1728" height="2304" loading="lazy" decoding="async">
+                <img src="<?= e(asset('img/our-publishing-process.webp')) ?>" alt="Our publishing process: 1. Submit Manuscript, 2. Editing &amp; Formatting, 3. Cover Design &amp; ISBN, 4. Book Optimization, 5. Global Publishing, 6. Launch &amp; Promotion." width="1728" height="2304" loading="lazy" decoding="async">
             </div>
             <div class="services-split__list">
                 <?php foreach ($overview as $slug => [$name, $description]): ?>

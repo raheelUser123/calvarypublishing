@@ -1,6 +1,6 @@
 <?php
 return [
-    'resource_image' => '/assets/img/blog/book-launch-planning.jpg',
+    'resource_image' => '/assets/img/blog/book-launch-planning.webp',
     'resource_image_alt' => 'A hardcover book beside a calendar and launch planning cards.',
     'title'       => '12 Book Marketing Strategies for Christian Authors',
     'meta_title'  => '12 Book Marketing Strategies for Christian Authors | Calvary Publishers',

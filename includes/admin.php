@@ -39,7 +39,7 @@ if ($sub === 'login') {
     }
     admin_layout('Login', function () use ($error) { ?>
         <div class="login">
-            <img src="/assets/img/logo.png" alt="Calvary Publishers" width="220">
+            <img src="/assets/img/logo.webp" alt="Calvary Publishers" width="220">
             <h1>Admin Login</h1>
             <?php if ($error): ?><p class="alert"><?= e($error) ?></p><?php endif; ?>
             <form method="post" action="/admin/login">
@@ -221,7 +221,7 @@ function admin_layout(string $title, callable $content, bool $chrome = true): vo
 <title><?= e($title) ?> · Calvary Admin</title><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="<?= asset('css/admin.css') ?>"></head>
 <body class="<?= $chrome ? '' : 'is-login' ?>">
 <?php if ($chrome): ?>
-<header class="abar"><a href="/admin" class="abar__logo"><img src="/assets/img/logo-white.png" alt="Calvary Publishers" height="36"></a>
+<header class="abar"><a href="/admin" class="abar__logo"><img src="/assets/img/logo-white.webp" alt="Calvary Publishers" height="36"></a>
 <nav><a href="/admin">Quote requests</a><a href="/admin/subscribers">Subscribers</a><a href="/" target="_blank">View site</a><a href="/admin/logout">Log out</a></nav></header>
 <main class="amain"><?php if ($m = flash('admin_msg')): ?><p class="alert alert--info"><?= e($m) ?></p><?php endif; ?>
 <?php $content(); ?></main>

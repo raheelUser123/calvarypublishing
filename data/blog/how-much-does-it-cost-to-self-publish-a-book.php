@@ -1,6 +1,6 @@
 <?php
 return [
-    'resource_image' => '/assets/img/blog/self-publishing-budget.jpg',
+    'resource_image' => '/assets/img/blog/self-publishing-budget.webp',
     'resource_image_alt' => 'A publishing budget worksheet, a calculator, and paperback book proofs.',
     'title'       => 'How Much Does It Cost to Self-Publish a Book? A Realistic Breakdown',
     'meta_title'  => 'How Much Does It Cost to Self-Publish a Book in 2026? | Calvary Publishers',

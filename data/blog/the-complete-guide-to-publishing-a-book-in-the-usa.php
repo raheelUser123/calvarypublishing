@@ -1,6 +1,6 @@
 <?php
 return [
-    'resource_image' => '/assets/img/blog/christian-publishing-desk.jpg',
+    'resource_image' => '/assets/img/blog/christian-publishing-desk.webp',
     'resource_image_alt' => 'A manuscript, an open Bible, and a finished book on a wooden desk.',
     'title' => 'The Complete Guide to Publishing a Book in the USA',
     'meta_title' => 'The Complete Guide to Publishing a Book in the USA | Calvary Publishers',

@@ -1,6 +1,6 @@
 <?php
 return [
-    'resource_image' => '/assets/img/blog/publishing-options-book-proofs.jpg',
+    'resource_image' => '/assets/img/blog/publishing-options-book-proofs.webp',
     'resource_image_alt' => 'Two hardcover book proofs beside a stack of manuscript pages.',
     'title' => 'How to Choose the Right Publishing Company for Your Book',
     'meta_title' => 'How to Choose the Right Publishing Company for Your Book | Calvary Publishers',

@@ -37,7 +37,7 @@ require BASE_PATH . '/includes/header.php';
         <h1><?= e($post['title']) ?></h1>
         <p class="article-hero__excerpt"><?= e($post['excerpt']) ?></p>
         <p class="article-hero__meta">
-            <span class="article-hero__avatar"><img src="/assets/img/favicon-32.png" alt="" width="32" height="32"></span>
+            <span class="article-hero__avatar"><img src="/assets/img/favicon-32.webp" alt="" width="32" height="32"></span>
             <span>By <strong><?= e(config('name')) ?> Editorial Team</strong></span>
             <span><?= icon('clock', 'icon icon--xs') ?> <?= (int) $post['minutes'] ?> min read</span>
             <span><?= $post['updated'] !== $post['date'] ? 'Updated ' . e(blog_date($post['updated'])) : e(blog_date($post['date'])) ?></span>
@@ -97,7 +97,7 @@ require BASE_PATH . '/includes/header.php';
                 <a href="mailto:?subject=<?= $shareTitle ?>&amp;body=<?= $shareUrl ?>" aria-label="Share by email"><?= icon('mail') ?></a>
             </div>
             <div class="author-box">
-                <img src="/assets/img/apple-touch-icon.png" alt="" width="64" height="64" loading="lazy">
+                <img src="/assets/img/apple-touch-icon.webp" alt="" width="64" height="64" loading="lazy">
                 <div>
                     <strong><?= e(config('name')) ?> Editorial Team</strong>
                     <p>Our writers, editors, designers and marketers help Christian and independent authors write, publish and share books that inspire faith, hope and purpose.</p>

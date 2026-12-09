@@ -3,7 +3,7 @@
     <div class="modal__dialog">
         <button type="button" class="modal__close" data-close-modal aria-label="Close"><?= icon('close') ?></button>
         <div class="modal__aside">
-            <img src="/assets/img/logo-full-white.png" alt="" width="520" height="235" loading="lazy">
+            <img src="/assets/img/logo-full-white.webp" alt="" width="520" height="235" loading="lazy">
             <h2 id="modalTitle">Begin your publishing journey</h2>
             <ul class="checklist checklist--light">
                 <li><?= icon('check') ?> Free consultation &amp; manuscript review</li>
